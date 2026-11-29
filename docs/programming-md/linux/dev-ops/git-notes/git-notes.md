@@ -1155,7 +1155,7 @@ Nếu có merge conflict thì `git` sẽ không tự tạo `merge commit` đư�
 
 Phân biệt git diff marker & git conflict markers.
 
-The `=======` line is the "center" of the conflict. All the content between the center and the `<<<<<<< HEAD` line is content that exists in the current branch main which the `HEAD` ref is pointing to. Alternatively all content between the center and `>>>>>>> new_branch_to_merge_later` is content that is present in our merging branch.
+The `=======` line is the "center" of the conflict. All the content between the center and the `<<<<<<< HEAD` line is content that exists in the current branch main which the `HEAD` ref is pointing to. Alternatively all content between the center and `>>>>>>> new_branch_to_merge_later` is content that is present in our merging branch.
 
 ```txt
 <<<<<<< HEAD
@@ -1200,6 +1200,18 @@ During `git rebase main`:
 - Git checks out `main` first (making `main` the temporary `HEAD`).
 - Git then tries to take each of your feature branch commits and apply them one by one like patches on top of `main`.
 - Because `main` is checked out at the start of the replay, `HEAD` refers to the upstream target, and your feature branch commit is the incoming patch.
+
+---
+
+when pop a stash
+
+```txt
+<<<<<<< HEAD (main)
+This is the code from your current branch
+=======
+This is YOUR code from the stash
+>>>>>>> Stashed changes
+```
 
 ### Merge --squash
 

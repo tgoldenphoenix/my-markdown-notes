@@ -19,11 +19,17 @@ Would you like cream on top? => No, thank you.
 Size? => Medium.
 Can I have it with soya milk, please? => Sure. => Thank you.
 They will assume that you want dairy milk, cow’s milk. But if you want something different, make sure that you say so.
-●Oh, and also, can I have a THING of carrot cake? => Sure => Please.
-●With a piece of cake or whatever, you can say: ‘Can I have a piece of/a slice of …’
-●Do you have any carrot cake? => No, we don’t => Oh no. => Okay, in that case can I have a slice of lemon loaf? => Sure. => Thanks.
-●And I’ve got the app, can I pay on the app? OR pay with/by my app? => Sure. =>Thanks.
-●Thank you. => Thanks so much, cheers. (hoàn tất order, khi nhân viên đưa hàng tính tiền).
+
+Oh, and also, can I have a THING of carrot cake? => Sure => Please.
+
+With a piece of cake or whatever, you can say: ‘Can I have a piece of/a slice of …’
+
+Do you have any carrot cake? => No, we don’t => Oh no. => Okay, in that case can I have a slice of lemon loaf? => Sure. => Thanks.
+
+And I’ve got the app, can I pay on the app? OR pay with/by my app? => Sure. =>Thanks.
+
+Thank you. => Thanks so much, cheers. (hoàn tất order, khi nhân viên đưa hàng tính tiền).
+
 - We have goat's milk, if you'd like.
 - That would be fine.
 

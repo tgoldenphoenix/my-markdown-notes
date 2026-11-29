@@ -83,3 +83,7 @@ mysql> source C:\Users\anhao\Downloads\mysqlsampledatabase.sql
 ## Adrepo
 
 mysql: root:root (password) or 123 or password
+
+## Laptop ở nhà
+
+`/usr/local/mysql/bin/`

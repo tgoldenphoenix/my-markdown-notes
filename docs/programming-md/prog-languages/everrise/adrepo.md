@@ -4,15 +4,14 @@
 
 Task TOTO
 
-- đọc batch import, export, viết note lại
 - đọc thông tin vận hành trong wiki (daily checking)
 - turn off nginx server and restart (when deploy gặp sự cố)
-- intellij shortcut go to usage
 - batch alert chạy lúc mấy giờ, phạm vi check bao nhiêu ngày?
 
 ## Project Specification, Thiết kế
 
-Có các actors: end user, adrepo, platform (tiktok, twitter), etl, web api của everrise
+- Có các actors: end user, adrepo, platform (tiktok, twitter), etl, web api của everrise.
+- Có 2 bên: Adrepo và ETL. ETL chính là bên cty của mình. ETL bao gồm web API & Batch.
 
 - End user
   - chạy quảng cáo
@@ -43,26 +42,8 @@ batch nằm trên ec2, rds (relational database) cũng là service trên aws
 ETL chỉ cung cấp data as is returned from API. ETL không biến đổi dữ liệu. Khách hàng muốn biến đổi thì tự họ làm, ETL không làm.  
 rule dự án: api trả về cái gì thì trả cho khách hàng cái đó, không xào nấu thêm phức tạp
 
-Có 2 bên: Adrepo và ETL. ETL chính là bên cty của mình. ETL bao gồm web API & Batch
-
-PF: platform
-
-- Dự án này có 2 phần:
-  1. ETL Batch
-  2. ETL Harbest Web API
-
-creative (N.): video, hình ảnh của một quảng cáo
-
-- một ad có nhiều video or images, mỗi video/hình ảnh có một `creative id` định danh. Nhưng sẽ có chung một `ad id`
-- creative name là tên của tấm hình/ video
-
 - master data là field liên quan tới business, report, khách hàng quan tâm
 - metadata là field technical nerd, khách hàng không quan tâm
-
-- criteo: cty quảng cáo của france
-- AdEbis: Marketing consultant in Japan
-
-master data = metadata
 
 - `dspType` là tên của các platform (twitter, facebook)
 - `advertiser id`
@@ -117,19 +98,14 @@ app id: id của phía ETL adrepo (bên mình) khi làm việc với platform đ
 
 Một `Ad ID` có thể chứa một `Creative ID`, nhưng một `Creative ID` (video gốc) có thể được dùng lại trong nhiều chiến dịch khác nhau.
 
+creative (N.): video, hình ảnh của một quảng cáo
+
+- một ad có nhiều video or images, mỗi video/hình ảnh có một `creative id` định danh. Nhưng sẽ có chung một `ad id`
+- creative name là tên của tấm hình/ video
+
 ---
 
 Giờ Nhật Bản (`JST` - Japan Standard Time) nhanh hơn giờ Việt Nam (`ICT` - Indochina Time) đúng 2 tiếng. Khi ở Việt Nam là 10:00 sáng, thì tại Nhật Bản đã là 12:00 trưa.
-
-json trả về từ api có cả null và empty string
-
-### Versions
-
-dùng junit 4 (cuốn sách bản cũ second edition)
-
-- Playframwork 2.6.9
-  - [play framwork doc](https://www.playframework.com/documentation/2.5.8/JavaForms) (2.1.x or 2.6)
-- Velocity version 1.7; Apache Velocity Template Language (VTL)
 
 ## Project Rules
 
@@ -903,7 +879,7 @@ Class `AbstractBatch` contains the Logger objects and the methods to print logs.
 
 Khi test `BatchRemoveTemporaryFile` chỉ cần cho chạy start & finish.
 
-khi test `BatchUpdateTokenOutbrain` chạy batch > select trong table `m\_input\_platform\_auth` sẽ thấy cái `auth_permanent_json.AccessToken` được update mới (and `updated_at `)
+khi test `BatchUpdateTokenOutbrain` chạy batch > select trong table `m_input_platform_auth` sẽ thấy cái `auth_permanent_json.AccessToken` được update mới (and `updated_at`).
 
 ---
 
@@ -978,7 +954,7 @@ Class `LogUtils` is a custom class. We only use methods `error()` & `info()`. We
 
 An Apache `Logger` object instanct will prints to the log file  (and optionally the console depending on how Log4j appenders are configured in `log4j.xml` or `log4j.properties`).
 
-## ETL Web API
+## ETL Harbest Web API
 
 Play framework uses `Google Guice` as its default dependency injection (DI) framework.
 
@@ -1096,21 +1072,21 @@ if (form.hasErrors()) {
 
 Specifically, when `.bindFromRequest(...)` runs, Play performs **3 checks** on the incoming JSON request body (filtering to only non-`@JsonIgnore` fields via ClassFieldManager.java, which for `MAdvertiserPostForm` are `agencyId` and `name`):
 
-1. Data Type Binding Errors
+step 1 Data Type Binding Errors
 
 Play attempts to convert the JSON values into the Java field types declared in `AbstractMAdvertiserPostForm.java`:
 
 - `agencyId` → `Long` (e.g., if you send `"agencyId": "abc"`, binding fails with an `error.invalid` error on `agencyId`).
 - `name` → `String`
 
-**2. Field Constraint Annotations**
+step 2 Field Constraint Annotations
 
 Play checks the validation annotations placed on the fields in AbstractMAdvertiserPostForm.java:
 
 - `agencyId`: `@Max(Long.MAX_VALUE)` and `@Min(Long.MIN_VALUE)`
 - `name`: `@MaxLength(value = 200, message = "error.maxLength")` (fails if `name` is longer than 200 characters)
 
-3. The Form's `validate()` Method
+step 3 The Form's `validate()` Method
 
 Because `MAdvertiserPostForm.java` is annotated with `@Validate` and implements `Validatable<List<ValidationError>>` (via BaseForm.java), Play automatically calls `MAdvertiserPostForm.validate()`:
 
@@ -1345,7 +1321,7 @@ In `AbstractLoginAuthenticator.java`, `getDisabledColumnStore()` returns an `IDi
 
 ---
 
-3. How it is used in the application (Two places)
+step 3 How it is used in the application (Two places)
 
 A. On Input (Request Body Censoring on `POST` / `PUT`)
 
@@ -1457,19 +1433,19 @@ Table `m_role` defines the roles themselves (e.g., "System Admin", "Contract Com
 
 `m_api_authority` points to **`m_role.role_id`** to define which endpoints (`uri`) and HTTP methods (`get_authorized`, `post_authorized`, etc.) that role is allowed to access.
 
-2. `m_login_user_role_relation` (User ↔ Role Join/Mapping Table)
+step 2 `m_login_user_role_relation` (User ↔ Role Join/Mapping Table)
 
 Model: AbstractMLoginUserRoleRelation.java Links **a user (`m_login_user`)** to **one or more roles (`m_role`)**:
 
-* `login_user_role_relation_id` (PK)
-* `login_user_id` (FK → `m_login_user.login_user_id`)
-* `role_id` (FK → `m_role.role_id`)
-* `contract_company_id` & `agency_id`: Tenant scoping for the assignment.
+- `login_user_role_relation_id` (PK)
+- `login_user_id` (FK → `m_login_user.login_user_id`)
+- `role_id` (FK → `m_role.role_id`)
+- `contract_company_id` & `agency_id`: Tenant scoping for the assignment.
 
 Because this join table sits between `m_login_user` and `m_role`:
 
-* One user can be assigned **multiple roles** (multiple rows in `m_login_user_role_relation` with the same `login_user_id`).
-* Many users can share the **same role** (multiple rows with the same `role_id`).
+- One user can be assigned **multiple roles** (multiple rows in `m_login_user_role_relation` with the same `login_user_id`).
+- Many users can share the **same role** (multiple rows with the same `role_id`).
 
 How all 5 tables connect together
 
@@ -1496,9 +1472,9 @@ Once inside the controller (on `POST` or `PUT`), after form binding and validati
 formObj = loginAuthenticator.censorForm(FormClass.class, formObj, getDisabledColumnStore());
 ```
 
-* `getDisabledColumnStore()` runs findListByLoginUserId.sql to fetch all `m_api_disabled_column` rows linked to the user's `m_api_authority` for the current URI and HTTP method.
-* `censorForm` loops over every field in the Form object via Java reflection.
-* If a field name is in `disabledColumnStore`, the value sent by the user is **overwritten** with `m_api_disabled_column.default_value` (converted to `Long`, `Integer`, `Boolean`, etc., or `null` if no default value is set).
+- `getDisabledColumnStore()` runs findListByLoginUserId.sql to fetch all `m_api_disabled_column` rows linked to the user's `m_api_authority` for the current URI and HTTP method.
+- `censorForm` loops over every field in the Form object via Java reflection.
+- If a field name is in `disabledColumnStore`, the value sent by the user is **overwritten** with `m_api_disabled_column.default_value` (converted to `Long`, `Integer`, `Boolean`, etc., or `null` if no default value is set).
 
 ---
 
@@ -1542,7 +1518,7 @@ Here is how `MLoginUser` relates to `contract_company_id` and `agency_id`, and t
 - `contract_company_id` (`NOT NULL`): Every `m_login_user` **must** belong to a `m_contract_company`.
 - **`agency_id` (`NULLABLE`)**: `m_login_user.agency_id` is optional (`null` for Contract Company-level users; populated if the user represents a specific agency).
 
-2. Constraints Enforced on `contract_company_id` (Strict & Automatic)
+step 2 Constraints Enforced on `contract_company_id` (Strict & Automatic)
 
 `contract_company_id` is **strictly enforced across the entire application** as the multi-tenant boundary:
 
@@ -1704,7 +1680,7 @@ ORDER BY input_platform_auth_id DESC LIMIT 1;
 
 twitter là OAuth 1.0a
 
-lỗi ` PlatformUserId has been already registered.`
+lỗi `PlatformUserId has been already registered.`
 
 In MInputPlatformAuthController.java#L574-578
 
@@ -1731,7 +1707,7 @@ According to logback.xml, the log file uses a daily rolling policy (`TimeBasedRo
 
 1. Current Day's Log: All logs for today are appended to webapi.log in your project root (`c:\Users\anhao\Desktop\document\etl-harbest-practice\webapi.log`). Restarting the server on the same day does not overwrite it; it keeps appending.
 2. Daily Rotation & Backup Location: When the date changes (at midnight, or on the first log event of a new day), the previous day's `webapi.log` is automatically compressed and archived in the **same project root directory** with the date in the filename:
-   * `webapi.log.YYYY-MM-DD.gz` (for example: `webapi.log.2026-11-24.gz`)
+   - `webapi.log.YYYY-MM-DD.gz` (for example: `webapi.log.2026-11-24.gz`)
 3. Retention (`maxHistory`): It keeps up to **30 days** of `.gz` backup files in that folder and automatically deletes backups older than 30 days.
 
 (Note: The folder location is controlled by `charybdis.webapi.logdir = "./"` in application.conf, so both `webapi.log` and all `.gz` backups are stored in your project's root folder unless you change that path).
@@ -1997,7 +1973,7 @@ Example (if you requested `start_time=2026-03-05T00:00:00Z` and `granularity=HOU
 
 logicad
 
-In the case of Logicad, each queue is executed 100% sequentially. Không tạo thread mới. Chỉ có một thread.
+In the case of Logicad, each queue is executed 100% sequentially. Không tạo thread mới. Chỉ có một thread.
 
 - Queue 1 starts downloading (download()).
 - The thread waits until Queue 1 completely finishes (or encounters an error and returns).
@@ -2024,3 +2000,4 @@ The marketing team of the company adds utm params to the links leading to their 
   - none: "I'm not sure how they got here" (`(direct)/(none`))
   - `cpc` or `ppc`
 - Campaign (purpose of the traffic)
+
