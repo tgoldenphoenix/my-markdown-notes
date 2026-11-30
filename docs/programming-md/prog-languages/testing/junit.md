@@ -89,6 +89,10 @@ JUnit 5 breaks the single JUnit 4 jar file into several smaller files.
 
 Setup object thì dùng `private`, thêm `final` nếu cần.
 
+---
+
+when your test class extends a parent class (like `WithApplication`), **JUnit always executes the parent class's `@Before` setup method first, and _then_ executes your child class's `@Before` setup method** before running each `@Test`.
+
 ## Assertions
 
 Kỹ thuật `import static` trong java.

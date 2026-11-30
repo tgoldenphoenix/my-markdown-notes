@@ -314,14 +314,7 @@ Khi query nó get api token => lấy login user id => lấy contract conpany id
 
 Read this wiki <https://ever-rise.backlog.jp/alias/wiki/557867>
 
-Bật docker image lên
-
-add to `conf/AwsCredentials.properties`
-
-```txt
-accessKey=hoge
-secretKey=fuga
-```
+Bật docker image `dynamodb-local` lên. Hoặc chỉ cần bật docker lên cho engine nó chạy.
 
 tải IntelliJ plugin `Ebean enhancer` => Build > toggle Ebean enhancement
 
@@ -329,23 +322,29 @@ vào setting > `Build, Execution` > Enable annotation processing
 
 run `sbt clean compile`
 
-Vào trong `conf/test.application.conf` check database, schema. File `application.conf` bình thường sẽ không được sử dụng.
-
 ```txt
+# add to `conf/AwsCredentials.properties`
+accessKey=hoge
+secretKey=fuga
+
+# Edit conf/test.application.conf
+# vào tạo database named `hb_test` để tránh bị mất dữ liệu
+# The file `application.conf` bình thường sẽ không được sử dụng.
+db {
+  # You can declare as many datasources as you want.
+  # By convention, the default datasource is named `default`
   default {
     driver = com.mysql.jdbc.Driver
     url = "jdbc:mysql://127.0.0.1/hb_test?useUnicode=true&characterEncoding=utf-8&autoReconnect=true&useSSL=false"
-    # url = "jdbc:mysql://localhost:3306/hb_test?useUnicode=true&characterEncoding=utf-8&autoReconnect=true&useSSL=false"
+    # url = ${?MYSQL_CONNECTION_URL}
     username = "root"
     password = "root"
     schema = "hb_test"
     logSql = true
     autocommit = true
   }
-
+}
 ```
-
-vào tạo table test trong database, tránh bị mất dữ liệu
 
 ### AWS Deployment & Test
 
@@ -1732,6 +1731,146 @@ Here is everything `generator.pl` generates from the MySQL tables:
 1: Application Layers (Models, Services, Controllers, Forms)
 
 - `model` (`app/models/generated/Abstract*.java` & `app/models/*.java`): Generates Ebean ORM entity classes with column annotations (`@Id`, `@Column`), getters/setters, and column name constants.
+
+### Web API Unit test
+
+**DbUnit** (`org.dbunit`) is a Java testing library (an extension of JUnit) used to put a database into a known, predictable state before each test runs.
+
+Instead of writing raw `INSERT INTO ...` SQL statements in your Java test code, DbUnit lets you define your test database rows in external files (like CSV, XML, or JSON) and automatically loads them into the database before a test starts.
+
+In this project, DbUnit is used inside `MysqlTestHelper.java`:
+
+Folder of CSVs = Database Tables: When a test calls:
+
+```java
+MysqlTestHelper.setUpByCsv("test/data/controllers/MAdvertiserControllerTest/csv");
+```
+
+DbUnit looks inside that folder for:
+
+- `table-ordering.txt`: Lists which tables to populate and in what order (important when tables have foreign key constraints).
+- `<table_name>.csv` (e.g., `m_advertiser.csv`, `m_agency.csv`): The first line is the column names, and the remaining lines are the rows to insert into MySQL.
+
+`DatabaseOperation.CLEAN_INSERT`: In `MysqlTestHelper.setUpByCsv(...)`, it runs DbUnit's `CLEAN_INSERT` operation:
+
+- `CLEAN`: Deletes any existing rows in the tables listed in `table-ordering.txt`.
+- `INSERT`: Inserts the exact rows from the `.csv` files into your local test MySQL database (`hb_test`).
+
+Why it's useful: Every `@Test` method starts with the exact same database rows (e.g. `advertiser_id = 128`, `agency_id = 128`, `login_user_id = 128`), so one test inserting or deleting data never breaks the next test.
+
+---
+
+In Play Framework (Java) testing (`play.test`), `WithApplication` is a JUnit base class that automatically starts and stops a Play `Application` lifecycle around every `@Test` method, while `provideApplication()` is the factory method you override inside that test class to configure which fake/test `Application` gets built.
+
+When your test class extends `WithApplication`:
+
+1. Before each `@Test` runs (`@Before`), JUnit calls your overridden `provideApplication()` method to construct an `Application` instance, starts it (`Helpers.start(app)`), and binds `Http.Context` / Guice dependency injection.
+2. Your `@Test` executes with a running Play application context (allowing `route(...)`, `Helpers.fakeRequest()`, database access, or `app.injector().instanceOf(...)` to work).
+3. After each `@Test` finishes (`@After`), `WithApplication` automatically shuts down the application (`Helpers.stop(app)`) so tests don't leak state.
+
+#### Authentication in Unit test
+
+In this application, there are two ways a request can identify which user (`loginUserId`) is making the call:
+
+1. **API Token Headers** (`API-Token-Key` and `API-Token-Secret`) — used when calling from **Swagger UI** or external API clients.
+2. **Play Session Cookie** (`session("loginUserId", "128")`) — used when calling from the web browser UI (after logging in) or as a **shortcut in unit tests**.
+
+Both paths go through the exact same two stages during a request:
+
+Stage 1: Authentication Gate (`@Security.Authenticated(LoginAuthenticator.class)`)
+
+Before your controller method even runs, Play calls `LoginAuthenticator` (which extends `AbstractLoginAuthenticator`).
+
+* In Production / Swagger: `LoginAuthenticator` checks for `API-Token-Key` & `API-Token-Secret` in the headers (or `loginUserId` in the session cookie), looks up the `m_api_token` table in MySQL, verifies the user and contract company are active, and checks `m_api_authority` to make sure the user has permission to call that endpoint.
+* In Unit Tests: `TestObject.createInjectionMap()` mocks `LoginAuthenticator.getUsername(...)` to always return `"128"`. That way, unit tests don't have to set up `m_api_token` and `m_api_authority` records for every single endpoint just to get past `@Security.Authenticated`.
+
+Stage 2: Identifying the User Inside Services (`BaseModelService.extractMLoginUser()`)
+
+Once inside `MAdvertiserController.createRawTextResponse()`, the controller calls:
+
+1. `validateOnCreate(...)` -> `mAgencyService.findById(agencyId)`
+2. `mAgencyService.extractMLoginUser()` (to get the user's `contractCompanyId`)
+
+Both of those call `BaseModelService.extractMLoginUser()`, which checks three places in order:
+
+```java
+// 1. First, check if it's an OAuth callback with onetimeTokenKey
+if (onetimeTokenKey != null && !onetimeTokenKey.isEmpty()) {
+  ...
+}
+// 2. Otherwise, check if API-Token-Key & API-Token-Secret headers were sent (like in Swagger!)
+else if (tokenKey.isPresent() && tokenSecret.isPresent()) {
+  MApiToken mApiToken = Ebean.find(MApiToken.class)
+      .where()
+      .eq("token_key", tokenKey.get())
+      .eq("token_secret", tokenSecret.get())
+      .findOne();
+  if (mApiToken != null) {
+    loginUserId = mApiToken.getLoginUserId();
+  }
+}
+// 3. Fallback: check Play's HTTP session for "loginUserId" (used in tests / web session)
+else {
+  String loginUserIdStr = ctx.session() != null ? ctx.session().get("loginUserId") : null;
+  if (loginUserIdStr != null) {
+    loginUserId = Long.parseLong(loginUserIdStr);
+  }
+}
+
+// If none of the 3 provided a loginUserId, throw the exception:
+if (loginUserId == null) {
+  Logger.warn("loginUserId might be lost.");
+  throw new RuntimeException("loginUserId might be lost.");
+}
+```
+
+---
+
+When you run `testCreateRawTextResponse()`, JUnit executes all `@Before` methods in the inheritance chain from parent class down to child class:
+
+`WithApplication` (Play) → `BaseTestObject` → `TestObject` → `AbstractMAdvertiserControllerTest` → `MAdvertiserControllerTest`
+
+Here is the exact step-by-step setup that runs before `testCreateRawTextResponse()` starts:
+
+step 1 Class Loading (`static` blocks)
+
+* **`BaseTestObject.java` (lines 54–57)**: Sets `config.file` to `conf/test.application.conf` so the test connects to the test database (`hb_test`).
+* **`TestObject.java` (lines 20–23)**: Sets the JVM default timezone to the configured default timezone.
+
+step 2 Play Application Startup (`WithApplication.startPlay()`)
+
+Play's `WithApplication` calls `BaseTestObject.provideApplication()` to start a test Play `Application` (`app`) in `Mode.TEST` with custom Guice bindings from `createInjectionMap()`:
+
+- `TestObject.createInjectionMap()` binds two mocked authenticators into Guice:
+  - `LoginAuthenticator`: Spied so `getUsername(...)` always returns `"128"`, and `getDisabledColumnStore()` marks `contractCompanyId` and `loginUserId` as disabled columns with default value `"128"`.
+  - `DefaultAuthenticator`: Spied so `getUsername(...)` returns `""` and `getDisabledColumnStore()` returns `null`.
+
+step 3 `BaseTestObject.baseBefore()` (`@Before`)
+
+Defined in `BaseTestObject.java` (lines 72–78), this runs four things in order:
+
+1. `this.deleteAllRecordOfMysql()`: Runs `SHOW TABLES;` and executes `TRUNCATE <tableName>;` on **every table** in your local MySQL test database (`hb_test`).
+2. **`this.deleteAllRecordOfAwsDynamoDB()`**: Connects to local DynamoDB (`127.0.0.1:8000`), scans all tables, and deletes all items.
+3. **`MysqlTestHelper.setUpByCsv("test/data/base/csv")`**: Reads `test/data/base/csv/table-ordering.txt` and uses DbUnit to insert the base records required by almost all endpoints:
+
+   * `m_login_user` (from `m_login_user.csv` — user ID `128`, `contract_company_id = 128`)
+   * `m_contract_company` (from `m_contract_company.csv` — company ID `128`, status `AVAILABLE`)
+
+4. `this.customBaseBefore()` (overridden in `AbstractMAdvertiserControllerTest.java` (lines 62–68)):
+
+   * Fetches `MAdvertiserController` and `MAdvertiserService` from `app.injector()`, wraps them in PowerMockito spies via `manageMockBeforeTest(...)` (which also stubs `mAdvertiserService.extractMLoginUser()` to return user `128`), and assigns them to `this.mAdvertiserController` and `this.mAdvertiserService`.
+   * Initializes `this.classFieldManager = new ClassFieldManager(MAdvertiser.class)`.
+
+4. `MAdvertiserControllerTest.before()` (`@Before`)
+
+Defined in `MAdvertiserControllerTest.java` (lines 30–37) (this overrides `AbstractMAdvertiserControllerTest.before()`):
+
+1. `MysqlTestHelper.setUpByCsv("test/data/controllers/MAdvertiserControllerTest/csv")`: Reads `test/data/controllers/MAdvertiserControllerTest/csv/table-ordering.txt` and inserts the test-specific rows into MySQL:
+
+   * `m_advertiser` (1 row with `advertiser_id = 128`, `agency_id = 128`, `contract_company_id = 128`)
+   * `m_agency` (1 row with `agency_id = 128`, `contract_company_id = 128` — needed so `validateOnCreate()` finds agency `128`)
+
+2. `this.mAdvertiserController.mAgencyService = this.manageMockBeforeTest(app.injector().instanceOf(MAgencyService.class))`: Injects a spied `MAgencyService` into `this.mAdvertiserController` (used when unit tests call controller methods directly, such as `mAdvertiserController.validateOnCreate(...)` in `testValidateOnCreate()`).
 
 ## Tiktok
 

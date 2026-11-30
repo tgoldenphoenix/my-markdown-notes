@@ -69,6 +69,14 @@ In contrast, `integration tests` and `acceptance tests` examine how various comp
 
 Here’s a generic description of a typical unit test from our perspective: “Confirm that the method accepts the expected range of input and that the method returns the expected value for each input.”
 
+---
+
+In a normal Play/Java setup:
+
+- **Controller tests** (if you write them at all) just mock the `Service` layer and verify HTTP status codes, form validation, and response format—no MySQL, no DynamoDB, no DbUnit CSVs.
+- **Service tests** test the actual business logic and DB queries.
+- **Models** are just simple data classes (POJOs/Entities) that rarely need dedicated tests unless they have custom domain logic.
+
 ## The Testing Pyramid
 
 k
