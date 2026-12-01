@@ -346,6 +346,8 @@ db {
 }
 ```
 
+đôi khi call endpoint có thể bị lỗi 401 Unauthorized vì sai database trong file config. Sửa mà quên.
+
 ### AWS Deployment & Test
 
 <https://adrepo-etl.client.harbest.jp/swagger>
@@ -1008,7 +1010,7 @@ In Play Framework, `@Security.Authenticated` wraps the controller action in an i
    - If any step above returns `null` or `false`, Play immediately calls `BaseAuthenticator.onUnauthorized(ctx)`, returning the `{"data":[{"error":"Unauthorized"}]}` response without ever running any line of code inside the controller.
    - Only if all steps succeed does Play proceed to the first line of code inside the controller.
 
-- `getUsername(ctx)` return `loginUserId`, not the user name. If the method returns any valid `String loginUserId`, the framework considers the user authenticated and allows the controller logic to proceed.
+- `getUsername(ctx)` return `loginUserId`, not the user name. If the method returns any valid `String loginUserId`, the framework considers the user authenticated successfully and proceed to execute the controller logic.
 - If the method returns `null` (because the user ID is missing or the role check fails), the framework considers the authentication failed. Play Framework automatically triggers `BaseAuthenticator.onUnauthorized(Http.Context)`. This method then returns your standard `401 Unauthorized` JSON response and completely halts the request.
 
 ---
@@ -1767,6 +1769,10 @@ When your test class extends `WithApplication`:
 1. Before each `@Test` runs (`@Before`), JUnit calls your overridden `provideApplication()` method to construct an `Application` instance, starts it (`Helpers.start(app)`), and binds `Http.Context` / Guice dependency injection.
 2. Your `@Test` executes with a running Play application context (allowing `route(...)`, `Helpers.fakeRequest()`, database access, or `app.injector().instanceOf(...)` to work).
 3. After each `@Test` finishes (`@After`), `WithApplication` automatically shuts down the application (`Helpers.stop(app)`) so tests don't leak state.
+
+---
+
+j
 
 #### Authentication in Unit test
 

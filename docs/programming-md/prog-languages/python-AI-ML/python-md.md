@@ -2,6 +2,8 @@
 
 ## Python Basics
 
+Current reading: The Python Tutorial >>
+
 Run `python3` in the terminal to run python in the terminal. Use `<C-d>` or type `exit()` to leave the Python prompt and return to a terminal prompt.
 
 Use `"""` or three backticks to create multi-line comments in Python.  
@@ -13,9 +15,11 @@ In Python, an `int` is an object. Unlike languages like `Java` or `C++`, Python 
 
 There are three distinct **Numeric Types**: integers, floating-point numbers, and complex numbers (`int`, `float`, `complex`).
 
-In addition to `int` and `float`, Python supports other types of numbers, such as [`Decimal`](https://docs.python.org/3/library/decimal.html#decimal.Decimal "decimal.Decimal") and `Fraction`. Python also has built-in support for `complex numbers`.
+In addition to `int` and `float`, Python supports other types of numbers, such as `Decimal` and `Fraction`. Python also has built-in support for `complex numbers`.
 
-Division (`/`) always returns a float. To do `floor division` and get an integer result you can use the `//` operator; to calculate the remainder you can use `%`:
+Division (`/`) always returns a `float`. To do `floor division` and get an integer result you can use the `//` operator; to calculate the remainder you can use `%`.
+
+In Python, like in C, any non-zero integer value is true; zero is false.
 
 ---
 
@@ -42,7 +46,7 @@ In Python, the `None` keyword represents the absence of a value or a null value.
 
 ## Dictionary & Set
 
-`Dictionaries` (written with curly brackets `{}`) are used to store data values in `key:value` pairs. A dictionary is a collection which is ordered, changeable and do NOT allow duplicates.
+`Dictionaries` (written with curly brackets `{}`) are used to store data values in `key:value` pairs. A dictionary is a collection which is ordered, changeable (mutable) and do NOT allow duplicates.
 
 What makes `dict` different from `list`, `tuple`, and set is the fact that it contains key-value pairs instead of individual objects.
 
@@ -103,7 +107,7 @@ The `TypeError` exception is raised because we’re trying to use unhashable obj
 - `A hash function should be so consistent that the same objects always have the same hash values`. When you set a password in an application, the password is hashed by the hasher and stored in a database. When you try to log in again, the entered password string would be hashed and compared with the stored hash value. In these two cases, the same password should produce an identical hash value.
 - `For more complicated hashers, hashing is one-way traffic`. By design (such as using a random number), it’s almost impossible to reverse-calculate the raw data based on a hash value. This irreversibility is required where cybersecurity is concerned. Even if hackers get a password’s hash value, they can’t figure out the password from the hash value (at least, not easily).
 
-String & integer are `hashable`. `list`, dict, set are `unhashable`. The reason is simple: these unhashable data types are mutable. By design, the hash function generates a hash value based on the content of an object.
+String & integer are `hashable` while `list`, dict, set are `unhashable`. The reason is simple: these unhashable data types are mutable. By design, the hash function generates a hash value based on the content of an object.
 
 The content of mutable data can change after creation. If we magically make a list hashable, when we update the list with the changed content, we expect to have a different hash value. But a hash function should consistently produce the same hash value for the same object, and in this case, we expect the hash value to stay the same for the list object. Apparently, the list’s content change, resulting in a hash-value change, is irreconcilable with the expected consistent hash value for the same list object
 
@@ -146,21 +150,25 @@ Python requires all the items in a set to be unique because under the hood, sets
 - Similarity:
   - Ordered items; objects are accessible through indexing
   - Allow duplicate values
-- `Tuple`: is **immutable**; cannot change, add or remove items after the tuple has been created; cannot reassign item
+
+- `Tuple`:
+  - is immutable; cannot change, add or remove items after the tuple has been created; cannot reassign item
   - Tuples are written with square brackets `()`
-- `List`: is **mutable**; we can append new items to the end of a list, insert items into the middle, change the items, and remove items.
+  - `tuple[int, str, str]` is valid syntax each position gets its own type: index `0` must be `int`, index `1` must be `str`, and index `2` must be `str`.
+
+- `List`:
+  - is mutable; we can append new items to the end of a list, insert items into the middle, change the items, and remove items.
   - Lists are written with square brackets `[]`
+  - Only accept a single type parameter (e.g., `list[str]` or `list[int]`). Passing multiple types like `list[int, str, str]` raises `TypeError: Too many arguments for list; actual 3, expected 1` at runtime.
 
----
-
-Trong Python, có một syntax gọi là `Tuple Unpacking` gần giống như object destructuring trong javascript.
+Lists might contain items of different types, but usually the items all have the same type.
 
 - List is slower than tuple, consumes more memory (due to overhead for change management).
 - Tuples are more memory-efficient than lists. When a list and a tuple hold the same data, the list has a larger size than the tuple.
 
 ---
 
-tuples’ immutability doesn’t prevent you from changing their items’ data. If a tuple contains lists, such as `numbers = ([1, 2], [1, 2])`, it’s valid to change the inner lists, such as adding an item to the first list (`numbers[0] .append(3)`). This operation is valid because although we change the content of the inner object, the reference to the object stays the same.
+Tuples’ immutability doesn’t prevent you from changing their items’ data. If a tuple contains lists, such as `numbers = ([1, 2], [1, 2])`, it’s valid to change the inner lists, such as adding an item to the first list (`numbers[0] .append(3)`). This operation is valid because although we change the content of the inner object, the reference to the object stays the same.
 
 ---
 
@@ -236,137 +244,75 @@ Task = namedtuple('Task', ['title', 'desc', 'urgency'])
 
 Note: A named tuple is a tuple object, so it’s immutable, and changing its stored data directly is not allowed.
 
-## Dealing with Sequence Data
+## Copy Data
 
-### Slicing
-
-One shared characteristic of `lists` and `tuples` is that the held items have a specific **order**. These two data structures are examples of the more general data type `sequence`. Python has other sequence data types, such as `strings` and `bytes`.
-
-When we want to retrieve a subsequence of a `list` object, we can use slicing. The simplest form of slicing is `list[start:end]`, and the items between the start and end indices (the item at the end index is _excluded_) are retrieved:
+Simple assignment in Python never copies data. When you assign a list to a variable, the variable refers to the _existing list_. Any changes you make to the list through one variable will be seen through all other variables that refer to it.:
 
 ```python
-fruits = ["apple", "orange", "banana", "strawberry"]
-assert fruits[1:3] == ["orange", "banana"]`
+>>> rgb = ["Red", "Green", "Blue"]
+>>> rgba = rgb
+>>> id(rgb) == id(rgba)  # they reference the same object
+True
+>>> rgba.append("Alph")
+>>> rgb
+["Red", "Green", "Blue", "Alph"]
 ```
 
-By default, the start index is zero, so if you want to retrieve the first `n` items, the Pythonic way is by omitting the start index and using `list[:end]`.  
-By default, the end index is the length of the list, and slicing selection doesn’t include the end index, so if you want to retrieve the last `n` items of a list, you use `list[start:]`. As you can tell, ignoring the start or end index removes the unnecessary code and improves readability:
+All slice operations return a new list containing the requested elements. This means that the following slice returns a `shallow copy` of the list:
 
 ```python
-assert fruits[:3] == ["apple", "orange", "banana"]
- 
-assert fruits[1:] == ["orange", "banana", "strawberry"]
-
->>> word = 'Python'
->>> word[:2]   # character from the beginning to position 2 (excluded)
-'Py'
->>> word[4:]   # characters from position 4 (included) to the end
-'on'
->>> word[-2:]  # characters from the second-last (included) to the end
-'on'
+>>> correct_rgba = rgba[:]
+>>> correct_rgba[-1] = "Alpha"
+>>> correct_rgba
+["Red", "Green", "Blue", "Alpha"]
+>>> rgba
+["Red", "Green", "Blue", "Alph"]
 ```
 
----
+## Control Flow: Loops & If Condition
 
-_slicing_ a string `str` returns a substring:
+In Python, like in C, any non-zero integer value is true; zero is false.
 
-One way to remember how slices work is to think of the indices as pointing _between_ characters, with the left edge of the first character numbered 0. Then the right edge of the last character of a string of _n_ characters has index _n_, for example:
+### for statements
 
-```txt
- +---+---+---+---+---+---+
- | P | y | t | h | o | n |
- +---+---+---+---+---+---+
- 0   1   2   3   4   5   6
--6  -5  -4  -3  -2  -1
-```
-
-### Unpack a Sequence, Tuple Unpacking
-
-Unpacking short sequences with one-to-one correspondence.
-
-When we work with tuples that contain a few items and need to use all items, we use one-to-one unpacking, in which each item is assigned to a matching variable:
+The [`for`](https://docs.python.org/3/reference/compound_stmts.html#for) statement in Python differs a bit from what you may be used to in C or Pascal. Rather than always iterating over an arithmetic progression of numbers (like in Pascal), or giving the user the ability to define both the iteration step and halting condition (as C), Python’s `for` statement iterates over the items of any sequence (a list or a string), in the order that they appear in the sequence. For example (no pun intended):
 
 ```python
-task = (1001, "Laundry", 5)
-task_id, task_title, task_urgency = task
+# Measure some strings:
+words = ['cat', 'window', 'defenestrate']
+for w in words:
+    print(w, len(w))
 
-print(task_id, task_title, task_urgency)
-# output: 1001 Laundry 5
-
-user_data = ("python_user", 35, "male")
-username, age, gender = user_data
-print(username, age, gender)
-# output: python_user 35 male
+cat 3
+window 6
+defenestrate 12
 ```
 
----
-
-Retrieving consecutive items using the starred expression
-
-In the preceding section, we retrieved multiple items by using the one-to-one unpacking technique, which works well with tuples that contain a few items. When the tuples have more items, we may want to retrieve some items as separate variables and some consecutive items as a single variable.
+Code that modifies a collection while iterating over that same collection can be tricky to get right. Instead, it is usually more straight-forward to loop over a copy of the collection or to create a new collection:
 
 ```python
-player_scores = [6.1, 6.5, 6.8, 7.1, 7.3, 7.6, 8.2, 8.9]
+# Create a sample collection
+users = {'Hans': 'active', 'Éléonore': 'inactive', '景太郎': 'active'}
 
-lowest2, *middles2, highest2 = player_scores
-final2 = sum(middles2) / len(middles2)
- 
-assert lowest0 == lowest2 == player_scores[0]
-assert middles0 == middles2 == player_scores[1:-1]
-assert highest0 == highest2 == player_scores[-1]
+# Strategy:  Iterate over a copy
+for user, status in users.copy().items():
+    if status == 'inactive':
+        del users[user]
+
+# Strategy:  Create a new collection
+active_users = {}
+for user, status in users.items():
+    if status == 'active':
+        active_users[user] = status
 ```
 
-A starred expression produces a `list` object of the captured items, regardless of the data type of the original sequence. We can observe this effect with a str object, as shown in the following code snippet. Don’t make the mistake of assuming that the variable b is a str object consisting of all the characters in the middle:
+### The range() Function
 
-```python
-a, *b, c = "abcdefg"
-assert b == ['b', 'c', 'd', 'e', 'f']
-```
-
-`The number of captured items in the list object can be zero`. If all items are unpacked with the proper number of variables, leaving zero items to account for, the starred expression produces an empty list. Observe this effect:
-
-`One assignment can use only one starred expression.` Trying to use two starred expressions is a syntax error. The reason is simple: a starred expression is intended to capture all items that are not accounted for, so when two starred expressions are used, it’s impossible to determine which one should capture which items:
-
----
-
-Denoting unwanted items with underscores to remove distraction
-
-`task_id, _, _, task_status = task`
-
-- You can use as many underscores as applicable.
-- The underscores are valid variable names.
-- You can combine an asterisk and underscore in the starred expression. The following code snippet shows an example:
-
-```python
-task = (1001, "Laundry", "Wash clothes", "completed") 
-task_id, *_, task_status = task
-```
-
----
-
-You can use parentheses to create layers during unpacking.
-
-```python
-list = [1, (2, 3), 4]
-
-a, (b, c), d = list
-print(a, b, c, d) # 1 2 3 4
-```
-
-## Loops
-
-`for` loop basic syntax
-
-```python
-# Iterating over a list
-fruits = ["apple", "banana", "cherry"]
-for fruit in fruits:
-    print(fruit)
-```
+k
 
 ## Iterables and Iterations
 
-Iterables: string, list, set, dict, tuple, all sequence data types.
+Iterable: An object capable of returning its members one at a time. Example: str, list, set, dict, tuple, all sequence data types.
 
 `Iterators` are a special data type from which we can retrieve each of their elements via a process known as `iteration`.
 
@@ -491,6 +437,159 @@ The built-in `enumerate()` function adds a counter to an iterable and returns it
 0 a
 1 b
 2 c
+```
+
+## Dealing with Sequence Data
+
+Every `Sequence` is an `Iterable`, but not every `Iterable` is a `Sequence`.
+
+In Python (`collections.abc`), the difference comes down to **how you can access the elements**:
+
+- `Iterable`: Anything you can loop over one item at a time (`for x in obj:`). It only needs `__iter__()` (or `__getitem__` from index 0). It might have no known length, no indexing, and might only be readable **once** (e.g., generators, file streams, `dict_items`, sets).
+- `Sequence`: An  indexed, ordered, reusable collection with a known length that supports integer indexing (`seq[0]`, `seq[-1]`), slicing (`seq[1:3]`), `len(seq)`, and membership checks (`x in seq`).
+
+All built-in sequence types can be indexed and sliced: `list`, `tuple`, `str`, `bytes`, and `range`.
+
+### Slicing
+
+One shared characteristic of `lists` and `tuples` is that the held items have a specific **order**. These two data structures are examples of the more general data type `sequence`. Python has other sequence data types, such as `strings` and `bytes`.
+
+When we want to retrieve a subsequence of a `list` object, we can use slicing. The simplest form of slicing is `list[start:end]`, and the items between the start and end indices (the item at the end index is _excluded_) are retrieved:
+
+```python
+fruits = ["apple", "orange", "banana", "strawberry"]
+assert fruits[1:3] == ["orange", "banana"]`
+```
+
+By default, the start index is zero, so if you want to retrieve the first `n` items, the Pythonic way is by omitting the start index and using `list[:end]`.  
+By default, the end index is the length of the list, and slicing selection doesn’t include the end index, so if you want to retrieve the last `n` items of a list, you use `list[start:]`. As you can tell, ignoring the start or end index removes the unnecessary code and improves readability:
+
+```python
+assert fruits[:3] == ["apple", "orange", "banana"]
+ 
+assert fruits[1:] == ["orange", "banana", "strawberry"]
+
+>>> word = 'Python'
+>>> word[:2]   # character from the beginning to position 2 (excluded)
+'Py'
+>>> word[4:]   # characters from position 4 (included) to the end
+'on'
+>>> word[-2:]  # characters from the second-last (included) to the end
+'on'
+```
+
+---
+
+While indexing is used to obtain individual characters, slicing a string `str` returns a substring.
+
+One way to remember how slices work is to think of the indices as pointing _between_ characters, with the left edge of the first character numbered 0. Then the right edge of the last character of a string of _n_ characters has index _n_, for example:
+
+```txt
+ +---+---+---+---+---+---+
+ | P | y | t | h | o | n |
+ +---+---+---+---+---+---+
+ 0   1   2   3   4   5   6
+-6  -5  -4  -3  -2  -1
+```
+
+---
+
+Assignment to slices is also possible, and this can even change the size of the list or clear it entirely:
+
+```python
+>>> letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g']
+>>> letters
+['a', 'b', 'c', 'd', 'e', 'f', 'g']
+
+# replace some values
+>>> letters[2:5] = ['C', 'D', 'E']
+>>> letters
+['a', 'b', 'C', 'D', 'E', 'f', 'g']
+
+# now remove them
+>>> letters[2:5] = []
+>>> letters
+['a', 'b', 'f', 'g']
+
+# clear the list by replacing all the elements with an empty list
+letters[:] = []
+letters
+[]
+```
+
+### Unpack a Sequence, Tuple Unpacking
+
+Trong Python, có một syntax gọi là `Tuple Unpacking` gần giống như object destructuring trong javascript.
+
+Unpacking short sequences with one-to-one correspondence.
+
+When we work with tuples that contain a few items and need to use all items, we use one-to-one unpacking, in which each item is assigned to a matching variable:
+
+```python
+task = (1001, "Laundry", 5)
+task_id, task_title, task_urgency = task
+
+print(task_id, task_title, task_urgency)
+# output: 1001 Laundry 5
+
+user_data = ("python_user", 35, "male")
+username, age, gender = user_data
+print(username, age, gender)
+# output: python_user 35 male
+```
+
+---
+
+Retrieving consecutive items using the starred expression
+
+In the preceding section, we retrieved multiple items by using the one-to-one unpacking technique, which works well with tuples that contain a few items. When the tuples have more items, we may want to retrieve some items as separate variables and some consecutive items as a single variable.
+
+```python
+player_scores = [6.1, 6.5, 6.8, 7.1, 7.3, 7.6, 8.2, 8.9]
+
+lowest2, *middles2, highest2 = player_scores
+final2 = sum(middles2) / len(middles2)
+ 
+assert lowest0 == lowest2 == player_scores[0]
+assert middles0 == middles2 == player_scores[1:-1]
+assert highest0 == highest2 == player_scores[-1]
+```
+
+A starred expression produces a `list` object of the captured items, regardless of the data type of the original sequence. We can observe this effect with a str object, as shown in the following code snippet. Don’t make the mistake of assuming that the variable b is a str object consisting of all the characters in the middle:
+
+```python
+a, *b, c = "abcdefg"
+assert b == ['b', 'c', 'd', 'e', 'f']
+```
+
+`The number of captured items in the list object can be zero`. If all items are unpacked with the proper number of variables, leaving zero items to account for, the starred expression produces an empty list. Observe this effect:
+
+`One assignment can use only one starred expression.` Trying to use two starred expressions is a syntax error. The reason is simple: a starred expression is intended to capture all items that are not accounted for, so when two starred expressions are used, it’s impossible to determine which one should capture which items:
+
+---
+
+Denoting unwanted items with underscores to remove distraction
+
+`task_id, _, _, task_status = task`
+
+- You can use as many underscores as applicable.
+- The underscores are valid variable names.
+- You can combine an asterisk and underscore in the starred expression. The following code snippet shows an example:
+
+```python
+task = (1001, "Laundry", "Wash clothes", "completed") 
+task_id, *_, task_status = task
+```
+
+---
+
+You can use parentheses to create layers during unpacking.
+
+```python
+list = [1, (2, 3), 4]
+
+a, (b, c), d = list
+print(a, b, c, d) # 1 2 3 4
 ```
 
 ## Functions
