@@ -60,7 +60,7 @@ When you run the command `uv run pdf-converter Ses3.1sum.pdf`, `Path.resolve()` 
 
 ---
 
-`Path.expanduser()` return a new path with expanded ~ and ~user constructs, as returned by `os.path.expanduser()`. If a home directory can’t be resolved, RuntimeError is raised.
+`Path.expanduser()` return a new path with expanded `~` and `~user` constructs, as returned by `os.path.expanduser()`. If a home directory can’t be resolved, `RuntimeError` is raised.
 
 On Unix and Windows, return the argument with an initial component of `~` or `~user` replaced by that _user_’s home directory.
 

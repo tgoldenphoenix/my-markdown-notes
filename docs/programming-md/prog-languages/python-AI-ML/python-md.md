@@ -46,9 +46,9 @@ In Python, the `None` keyword represents the absence of a value or a null value.
 
 ## Dictionary & Set
 
-`Dictionaries` (written with curly brackets `{}`) are used to store data values in `key:value` pairs. A dictionary is a collection which is ordered, changeable (mutable) and do NOT allow duplicates.
+`Dictionaries` (written with curly brackets `{}`) are used to store data values in `key:value` pairs. A dictionary is a collection which is ordered, changeable (mutable) and do NOT allow duplicated keys.
 
-What makes `dict` different from `list`, `tuple`, and set is the fact that it contains key-value pairs instead of individual objects.
+What makes `dict` different from `list`, `tuple`, and `set` is the fact that it contains key-value pairs instead of individual objects.
 
 - Dictionaries are changeable, meaning that we can change, add or remove items after the dictionary has been created.
 - As of Python version 3.7, dictionaries are ordered. In Python 3.6 and earlier, dictionaries are unordered.
@@ -91,7 +91,7 @@ Each key in a `dict` object and each item in a `set` object has a corresponding 
 
 ---
 
-When objects are unhashable, they can’t serve as dict keys or set items.
+When objects are unhashable, they can’t serve as `dict` keys or `set` items.
 
 ```python
 failed_dict = {[0, 2]: "even"}
@@ -306,9 +306,21 @@ for user, status in users.items():
         active_users[user] = status
 ```
 
-### The range() Function
+### The 	range() Function
 
-k
+If you do need to iterate over a sequence of numbers, the built-in function [`range()`](https://docs.python.org/3/builtins/stdtypes.html#range "range") comes in handy. It generates arithmetic progressions:
+
+```python
+>> for i in range(5):
+    print(i)
+0
+1
+2
+3
+4
+```
+
+The given end point is never part of the generated sequence; `range(10)` generates 10 values, the legal indices for items of a sequence of length 10. It is possible to let the range start at another number, or to specify a different increment (even negative; sometimes this is called the ‘step’)
 
 ## Iterables and Iterations
 
@@ -1054,8 +1066,6 @@ Python supports multiple inheritance (a class can inherit from two or more paren
 
 Python does not have the `extends` keyword.
 
-We use a custom class instead of a named tuple-based data model here. A custom class gives us the flexibility of changing the instance object’s attributes, which we can’t do with a named tuple mode
-
 ### The `__init__()` method
 
 The constructor is the `__init__` function that you define.
@@ -1213,9 +1223,9 @@ we define a class method called `task_from_dict` with `@classmethod`. In the bod
 
 From a general perspective, a class method is used mostly as a `factory method`, meaning that this kind of method is used to create an instance object from a particular form of data.
 
-### Apply access control to a class
+### Apply Access Control to a class
 
-The implication of encapsulation in OOP is that you apply finer access control to the class. You expose only attributes and methods that users need to access and nothing more.
+The implication of **encapsulation** in OOP is that you apply finer access control to the class. You expose only attributes and methods that users need to access and nothing more.
 
 ```python
 class Task:
@@ -1237,15 +1247,14 @@ class Task:
 
 User should not be able to call `format_note()` directly. The method is intended to be used internally only.
 
-No, Python does not have a `protected` keyword, nor does it have `private` or `public` keywords.  
-Python has no formal mechanism that restricts access to any attribute or method. In other words, everything in a class is public.
+No, Python does not have a `protected` keyword, nor does it have `private` or `public` keywords. Python has no formal mechanism that restricts access to any attribute or method. In other words, everything in a class is public.
 
 - The convention in creating an access-control mechanism is to use underscores as the prefix for the attribute or method:
-  - A one-underscore prefix means protected
-  - and a double-underscore prefix means `private`
+  - A one-underscore prefix means `protected`: `def _protected_method()`
+  - And a double-underscore prefix means `private`:
 - The same mechanism applies to creating protected and private attributes.
 
-However, `__init__` is obviously not a private method.
+However, `__init__` is obviously not a private method. Dunder methods such as `__init__` are not private.
 
 ---
 
@@ -1378,7 +1387,7 @@ subclasses inherit protected methods; subclass do not inherit private methods
 
 ## Dunder Methods
 
-`dunder` = double underscore. It refers to special methods or attributes that start and end with two underscores, like `__init__` or `__str__`. These are also called `Magic Methods` because they aren't usually called by you directly. Instead, they are "magically" called by the Python interpreter behind the scenes when you perform certain actions.
+`dunder` (double underscore) methods refers to special methods or attributes that start and end with two underscores, like `__init__` or `__str__`. These are also called `Magic Methods` because they aren't usually called by you directly. Instead, they are "magically" called by the Python interpreter behind the scenes when you perform certain actions.
 
 Magic methods are special methods whose names start and end with double underscores, like `__init__()` and `__str__()`. Because of the double underscores, they are also called dunder methods (short for "double underscore").
 
