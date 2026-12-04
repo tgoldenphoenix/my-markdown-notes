@@ -95,4 +95,3 @@ when `args` is `None`, it automatically reads `sys.argv[1:]` (everything after t
 `argv` (short for **argument vector**) is an optional list of command-line arguments passed into `main()`, typed as `list[str] | None = None`.
 
 `argv[0]` is the script name (it is operating system dependent whether this is a full pathname or not).
-

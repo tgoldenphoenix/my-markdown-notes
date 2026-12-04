@@ -50,6 +50,34 @@ This is one of the most surprising and dangerous facts about modern programming.
   - Không dùng chung bộ nhớ. Nếu Process 1 bị crash, Process 2 vẫn sống
   - Cần Lock File: để ngăn hai process này dẫm chân lên nhau khi cùng ghi vào một file log hoặc database
 
+### Adrepo
+
+This project uses **classic Java 8 thread-based concurrency** combined with **OS-level multi-process scheduling**:
+
+Multi-process via `crontab` + DB Queues (outer layer)
+
+- Independent JVM batch processes are triggered by `crontab/` and `shell/` scripts.
+- Work is distributed across servers/processes using database queue tables (`get_report_queue`, `get_master_queue`) with status flags and `server_id`.
+
+Fixed Thread Pools (`ExecutorService` + `Runnable`) — primary in-process model
+
+- Most batches spin up `Executors.newFixedThreadPool(...)` (with pool sizes often loaded from the `consts` DB table via `ConstsDao`) and submit `Runnable` worker tasks, e.g.:
+  - AbstractBatchGetAdvertiserList.java
+  - BatchDownloadReportLAP.java
+  - GetMasterFacebookService.java
+- A few jobs nest thread pools (e.g., an outer pool per account/advertiser submitting to an inner pool for media/image downloads).
+
+Raw `Thread` Subclasses (`extends Thread`) — legacy worker model
+
+- Several core download and master-sync base classes extend `Thread` directly:
+  - AbstractDownloadReport.java
+  - AbstractEtlDownloadReport.java
+  - AbstractMultiMaster.java
+  - AbstractDownloader.java
+  - PfTiktokCreateReportForQueueList.java
+
+Not used: no `CompletableFuture`, `Callable`, `parallelStream()`, reactive streams, or actor/async frameworks.
+
 ## Concurrency vs Parallelism
 
 Concurrency (đồng thời) và `parallelism` (song song).

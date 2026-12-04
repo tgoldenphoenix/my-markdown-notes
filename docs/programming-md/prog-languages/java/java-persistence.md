@@ -53,6 +53,44 @@ try (PreparedStatement pstmt = con.prepareStatement(updatePositionSql)) {
 - executeUpdate() for updating the data or the database structure
 - execute() can be used for both cases above when the result is unknown
 
+## ORM
+
+Object Relational Mapping (ORM) is a technique used in creating a "bridge" between object-oriented programs and, in most cases, relational databases.
+
+An ORM tool is software designed to help OOP developers interact with relational databases. So instead of creating your own ORM software from scratch, you can make use of these tools. Every ORM tool is built differently so the methods are never the same, but the general purpose is similar.
+
+Nếu không dùng ORM thì phải dùng `PreparedStatement`, viết kiểu dài dòng này
+
+```java
+public List<Account> findAllAccount() {
+    Connection conn = null;
+    PreparedStatement pstm = null;
+    ResultSet rs = null;
+    try {
+        String sql = "SELECT *"
+                  + " FROM account"
+                  + " WHERE DELETED = " + DELETED.NO.asInt
+                  + " AND STATUS IN (" + StringUtils.join(STATUS.getActivedStateList(), ",") + ")";
+        conn = connectOpenDBCommon();
+        pstm = conn.prepareStatement(sql);
+        rs = pstm.executeQuery();
+        return Account.convertRsToAccountList(rs);
+    } catch (SQLException e) {
+        throw new RuntimeException(e);
+    } finally {
+        closeResultSet(rs);
+        closeStatement(pstm);
+        closeConnection(conn);
+    }
+}
+```
+
+Most OOP languages have a variety of ORM tools that you can choose from. Here are some of the most popular for Java, Python, PHP, and .NET development:
+
+- Java: Hibernate
+- Python: Django
+- .Net: Entity Framework
+
 ## JPA & Hibernate
 
 **JPA (Java Persistence API)** is a Java standard/specification (it is NOT a tool) that allows us to bind Java objects to records in a relational database. It’s one possible approach to do ORM, allowing the developer to retrieve, store, update, and delete data in a relational database using Java objects. Several implementations are available for the JPA specification.  

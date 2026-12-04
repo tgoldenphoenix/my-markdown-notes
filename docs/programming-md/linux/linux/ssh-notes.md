@@ -2,10 +2,6 @@
 
 Muốn connect SSH thì firewall phải allow SSH traffic.
 
-- Inbound SSH connectivity
-  - SSH Client (Local Machine): Initiates the connection (e.g., you type `ssh user@remote-ip`).
-  - SSH Server (Remote Host): Listens passively on a specific port, waiting to accept the incoming connection.
-
 ## The importance of Encryption
 
 In the beginning, there was `Telnet` for login connections over a network at any rate. The Telnet protocol was fast and reliable and, in an innocent world made up of smaller and simpler networks, perfectly serviceable. Back then, the fact that Telnet sessions sent their data packets without encryption wasn’t a big deal.
@@ -396,8 +392,9 @@ You should no longer assume that `DSA` is supported by all implementations of Op
 
 ## Terminologies
 
-- SSH server
-- SSH client
+- Inbound SSH connectivity
+  - SSH Client (Local Machine): Initiates the connection (e.g., you type `ssh user@remote-ip`).
+  - SSH Server (Remote Host): Listens passively on a specific port, waiting to accept the incoming connection.
 
 server public key
 
