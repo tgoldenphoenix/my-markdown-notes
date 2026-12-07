@@ -1394,3 +1394,12 @@ Magic methods are special methods whose names start and end with double undersco
 You do not call magic methods directly. Python calls them for you, automatically, in certain situations - like when an object is created, printed, or compared to another object.
 
 `__init__()` runs automatically when an object is created, and `__str__()` runs automatically when the object is printed.
+
+## The `with` statement
+
+kkk
+
+## Terminologies
+
+**Unravelled syntax** (often called **desugared code**) means rewriting a compact, high-level Python shortcut (like a `with` statement) into the explicit, step-by-step `try...except...finally` Python code that performs the exact same steps under the hood.
+

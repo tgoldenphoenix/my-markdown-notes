@@ -61,6 +61,27 @@ In transport mode, only the payload of the IP packet is usually encrypted or aut
 
 In tunnel mode, the entire IP packet is encrypted and authenticated. It is then encapsulated into a new IP packet with a new IP header. Tunnel mode is used to create virtual private networks for network-to-network communications (e.g. between routers to link sites), host-to-network communications (e.g. remote user access) and host-to-host communications (e.g. private chat).
 
+## Encryption & Encoding
+
+Base64 encoding is a way of translating raw binary data (1s and 0s) into plain, printable ASCII text characters (`A–Z`, `a–z`, `0–9`, `+`, `/`, and `=` for padding) so that binary data can safely travel through text-only systems without getting corrupted.
+
+It is not encryption—anyone can decode Base64 back into the exact original bytes instantly with zero secret key.
+
+An Ed25519 public key is actually 32 bytes of raw binary data (plus a short header). If you pasted raw binary bytes directly into `~/.ssh/known_hosts` or `authorized_keys`:
+
+- Some bytes would map to invisible control characters like **newline (`\n`)**, **null (`\0`)**, or **space (` `)**.
+- SSH parsers split `known_hosts` lines by spaces and newlines—a raw binary byte matching `0x0A` (newline) or `0x20` (space) would literally break the line in half and corrupt the key.
+
+Base64 guarantees the output contains **only safe, single-line text characters** with no spaces, quotes, or line breaks.
+
+---
+
+A **SHA-256 fingerprint** is _a unique, fixed-length digital ID created by running data—like a file, message, or security certificate—through the SHA-256 cryptographic hash algorithm_. It always produces a 256-bit (32-byte) value, which usually shows up as a 64-character hexadecimal string.
+
+### ssh-ed25519
+
+`ssh-ed25519` is the modern, default public-key signature algorithm used in Secure Shell (SSH) connections, based on the Edwards-curve Digital Signature Algorithm (EdDSA). It has been supported in OpenSSH since version 6.5 (2014) and became the default algorithm in OpenSSH 9.5 (2023).
+
 ## Terms
 
 confident: tự tin | confidential: bảo mật

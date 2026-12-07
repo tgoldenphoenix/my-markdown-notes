@@ -18,7 +18,18 @@ In the beginning, there was `Telnet` for login connections over a network at any
 
 ## ssh commands
 
-kkk
+They actually **do** match — they are just two different ways of displaying the exact same key!
+
+- **What your machine showed (`ssh-ed25519 AAAA...`):** The **full raw public key** encoded in Base64.
+- **What GitHub showed (`SHA256:vYyCFMN...`):** The **SHA-256 fingerprint** (a short, fixed-length hash summary) of that exact same public key.
+
+GitHub displays the fingerprint instead of the long key string so the Settings page stays clean and easy to scan.
+
+Run `ssh-keygen -lf` on your public key file to compute its SHA-256 fingerprint locally:
+
+```bash
+ssh-keygen -lf ~/.ssh/id_ed25519.pub
+```
 
 ## What is SSH
 
@@ -380,7 +391,33 @@ Git Bash actually ships with its own separate built-in version of OpenSSH locate
 
 Because Git Bash prioritizes its internal `/usr/bin/` binaries over Windows system paths, typing `ssh` inside Git Bash will, by default, run Git Bash's own SSH client, not the Windows System32 one.
 
-###
+### The known_host file
+
+A known\_hosts file is a crucial component of the SSH protocol and can be found in the.ssh directory. 
+
+The public keys of the hosts that a user has accessed are kept in the known\_hosts file. This is a crucial file that saves the user’s identification to your local machine, ensuring that they are connecting to a real server. Additionally, it aids in preventing [man-in-the-middle](https://www.ssh.com/academy/attack/man-in-the-middle) attacks.
+
+You are asked if you wish to add the remote hosts to the known\_hosts file whenever you establish an SSH connection to a new remote server.
+
+`~/.ssh/known_hosts` does not contain your private keys or passwords, so it cannot be used directly to log in—but it _does_ leak infrastructure metadata (the hostnames and IP addresses of every server you connect to) unless those entries are hashed.
+
+Each line in an SSH `known_hosts` file represents one server public key and follows a space-separated field structure:
+
+```txt
+[marker] hostname(s) keytype base64-encoded-key [comment]
+```
+
+- Hostnames. A comma-separated list of hostnames, IP addresses, or patterns (no spaces allowed). You can use `*` and `?` as wildcards, or prefix a pattern with `!` to negate and exclude a match.
+- Base64-Encoded Key. The actual **public key** string encoded in base64. 
+
+## Host verification
+
+During the SSH handshake, GitHub proves it owns the matching private key. Your client compares the key GitHub presents against this saved string; if they don't match, SSH aborts the connection with a `REMOTE HOST IDENTIFICATION HAS CHANGED!` warning.
+
+## My machines
+
+- Windows thinkpad: public key upload lên <hao.pham@ever-rise.co.jp>
+- wsl thinkpad: public key upload lên anhaophamx@gmail
 
 ## Signature algorithms
 
