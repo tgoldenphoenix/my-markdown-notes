@@ -1,8 +1,10 @@
-# Fashion & textile glossary
+# Fashion & Textile Glossary
 
 ## Fabric
 
-[Canvas](https://en.wikipedia.org/wiki/Canvas) (vải bạt, vải phủ, vải tráng) is an extremely durable plain-woven fabric used for making sails, tents, marquees, backpacks, shelters, as a support for oil painting and for other items for which sturdiness is required, as well as in such fashion objects as handbags, electronic device cases, and shoes. It is popularly used by artists as a painting surface, typically stretched across a wooden frame.
+`Canvas` (vải bạt, vải phủ, vải tráng) is an extremely durable plain-woven fabric used for making sails, tents, marquees, backpacks, shelters, as a support for oil painting and for other items for which sturdiness is required, as well as in such fashion objects as handbags, electronic device cases, and shoes. It is popularly used by artists as a painting surface, typically stretched across a wooden frame.
+
+`Tweed` (vải tuýt) is a rough, woollen fabric, of a soft, open, flexible texture, resembling cheviot or homespun, but more closely woven. 
 
 [Worsted](https://en.wikipedia.org/wiki/Worsted) (/ˈwɜːrstɪd/ or /ˈwʊstɪd/) is a high-quality type of wool yarn, the fabric made from this yarn, and a yarn weight category. The name derives from Worstead (from Old English Wurðestede, "enclosure place"), a village in the English county of Norfolk.
 
