@@ -1397,7 +1397,16 @@ You do not call magic methods directly. Python calls them for you, automatically
 
 ## The `with` statement
 
-kkk
+Python’s [`with`](https://realpython.com/ref/keywords/with/) statement allows you to manage external resources safely by using objects that support the context manager protocol. These objects automatically handle the setup and cleanup phases of common operations.
+
+Use plain `with` whenever the setup and cleanup steps are **synchronous**—meaning they execute immediately in memory or through standard OS calls without needing `await` to pause for network packets or asynchronous I/O.
+
+Local File Operations (`open`, `pathlib.Path.open`): Opening and closing a file descriptor on your local disk happens through synchronous OS system calls (`__enter__` / `__exit__`), not over an async network socket.
+
+```python
+with open("config.json", "r", encoding="utf-8") as f:
+    data = f.read()
+```
 
 ## Terminologies
 
