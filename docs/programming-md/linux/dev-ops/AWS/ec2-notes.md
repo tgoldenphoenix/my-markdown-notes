@@ -27,6 +27,10 @@ The AMI is a special type of virtual appliance for use with the EC2 service. An 
 
 You can view VM logs without needing an SSH connection.
 
+---
+
+Compute‌‍‌‌‌‌‍ refers‌‍ to‍ the‍‌ processing‍‌‍‌‍‌ power‌‌‌‍ needed‍‌ to‌ run‌‍‌‌‍ applications,‍‍‌‍‍ manage‍‍‌ data,‌‌‍‍‌‍‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‌‌‍‌‌‌‍‍‌‍‌‌‍‌‌‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‌‌‍‍‌‍‌‌‍‌‍‌‌‍‍‌‌‌‌‌‌‌‌‌‍‍‌‍‍‍‌‍‌‌‍‌‍‍‍‌‍‍‌‌‍‌‌‌‍‍‌‍‌‌‍‌‌‌‌‍‌‍‍‍‌‌‍‌‌‌‍‍‍‍‌‍‌‍‌‌‌‍‌‌‌‍‌‌‌‌‌‍‌‌‍‌‍‌‌‍‌‍‍‌‌‍‍‍‌‌‍‍‌‌‍‍‍‍‌‍‌ and‍‍ perform‌‍‍ calculations.‍‌‍‌ EC2 is a compute‍‍‍‌ service‍‍ from‌‍ AWS.
+
 ## Choose the VM Size
 
 Virtual Machine size = computing power
