@@ -14,11 +14,15 @@ Creating virtual networks allows you to build closed and secure network environm
 
 ## Security Groups
 
-Control incoming and outgoing traffic to your virtual machine, your database, or your load balancer with a **firewall**. 
+Control incoming and outgoing traffic to your virtual machine, your database, or your load balancer with a **firewall**.  
 For example, use a security group allowing incoming HTTP traffic from the internet to `port 80` of the load balancer. Or restrict network access to your database on port 3306 to the virtual machines running your web servers.
 
 - It is a virtual firewall for your resources.
 - firewall rules = security groups
+
+A `security group` is a set of firewall rules that control the traffic to your instance. To connect through SSH from your local computer to your instance, you need a rule that allows SSH traffic from your local computer.
+
+The IP address of your local computer might change over time if your internet service provider uses dynamic IP assignment. For test instances, it's okay to allow traffic from any IP address (0.0.0.0/0) so that you can always connect even if your IP address changes. However, for production instances, especially those with sensitive data, it's best practice to allow traffic only from known IP addresses.
 
 ## AWS Identity and Access Management (`IAM`)
 
@@ -127,7 +131,9 @@ It is considered the first and most common layer of defense for your individual 
 
 By default, inbound traffic is denied and outbound traffic is allowed.
 
-## Creating a private network in the cloud: Amazon Virtual Private Cloud (VPC)
+## Amazon Virtual Private Cloud (VPC)
+
+Creating a private network in the cloud: Amazon Virtual Private Cloud (VPC)
 
 Control network traffic by defining subnets and routing tables. Doing so allows you to specify private networks that are not reachable from the outside.
 
@@ -160,6 +166,10 @@ There’s an important difference between **security groups and NACLs** (Network
 That’s not true for NACLs. If you open inbound port 80 on an NACL for your subnet, you still may not be able to connect via HTTP. In addition, you need to allow outbound ephemeral ports, because the web server accepts connections on port 80 but uses an ephemeral port for communication with the client. Ephemeral ports are selected from the range starting at 1024 and ending at 65535. If you want to make an HTTP connection from within your subnet, you have to open outbound port 80 and inbound ephemeral ports as well.
 
 Another difference between security group rules and NACL rules is that you have to define the priority for NACL rules. A **smaller rule number** indicates a **higher priority**. Rules are evaluated starting with the lowest-numbered rule. When evaluating an NACL, the first rule that matches a package is applied; all other rules are skipped.
+
+---
+
+k
 
 ### Default Gateway vs VPN Gateway
 

@@ -17,3 +17,7 @@ Because your account is on the **AWS Free Plan**, you are completely protected f
 ## Project
 
 k
+
+## Billing alert
+
+k

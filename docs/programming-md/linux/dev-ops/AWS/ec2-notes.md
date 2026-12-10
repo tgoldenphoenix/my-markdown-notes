@@ -31,11 +31,13 @@ You can view VM logs without needing an SSH connection.
 
 Compute‌‍‌‌‌‌‍ refers‌‍ to‍ the‍‌ processing‍‌‍‌‍‌ power‌‌‌‍ needed‍‌ to‌ run‌‍‌‌‍ applications,‍‍‌‍‍ manage‍‍‌ data,‌‌‍‍‌‍‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‌‌‍‌‌‌‍‍‌‍‌‌‍‌‌‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‌‌‍‍‌‍‌‌‍‌‍‌‌‍‍‌‌‌‌‌‌‌‌‌‍‍‌‍‍‍‌‍‌‌‍‌‍‍‍‌‍‍‌‌‍‌‌‌‍‍‌‍‌‌‍‌‌‌‌‍‌‍‍‍‌‌‍‌‌‌‍‍‍‍‌‍‌‍‌‌‌‍‌‌‌‍‌‌‌‌‌‍‌‌‍‌‍‌‌‍‌‍‍‌‌‍‍‍‌‌‍‍‌‌‍‍‍‍‌‍‌ and‍‍ perform‌‍‍ calculations.‍‌‍‌ EC2 is a compute‍‍‍‌ service‍‍ from‌‍ AWS.
 
+Elasticity‌‍‍‍‍‍‌‌ is‌ the‍‍‍ ability‌ to‍‌ automatically‍‍‌ scale‌‍‍‌ resources‌‌‍ up‍‌‌ or‍‌ down‌‌‍ in‍‌‌‍‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‌‍‌‍‍‍‍‍‍‌‌‌‍‌‍‌‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‍‌‍‍‍‍‍‌‌‍‍‌‌‌‌‌‌‌‌‌‌‌‌‍‌‌‍‌‍‍‌‍‍‍‌‍‍‍‍‌‌‍‌‍‍‍‍‍‍‌‌‌‍‌‍‌‌‌‍‌‍‍‍‌‌‍‌‌‌‍‍‍‍‌‍‌‍‌‌‌‍‌‌‌‍‌‌‌‌‍‍‌‌‌‌‍‍‌‌‍‌‌‍‍‌‍‌‍‌‍‌‌‍‍‍‍‍‌‍‌ response‌ to‌‍ real-time‌ demand.‌‌‌‍
+
 ## Choose the VM Size
 
 Virtual Machine size = computing power
 
-AWS classifies computing power into instance types. An instance type primarily describes the number of virtual CPUs and the amount of memory.
+AWS classifies computing power into `instance types`. An instance type primarily describes the number of virtual CPUs, the amount of memory, storage, and networking capacity.
 
 Instance families are optimized for different kinds of use cases, as described next:
 
@@ -75,6 +77,18 @@ You will learn about a new approach to connect to EC2 instances that does not re
   * You don’t need to allow inbound SSH or RDP connectivity, which limits the attack surface.
   * Open a terminal to your instance directly on the browser.
 
+---
+
+A key pair is set of security credentials that you use to prove your identity when connecting to your instance. The public key is on your instance and the private key is on your computer.
+
+## Network settings
+
+You’ll launch your instance into a subnet in your own virtual private cloud (VPC) within the Amazon cloud. A subnet is a range of IP addresses within your VPC. Your default subnet is a public subnet, which means it will assign a public IP address and provide internet access to your instance from outside the Amazon network.
+
+## Configure storage
+
+An `Amazon EBS` volume is a storage device that functions like a physical hard drive. The root volume is a special EBS volume that stores the AMI, which includes the operating system and software needed to boot your instance.
+
 ## Shutting down a virtual machine
 
 - To avoid incurring charges, you should always turn off virtual machines when you’re not using them. You can use the following four actions to control a virtual machine’s state:
@@ -82,6 +96,11 @@ You will learn about a new approach to connect to EC2 instances that does not re
   2. Stop a running virtual machine. A stopped virtual machine doesn’t incur charges, except for attached resources like network-attached storage. A stopped virtual machine can be started again but likely on a different host. If you’re using network-attached storage, your data persists.
   3. Reboot: Turn off, then on again. You won’t lose any persistent data when rebooting a virtual machine because it stays on the same host.
   4. Terminate: delete the VM. You can’t start a virtual machine that you’ve terminated. The virtual machine is deleted, usually together with its dependencies, like network-attached storage and public and private IP addresses. A terminated virtual machine doesn’t incur charges.
+
+## Pricing
+
+- On-Demand‍‍‌‌‌‌‍ Instances:‍‍‌‍‌‌‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‍‌‌‌‌‌‍‌‌‍‍‍‍‍‌‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‍‍‌‌‍‌‌‌‍‍‍‍‌‌‌‍‌‌‍‌‌‌‌‌‌‌‍‌‌‍‌‍‍‌‌‍‌‌‍‍‍‍‌‌‌‌‌‍‌‌‍‍‍‍‍‌‌‌‍‌‍‍‍‌‌‍‌‌‌‍‍‍‍‌‍‌‍‌‌‌‍‌‌‌‍‌‌‌‍‌‌‌‌‍‍‍‌‍‍‍‌‍‌‌‌‌‌‍‍‍‍‍‌‌‍‍‌‍‍‍‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‍‌‌‌‌‌‍‌‌‍‍‍‍‍‌‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‍‍‌‌‍‌‌‌‍‍‍‍‌‌‌‍‌‌‍‌‌‌‌‌‌‌‍‌‌‍‌‍‍‌‌‍‌‌‍‍‍‍‌‌‌‌‌‍‌‌‍‍‍‍‍‌‌‌‍‌‍‍‍‍‌‍‌‌‌‍‍‍‍‌‍‌‍‍‍‍‍‍‍‍‌‌‌‍‍‌‌‍‌‍‌‍‍‌‍‌‍‌‌‌‍‍‍‍‌‍‌‌‍‌‌‍‌‍‌‍‍‍‌‌‌‌‌‍‌‌‍‍‍‍‍‌‌‌‍‌‍‍‌‌‌‍‌‌‌‍‍‍‍‌‌‍‌‌‍‌‍‍‍‌‍‌‍‍‌‍‍‍‍‍‌‍‌‍‌‍‍‍‌‍‌‌‍‌‍‍‍‌‌‌‍‍‍‍‍‌‍‍‌‌‌‌‌‍‌‌‍‍‍‍‍‌‌‌‍‌‍‍‌‍‌‍‌‌‌‍‍‍‍‍‌‍‌‍‌‌‍‍‌‍‌‍‍‍‍‍‍‍‍‌‍‌‌‍‍‌‍‌‌‌‌‍‌‌‌‌‍‍‌‌‌‌‍‌‌‌‍‍‌‌‌‌‌‍‌‌‍‍‍‍‍‌‌‌‍‌‍‌‍‌‌‍‌‌‌‍‍‍‍‌‌‌‍‍‌‍‍‍‍‌‍‍‍‌‌‍‌‌‌‌‍‌‌‌‍‍‌‍‍‍‌‌‍‍‍‍‌‍‍‍‍‌‌ Pay‍‌‌‍‌‌ only‍‍ for‍ the‌ compute‌‍ capacity‍ you‌ consume‍ with‍‍ no‍‍‍‍‌ upfront‍‌ payments‍‌ or‍‍‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‌‌‌‍‌‍‍‍‌‍‍‌‌‌‌‌‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‌‌‌‌‍‌‌‌‌‍‍‍‍‌‍‍‍‍‍‍‌‌‍‌‍‍‌‌‍‌‍‌‍‍‍‌‌‍‍‍‌‌‌‍‌‍‍‍‌‍‍‌‌‌‌‌‌‌‍‌‍‍‍‌‌‍‌‌‌‍‍‍‍‌‍‌‍‌‌‌‍‌‌‌‍‌‌‌‌‍‌‌‌‍‌‍‌‍‍‌‍‍‍‌‍‌‌‍‍‍‍‍‍‍‌‍‍‍‌‌ long-term‌‍ commitments‍‌‌‌ required.‍‍‌‍‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‌‌‌‍‌‍‍‍‌‍‍‌‌‌‌‌‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‌‌‌‌‍‌‌‌‌‍‍‍‍‌‍‍‍‍‍‍‌‌‍‌‍‍‌‌‍‌‍‌‍‍‍‌‌‍‍‍‌‌‌‍‌‍‍‍‌‍‍‌‌‌‌‌‌‌‍‌‍‍‍‍‌‍‌‌‌‍‍‍‍‌‍‌‍‍‍‍‍‍‍‍‌‌‌‍‍‌‌‍‌‍‍‍‍‍‌‌‍‌‌‍‌‌‌‌‍‍‌‌‍‌‍‌‍‌‍‌‌‌‌‍‌‍‍‍‌‍‍‌‌‌‌‌‌‌‍‌‍‍‌‌‌‍‌‌‌‍‍‍‍‌‌‍‌‌‍‌‍‍‍‌‍‌‍‍‍‌‌‌‌‍‌‍‌‍‍‍‍‍‍‍‌‌‌‌‌‍‍‌‍‌‌‍‌‍‌‌‌‌‌‍‌‍‍‍‌‍‍‌‌‌‌‌‌‌‍‌‍‍‌‍‌‍‌‌‌‍‍‍‍‍‌‍‌‍‌‌‍‍‌‍‌‍‍‍‍‍‌‌‌‌‌‍‌‌‍‌‍‌‍‌‌‌‌‌‍‌‌‌‍‍‍‍‌‌‍‍‌‌‌‍‌‍‍‍‌‍‍‌‌‌‌‌‌‌‍‌‍‌‍‌‌‍‌‌‌‍‍‍‍‌‌‌‍‍‌‍‍‍‍‌‍‍‍‌‌‌‍‍‍‍‍‍‍‍‍‌‌‌‌‌‍‍‌‍‌‍‌‍‍‌‌‌‌‌‌‍
+- Reserved‌‌‌‌‍‍‌ Instances:‍‌‌‌‍‌‌‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‍‌‌‍‍‌‍‍‌‌‌‍‌‍‍‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‌‍‌‌‍‌‍‍‌‍‍‍‍‌‍‌‌‍‍‍‌‍‌‍‌‍‍‌‌‌‍‌‍‍‍‍‌‌‍‌‍‍‌‌‍‍‌‍‍‌‌‌‍‌‍‍‌‌‍‌‍‍‍‌‌‍‌‌‌‍‍‍‍‌‍‌‍‌‌‌‍‌‌‌‍‌‌‌‍‌‌‌‌‍‍‍‌‍‌‌‌‌‍‌‌‍‌‍‌‌‌‌‍‍‌‌‍‌‍‌‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‍‌‌‍‍‌‍‍‌‌‌‍‌‍‍‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‌‍‌‌‍‌‍‍‌‍‍‍‍‌‍‌‌‍‍‍‌‍‌‍‌‍‍‌‌‌‍‌‍‍‍‍‌‌‍‌‍‍‌‌‍‍‌‍‍‌‌‌‍‌‍‍‌‌‍‌‍‍‍‍‌‍‌‌‌‍‍‍‍‌‍‌‍‍‍‍‍‍‍‍‌‌‌‍‍‌‌‌‌‍‌‌‍‌‍‍‍‍‌‍‌‍‌‍‌‌‍‌‌‍‌‍‌‌‌‍‍‍‌‌‍‍‌‍‍‌‌‌‍‌‍‍‌‌‍‌‍‍‌‌‌‍‌‌‌‍‍‍‍‌‌‍‌‌‍‌‍‍‍‌‍‌‍‍‌‍‌‍‍‌‍‌‍‍‌‍‌‍‌‍‌‌‍‍‍‍‌‌‌‍‍‍‌‌‌‌‍‍‌‌‍‍‌‍‍‌‌‌‍‌‍‍‌‌‍‌‍‍‌‍‌‍‌‌‌‍‍‍‍‍‌‍‌‍‌‌‍‍‌‍‌‍‍‍‍‌‌‌‌‌‍‍‌‌‍‌‍‍‌‌‌‍‍‌‍‌‍‌‍‌‌‍‍‌‍‌‍‍‌‌‍‍‌‍‍‌‌‌‍‌‍‍‌‌‍‌‍‌‍‌‌‍‌‌‌‍‍‍‍‌‌‌‍‍‌‍‍‍‍‌‍‍‍‌‍‍‌‍‍‍‌‍‍‍‌‌‌‍‌‍‍‍‌‍‌‍‌‌‍‍‌‍‍‌ Get‍‌‌‍‌ a savings‍‍‍ of‌‍‍ up‍‌‍‌ to‌‌‌ 75‍‌‍‌ percent‍ by‍‍‌‌‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‍‍‍‍‍‌‍‌‍‌‍‍‍‍‍‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‌‍‍‌‌‌‌‍‌‍‍‍‌‌‍‌‌‌‌‌‍‌‍‍‌‍‌‍‌‌‌‍‍‌‌‌‌‌‍‌‍‍‍‍‍‍‌‍‌‍‌‍‍‍‍‍‌‌‍‌‍‍‍‌‌‍‌‌‌‍‍‍‍‌‍‌‍‌‌‌‍‌‌‌‍‌‌‌‌‌‌‍‌‍‌‌‌‌‍‍‍‌‍‍‌‌‍‌‌‍‍‍‍‌‌‍‌‍‍‌ committing‍‌ to‌‌ a 1-year‍‍‌‌‌ or‌‌ 3-year‌‍‍‌‍ term‌‍ for‍ predictable‌‍‍‍‌‍‌ workloads‌‌‍‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‍‍‍‍‍‌‍‌‍‌‍‍‍‍‍‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‌‍‍‌‌‌‌‍‌‍‍‍‌‌‍‌‌‌‌‌‍‌‍‍‌‍‌‍‌‌‌‍‍‌‌‌‌‌‍‌‍‍‍‍‍‍‌‍‌‍‌‍‍‍‍‍‌‌‍‌‍‍‍‍‌‍‌‌‌‍‍‍‍‌‍‌‍‍‍‍‍‍‍‍‌‌‌‍‍‍‌‍‍‍‌‌‌‌‌‍‌‍‌‍‌‌‌‍‍‌‍‌‍‍‌‍‌‌‌‍ using‌‍‌‌ specific‌‌‍‍ instance‌‌ families‌‍‍ and‌‌‌ AWS‍‍ Regions.‍‌‍‌‍‍‍‍‍‍‍‌‍‌‍‌‍‍‍‍‍‌‌‍‌‍‍‌‌‌‍‌‌‌‍‍‍‍‌‌‍‌‌‍‌‍‍‍‌‍‌‍‍‌‌‍‌‌‍‌‌‍‍‍‌‌‌‍‍‍‍‍‌‌‌‌‍‍‌‌‌‌‌‌‍‍‍‍‍‍‍‌‍‌‍‌‍‍‍‍‍‌‌‍‌‍‍‌‍‌‍‌‌‌‍‍‍‍‍‌‍‌‍‌‌‍‍‌‍‌‍‍‍‍‍‌‍‌‍‍‍‍‍‍‍‍‍‌‌‍‍‍‌‌‌‌‍‍‌‌‌‍‌‍‍‍‍‍‍‍‍‌‍‌‍‌‍‍‍‍‍‌‌‍‌‍‌‍‌‌‍‌‌‌‍‍‍‍‌‌‌‍‍‌‍‍‍‍‌‍‍‍‌‌‍‌‌‍‍‍‍‍‍‍‌‍‍‌‌‌‍‌‌‌‍‌‌‍‍‍‍‌‌‌‍
 
 ## Allocating a public IP address
 
@@ -91,11 +110,15 @@ AWS offers a service called `Elastic IPs` for allocating fixed public IP address
 
 ## Load Balancer
 
-Load Balancer is part of the EC2 service.
+ELT (Elastic‌‍‍‍ Load‍‍‌‌ Balancing‌‍‍‍‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‍‍‌‍‌‌‌‍‍‍‌‍‌‍‌‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‍‌‍‌‍‍‍‍‍‌‌‌‌‍‍‌‍‌‌‌‌‌‍‍‌‍‍‌‍‍‍‍‍‌‌‌‌‍‍‌‍‍‍‌‍‌‌‌‍‍‍‌‍‌‍‌‌‌‍‌‍‍‍‌‌‍‌‌‌‍‍‍‍‌‍‌‍‌‌‌‍‌‌‌‍‌‌‌‍‍‌‍‌‍‍‌‍‌‍‌‍‌‍‌‍‍‌‌‍‌‍‌‍‌‌‍‍‍‍‍‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‍‍‌‍‌‌‌‍‍‍‌‍‌‍‌‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‍‌‍‌‍‍‍‍‍‌‌‌‌‍‍‌‍‌‌‌‌‌‍‍‌‍‍‌‍‍‍‍‍‌‌‌‌‍‍‌‍‍‍‌‍‌‌‌‍‍‍‌‍‌‍‌‌‌‍‌‍‍‍‍‌‍‌‌‌‍‍‍‍‌‍‌‍‍‍‍‍‍‍‍‌‌‌‍‌‍‌‍‌‍‌‍‍‌‍‌‌‍‍‍‌‌‌‍‌‍‍‍‌‍‍‍‍‍‌‌‍‍‍‌‍‌‌‌‍‍‍‌‍‌‍‌‌‌‍‌‍‍‌‌‌‍‌‌‌‍‍‍‍‌‌‍‌‌‍‌‍‍‍‌‍‌‍‍‌‌‍‍‍‌‍‌‍‌‌‌‌‌‍‍‍‍‌‍‍‌‍‌‍‍‍‍‌‍‍‌‍‍‍‌‍‌‌‌‍‍‍‌‍‌‍‌‌‌‍‌‍‍‌‍‌‍‌‌‌‍‍‍‍‍‌‍‌‍‌‌‍‍‌‍‌‍‍‍‌‌‌‌‌‌‍‍‌‍‍‌‍‍‌‍‌‍‍‍‍‍‍‍‌‌‍‍‍‌‍‍‍‍‍‌‍‌‌‌‍‍‍‌‍‌‍‌‌‌‍‌‍‌‍‌‌‍‌‌‌‍‍‍‍‌‌‌‍‍‌‍‍‍‍‌‍‍‍‌‍‍‍‍‌‍‍‍‍‍‍‍‌‌‌‍‍‍‍‍‌‍‌‌‌‍‍‍‌‌‍‌, Load Balancer) is part of the EC2 service.
 
 The load balancer performs health checks to ensure requests are routed only to healthy targets. 
 
 **Virtual machines instances** can be started and stopped on demand to fulfill your computing needs within minutes. Being able to install software on virtual machines enables you to execute your computing tasks without needing to buy or rent hardware.
+
+Elastic‌‍‍‌‍ Load‌‌‌‍ Balancing‌‌‌ (ELB)‍‍‍‌‌ automatically‌‍‍ distributes‍‍‍ incoming‍‌‌ application‍‍‌‍ traffic‌‍ across‌‍‌‍‌‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‌‍‌‍‍‍‍‌‌‍‍‌‍‌‍‍‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‌‍‌‍‌‌‍‍‌‌‌‌‌‍‍‍‍‍‍‌‌‌‌‌‍‍‍‌‌‍‌‍‌‌‌‍‌‌‌‌‌‍‌‍‍‍‍‌‌‍‍‌‍‌‍‍‌‌‍‌‍‍‍‌‌‍‌‌‌‍‍‍‍‌‍‌‍‌‌‌‍‌‌‌‍‌‌‌‌‌‌‌‌‌‍‌‍‌‍‌‌‍‍‍‌‍‌‍‍‍‍‍‌‍‍‌‌‌‍‌ multiple‍‌‌‍ resources,‌‍‍‌‍ such‍‍‌‍ as‍‌‌‍ EC2‍‌‍‌‍‍‌‌‍ instances,‍‍‍‍ to‍‍‌‍ optimize‍‌‌‌‌ performance‍‌‌‌‌ and‌‍ reliability.‌‍‌‌‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‌‍‌‍‍‍‍‌‌‍‍‌‍‌‍‍‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‌‍‌‍‌‌‍‍‌‌‌‌‌‍‍‍‍‍‍‌‌‌‌‌‍‍‍‌‌‍‌‍‌‌‌‍‌‌‌‌‌‍‌‍‍‍‍‌‌‍‍‌‍‌‍‍‌‌‍‌‍‍‍‍‌‍‌‌‌‍‍‍‍‌‍‌‍‍‍‍‍‍‍‍‌‌‌‍‍‌‍‌‍‌‍‌‌‍‌‍‌‌‍‌‍‌‍‌‌‍‍‍‍‍‍‍‌‌‍‌ A‍‍‍‍‌ load‌‌‌‍ balancer‍‍‍‍‌ serves‌‍‌‍ as‍‍ the‍‍‍ single‍‍‍‌ point‌‍‍‌ of‍‌‌‌ contact‍‍ for‌‍ all‌‍‌ incoming‌‍‍‌‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‌‍‌‍‍‍‍‌‌‍‍‌‍‌‍‍‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‌‍‌‍‌‌‍‍‌‌‌‌‌‍‍‍‍‍‍‌‌‌‌‌‍‍‍‌‌‍‌‍‌‌‌‍‌‌‌‌‌‍‌‍‍‍‍‌‌‍‍‌‍‌‍‍‌‌‍‌‍‍‌‌‌‍‌‌‌‍‍‍‍‌‌‍‌‌‍‌‍‍‍‌‍‌‍‍‍‌‍‍‌‍‌‌‌‌‍‌‌‌‍‌‌‌‍‍‍‍‌‌‍‍‌‍‍‍‌‌ web‍‌‍‌ traffic‍ to‌‌ an‌‌‍‌ Auto‍‍‍‍ Scaling‍‍‍‌ group.‌‌‍ As‌‍‍‍ the‌‍‌‍‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‌‍‌‍‍‍‍‌‌‍‍‌‍‌‍‍‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‌‍‌‍‌‌‍‍‌‌‌‌‌‍‍‍‍‍‍‌‌‌‌‌‍‍‍‌‌‍‌‍‌‌‌‍‌‌‌‌‌‍‌‍‍‍‍‌‌‍‍‌‍‌‍‍‌‌‍‌‍‍‌‍‌‍‌‌‌‍‍‍‍‍‌‍‌‍‌‌‍‍‌‍‌‍‍‍‍‍‍‌‍‌‌‍‍‌‌‌‍‍‍‍‍‍‌‌‌‍‍‍‍‍‌‌‌‌‍‍ number‍‌‍‌ of‌‍‌ EC2‍‌‌‌‌‍‍‍ instances‍‍ fluctuates‍‌‍‌‍‍‍ in‍‍ response‍‌‌‌ to‍‍ traffic‌‍‍‌‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‌‍‌‍‍‍‍‌‌‍‍‌‍‌‍‍‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‌‍‌‍‌‌‍‍‌‌‌‌‌‍‍‍‍‍‍‌‌‌‌‌‍‍‍‌‌‍‌‍‌‌‌‍‌‌‌‌‌‍‌‍‍‍‍‌‌‍‍‌‍‌‍‍‌‌‍‌‍‌‍‌‌‍‌‌‌‍‍‍‍‌‌‌‍‍‌‍‍‍‍‌‍‍‍‌‍‌‌‍‍‌‌‌‍‌‍‌‌‌‌‍‍‍‍‍‌‍‌‌‍‍‍‍‍‍‌‍ demands,‍‌‍ incoming‌‍‍‌ requests‍‌‌‍ are‍ first‍‌‌‌ directed‍‌‍ to‌ the‍‌‌ load‌‍‍‌‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‌‍‌‍‍‍‍‌‌‍‍‌‍‌‍‍‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‌‍‌‍‌‌‍‍‌‌‌‌‌‍‍‍‍‍‍‌‌‌‌‌‍‍‍‌‌‍‌‍‌‌‌‍‌‌‌‌‌‍‌‍‍‍‍‌‌‍‍‌‍‌‍‍‌‌‍‌‍‍‍‌‌‍‌‌‌‍‍‍‍‌‍‌‍‌‌‌‍‌‌‌‍‌‌‌‌‌‌‌‌‌‍‌‍‌‍‌‌‍‍‍‌‍‌‍‍‍‍‍‌‍‍‌‌‌‍‌ balancer.‍‍ From‍‌‍‍ there,‍‍‌‍ the‍‌‌‍ traffic‌ is‍‍‌‌‍ distributed‍‌‍‍ evenly‍‍‌‍‍‌‍ across‍‌‌ the‌‍‍‌ available‍‌‌ instances.‍‌‌‍‌‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‌‍‌‍‍‍‍‌‌‍‍‌‍‌‍‍‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‌‍‌‍‌‌‍‍‌‌‌‌‌‍‍‍‍‍‍‌‌‌‌‌‍‍‍‌‌‍‌‍‌‌‌‍‌‌‌‌‌‍‌‍‍‍‍‌‌‍‍‌‍‌‍‍‌‌‍‌‍‍‍‍‌‍‌‌‌‍‍‍‍‌‍‌‍‍‍‍‍‍‍‍‌‌‌‍‍‌‍‌‍‌‍‌‌‍‌‍‌‌‍‌‍‌‍‌‌‍‍‍‍‍‍‍‌‌‍‌
+
+Although‌‍‌‌‍‍ ELB‍‌‌ and‍‌‍ `Amazon‌‌‍‍ EC2‌‍‌‍‌‌ Auto‌‍‍‍‌ Scaling‍` are‍ distinct‌‌ services,‌‍‌‍‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‍‍‍‍‍‍‌‍‍‌‍‍‌‍‍‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‍‍‍‍‍‌‍‍‌‍‌‍‌‍‌‌‌‌‍‌‌‌‍‍‍‌‌‌‍‍‍‌‍‌‍‌‍‌‍‍‍‍‍‍‍‍‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‍‌‌‍‌‌‌‍‍‍‍‌‍‌‍‌‌‌‍‌‌‌‍‌‌‌‍‌‍‌‍‍‌‍‌‌‌‍‌‍‌‍‌‌‍‍‍‍‍‌‍‍‌‍‍‌‌‌ they‍‍ work‍‍ in‌ tandem‍‍ to‍‌‍‌‍ enhance‍‌ application‍‌‌ performance‍‍‌‍‍‍‍ and‌‌‍‍ ensure‍‍ high‌‍ availability.‍‍‍‌‍‌‌ Together,‌‌‍‍‍‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‍‍‍‍‍‍‌‍‍‌‍‍‌‍‍‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‍‍‍‍‍‌‍‍‌‍‌‍‌‍‌‌‌‌‍‌‌‌‍‍‍‌‌‌‍‍‍‌‍‌‍‌‍‌‍‍‍‍‍‍‍‍‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‍‍‌‍‌‌‌‍‍‍‍‌‍‌‍‍‍‍‍‍‍‍‌‌‌‍‌‍‍‌‍‌‌‍‍‍‍‌‍‌‌‌‌‍‌‍‌‌‌‍‍‍‍‌‌‌‌‌ they‍‌‍ enable‍‌‌‍ applications‌‌‍‍‍ running‍‍‍ on‍‌ Amazon‌‍‌‌‌ EC2‌‍‍‍‌ to‍‌‌‍ scale‌‌‌‌‌ effectively‍‌‍‌‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‍‍‍‍‍‍‌‍‍‌‍‍‌‍‍‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‍‍‍‍‍‍‍‌‍‍‌‍‌‍‌‍‌‌‌‌‍‌‌‌‍‍‍‌‌‌‍‍‍‌‍‌‍‌‍‌‍‍‍‍‍‍‍‍‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‌‌‌‍‌‌‌‍‍‍‍‌‌‍‌‌‍‌‍‍‍‌‍‌‍‍‍‍‍‍‍‌‍‍‌‍‌‌‍‌‍‌‍‌‌‌‍‌‍‌‍‌‍‍‍‌‌‌ while‌‍‌‍ maintaining‍‌‌‌‌‌ consistent‍‌‌‌‍‌‌ performance.‍‍‌‍‍‍‌‍‍‍‍‍‍‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‌‍‌‍‌‌‌‍‍‍‍‍‌‍‌‍‌‌‍‍‌‍‌‍‍‍‍‌‍‍‍‌‍‍‌‍‌‍‌‍‍‌‌‍‍‌‌‌‍‌‍‌‌‍‌‌‍‌‍‍‍‍‍‍‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‌‍‌‌‍‌‌‌‍‍‍‍‌‌‌‍‍‌‍‍‍‍‌‍‍‍‌‍‍‌‍‍‍‍‌‌‍‍‌‌‌‌‍‍‌‍‍‌‍‌‌‌‌‌‍‌‌‍‌
 
 ## Terminologies
 

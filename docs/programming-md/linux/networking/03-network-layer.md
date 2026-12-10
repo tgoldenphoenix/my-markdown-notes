@@ -151,6 +151,8 @@ The `network address` is the first address of any network, and it is used to ide
 
 ---
 
+A `/24` subnet (`10.0.0.0/24`) contains **256 total IP addresses**, running from `.0` to `.255`. However, `.255` is reserved as the broadcast address, so the highest **usable** IP address for a device is `.254`.
+
 The `broadcast address` is the last address of any network, and like the network address, it can’t be assigned to a host. The broadcast address can be used to address a message to all hosts in the local network. An IPv4 address is a broadcast address if all bits of its host portion are set to 1
 
 `192.168.100.255` is a broadcast address, as indicated by the host portion of 11111111. This address can be used to address a message to all hosts in the 192.168.100.0/24 network.
@@ -336,7 +338,7 @@ It actually requires a DNS lookup (usually configured in the system's hosts file
 
 ---
 
-**The Current Network** `0.0.0.0/8` is ssed by devices to refer to their own network or to signal "any network" (e.g., 0.0.0.0 as the source address).
+**The Current Network** `0.0.0.0/8` is used by devices to refer to their own network or to signal "any network" (e.g., 0.0.0.0 as the source address).
 
 ### Broadcast and Unspecified
 

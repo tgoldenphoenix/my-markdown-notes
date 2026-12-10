@@ -82,6 +82,16 @@ A **SHA-256 fingerprint** is _a unique, fixed-length digital ID created by runni
 
 `ssh-ed25519` is the modern, default public-key signature algorithm used in Secure Shell (SSH) connections, based on the Edwards-curve Digital Signature Algorithm (EdDSA). It has been supported in OpenSSH since version 6.5 (2014) and became the default algorithm in OpenSSH 9.5 (2023).
 
+### RSA
+
+RSA stands for **Rivest Shamir Adleman**, and it was invented by:
+
+1. Ron Rivest
+2. Adi Shamir
+3. Leonard Adleman
+
+RSA comes from the first letters of their last names.
+
 ## Terms
 
 confident: tự tin | confidential: bảo mật
