@@ -64,6 +64,14 @@ Note that the role of a switch is not to provide connectivity between LANs or to
 
 The role of a switch is to provide many ports for end hosts to connect to the LAN. In reality, there could be 40+ end hosts connected to each switch.
 
+---
+
+In a home network, security cameras rely on Layer 2 switching (MAC addresses and ARP) to communicate locally, whether they are plugged in with an Ethernet cable or connected over Wi-Fi.
+
+---
+
+The number of port is rarely the biggest price driver: port speed, Power over Ethernet (PoE), and managed features (like VLANs) can easily make an 8-port switch cost 10x more than a basic 24-port switch.
+
 ## Units of data Transmission
 
 - The following are some common units of measuring bits:
@@ -92,7 +100,7 @@ Cái jack cắm ở 2 đầu cọng dây gọi là `connector`. Cái connector n
 The `8 position 8 contact (8P8C)` connector of an ethernet cable refers to the fact that there are eight pins on the connector: one for each of the eight wires inside of the cable.  
 Another name for this kind of connector is `RJ45` (RJ stands for `Registered Jack`); strictly speaking, this name is not correct, but it is commonly used when referring to Ethernet cables.
 
-The type of cables used for these connections are called `unshielded twisted pair (UTP)` cables. There are also shielded twisted pair (STP) cables, but they are less common, so I will refer to them as UTP throughout this book. Each UTP cable contains eight individual wires inside, twisted together to make four pairs. Let’s examine the meaning of UTP:
+The type of cables used for these connections are called `unshielded twisted pair (UTP)` cables. There are also `shielded twisted pair` (STP) cables, but they are less common, so I will refer to them as UTP throughout this book. Each UTP cable contains eight individual wires inside, twisted together to make four pairs. Let’s examine the meaning of UTP:
 
 - Unshielded—The wires do not have a metallic shield around them. This shield can reduce electromagnetic interference (EMI) but is not present in UTP cables.
 - Twisted pair—The eight wires in the cable are twisted together to form four pairs of two wires each. The twisting of the wires reduces EMI between the wires of each pair.
@@ -118,7 +126,7 @@ When connecting two devices with fiber-optic cables, it’s important to connect
 
 All types of fiber-optic cabling can carry a signal farther than copper cabling, but even within the category of fiber-optic cabling, the maximum supported length can vary greatly.
 
-## The Ethernet header and trailer
+## The Ethernet Header and Trailer
 
 An Ethernet frame = E. header (14 bytes) + layer 3 diagram + E. trailer (4 bytes)
 
@@ -141,48 +149,80 @@ Then, when the frame’s destination host receives the frame, it calculates its 
 
 FCS is the name of the field, but the name for this kind of checksum is `cyclic redundancy check (CRC)`. The term `cyclic` refers to the kind of algorithm used to calculate the checksum. `Redundancy` means that the field is redundant—it expands the size of the message but doesn’t add any additional information. `Check` is self-explanatory—it is used to check if the frame traveled from source to destination without the data being corrupted.
 
-## Frame switching
+## Frame Switching
 
 ### MAC address learning
 
-When a switch has to make a decision about how to forward a frame, it looks up the frame’s destination MAC address in its MAC address table, which is a list of the MAC addresses in the LAN and which port each is connected to.
+When a switch has to make a decision about how to forward a `frame`, it looks up the frame’s destination MAC address in its `MAC address table`, which is a list of the MAC addresses in the LAN and which port (of the switch) each is connected to.
 
 But first, how does a switch build its MAC address table?  
-This is the role of the Source field of the Ethernet header. When a switch receives a frame on one of its ports, it examines the Source field and creates an entry for that MAC address in its MAC address table, associating that MAC address with the port the frame was received on. This entry says “To reach this MAC address, forward the frame out of this port.”  
+This is the role of the Source field of the Ethernet header. When a switch receives a `frame` on one of its ports, it examines the **Source field** and creates an entry for that MAC address in its MAC address table, associating that MAC address with the port the frame was received on. This entry says “To reach this MAC address, forward the frame out of this port.”  
 This makes sense: if a switch receives a frame from MAC address X on port Y, the switch knows it can reach the host with MAC address X out of port Y. This process is called `MAC address learning`.
 
 MAC addresses learned by a switch in this manner are known as `dynamic` MAC addresses—they are automatically (dynamically) learned.  
-This is in contrast to `static` MAC addresses, which are manually (statically) configured, although that is quite rare.  
+This is in contrast to `static` MAC addresses, which are manually (statically) configured, although that is _quite rare_.  
 A switch will remove a dynamic MAC address from its MAC address table after 5 minutes of inactivity (if it doesn’t receive a frame from that MAC address for 5 minutes); this is called `MAC aging`.
 
-### Frame Flooding and forwarding
+### Frame Flooding and Forwarding
 
-A `frame` addressed to a single destination host is called a `unicast` frame. If the switch already has an entry for the frame’s destination MAC address in its MAC address table, it is called a `known unicast frame`.
+A `frame` addressed to a single destination host is called a `unicast frame`. If the switch already has an entry for the frame’s destination MAC address in its MAC address table, it is called a `known unicast frame`.
 
-An `unknown unicast frame` is a frame addressed to a single destination host, but the switch doesn’t have an entry for the frame’s destination MAC address in its MAC address table.
+An `unknown unicast frame` is a frame addressed to _a single destination host_, but the switch doesn’t have an entry for the frame’s destination MAC address in its MAC address table.
 
-To `flood` a frame is to send it out of all ports, except the port the frame was received on. Switches take this action on receiving an `unknown unicast frame`.
+To `flood` a frame is to send it out of _all ports_, except the port the frame was received on. Switches take this action on receiving an `unknown unicast frame`.
 
-- Remember what action a switch takes for each kind of unicast frame:
+- Remember what action a switch takes for each kind of `unicast frame`:
   - Known unicast frame (forward)—The switch will send the frame out of the port specified by the MAC address’s entry in the MAC address table.
   - Unknown unicast frame (flood)—The switch will send the frame out of all ports except the one it was received on.
 
 ---
 
-A switch is `transparent` to its connected hosts; PC1 and PC3 address their messages directly to each other, not to SW1 or SW2, exactly as they would if they were directly connected with a single cable. This is why a message passing through a switch is not considered a hop. Also, switches do not modify the frames they switch in any way; they simply forward or flood them as appropriate.
+A switch is _transparent_ to its connected hosts; PC1 and PC3 address their messages _directly to each other_, not to SW1 (switch 1) or SW2 (switch 2), exactly as they would if they were directly connected with a single cable. This is why a message passing through a switch is _not_ considered a `hop`. Also, switches do _not_ modify the frames they switch in any way; they simply forward or flood them as appropriate.
 
 ---
 
 Although the MAC addresses of a switch’s ports don’t play a role when it is forwarding traffic between hosts, switches periodically exchange messages with each other and learn each other’s MAC addresses in the process.
 
-## Address Resolution Protocol
+## Access Point
+
+Access Point is like a "wireless bridge", not a router.
+
+- When your phone sends data, it wraps the IP packet inside an **802.11 wireless frame** (containing the AP's MAC address and your phone's MAC address) and transmits it over 2.4 GHz, 5 GHz, or 6 GHz radio waves.
+- The Access Point receives the radio signal, strips off the wireless header, wraps the payload in a standard **802.3 wired Ethernet frame**, and passes it into your physical switch/router—recording your phone's MAC address in the switch's MAC table just like a wired device.
+- It's like a translation.
+
+A phone needs an Access Point (AP) because standard switches and routers only speak **wired electrical signals over Ethernet cables**, while your phone only has a _wireless Wi-Fi radio antenna_ (no Ethernet port).
+
+## VLAN
+
+A **VLAN (Virtual Local Area Network)** splits one physical switch into multiple isolated virtual switches inside the exact same piece of hardware.
+
+Without VLANs, every port on a switch belongs to one giant shared network: any broadcast packet (like an ARP request) sent on Port 1 gets flooded out of Ports 2 through 24. With VLANs, you group specific switch ports into numbered virtual networks (e.g., `VLAN 10` for Staff Laptops, `VLAN 20` for Security Cameras), and the switch strictly blocks `frames` from crossing between them at Layer 2.
+
+---
+
+Two hosts on the same physical switch in different VLANs cannot talk to each other directly at Layer 2; their traffic must pass through a Layer 3 routing engine (a router or a Layer 3 switch) to perform Inter-VLAN Routing.
+
+Even though both Ethernet cables plug into the exact same switch box, each VLAN is an isolated Layer 2 broadcast domain and has its own separate IP subnet (for example, VLAN 10 on `192.168.10.0/24` and VLAN 20 on `192.168.20.0/24`).
+
+## Trunk
+
+A `trunk` (or trunk port) is _a single network link_ between two network devices—such as two switches, a switch and a router, or a switch and a Wi-Fi Access Point—configured to carry traffic for _multiple VLANs at the same time_ over one physical cable.
+
+Without a trunk, if you had 3 VLANs on Switch A and needed to connect them to Switch B, you would have to run 3 separate physical cables between the two switches (one cable per VLAN). A trunk solves this by multiplexing all VLANs onto a single cable.
+
+## Spanning Tree Protocol (STP)
+
+???
+
+## Address Resolution Protocol (ARP)
 
 The PCs know each other’s MAC address by using Address Resolution Protocol (ARP).
 
 ARP allows a host to learn the MAC address of another host in the LAN.
 
 - The ARP request message is `broadcast`.
-- The ARP reply is a unicast frame sent to the MAC address of the host that sent the ARP request.
+- The ARP reply is a `unicast frame` sent to the MAC address of the host that sent the ARP request.
 
 A `broadcast frame` is a frame addressed to the `broadcast MAC address: ffff.ffff.ffff`. A switch will flood broadcast frames, like unknown unicast frames. Broadcast frames are used by hosts to send messages to all other hosts in the LAN.
 
@@ -191,6 +231,20 @@ If an ARP request is broadcast (addressed to all other hosts in the LAN), how do
 After the ARP exchange is complete, PC1 knows PC3’s MAC address; it will store PC3’s MAC address in its `ARP table`, which is a list of IP addresses and their associated MAC addresses.
 
 ARP can be thought of as the bridge between Layers 2 and 3 of the TCP/IP model. ARP is used to map a known Layer 3 address (IP address) to an unknown Layer 2 address (MAC address).
+
+---
+
+Every time your PC sends a packet, it uses its **Subnet Mask** to compare its own IP address with the destination IP address.
+
+Destination IP is INSIDE your LAN (Same Subnet)
+
+- How your PC knows: Applying your subnet mask (e.g., `255.255.255.0`) shows the network portion matches your own IP (e.g., `192.168.1.50` talking to `192.168.1.20`).
+- **What happens next:** Your PC checks its local ARP table. If it doesn't know `192.168.1.20`'s MAC address yet, it broadcasts an `ARP Request` ("Who has 192.168.1.20?"), receives the target device's MAC address, and sends the Ethernet frame directly to that device through the switch—never touching the router.
+
+Destination IP is OUTSIDE your Network (Different Subnet)
+
+- **How your PC knows:** The network portion does not match your local subnet (e.g., `192.168.1.50` talking to `8.8.8.8` or an AWS EC2 IP like `54.169.10.5`).
+- What happens next: Your PC looks up its **Default Gateway** (your router's local IP, like `192.168.1.1`)—and here is the neat twist: your PC **still uses ARP**, but instead of ARPing for `8.8.8.8`, it ARPs for the **router's MAC address**. It puts `8.8.8.8` in the Layer 3 IP header, puts the **router's MAC address** in the Layer 2 Ethernet header, and hands the frame to the router to forward out to the internet.
 
 ## Switched Local Area Networks
 

@@ -1,4 +1,6 @@
-# Elastic Compute Cloud (`EC2`) & Load Balancer
+# EC2 & Load Balancer
+
+Elastic Compute Cloud (`EC2`) & Load Balancer
 
 ## The Basics
 

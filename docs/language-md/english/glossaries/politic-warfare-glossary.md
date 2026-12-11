@@ -1,10 +1,10 @@
-# Politic & Warfare glossary
+# Politic & Warfare Glossary
 
-[IRS](https://en.wikipedia.org/wiki/Internal_Revenue_Service) (cục thuế Hoa Kỳ)
+`IRS` (cục thuế Hoa Kỳ)
 
 ## Government bodies
 
-[Legislature](https://vi.wikipedia.org/wiki/C%C6%A1_quan_l%E1%BA%ADp_ph%C3%A1p): cơ quan lập pháp
+`Legislature`: cơ quan lập pháp
 
 A [grand duchy](https://en.wikipedia.org/wiki/Grand_duchy) is a country or territory whose official head of state or ruler is a monarch bearing the title of grand duke or grand duchess.\
 A [duchy](https://en.wikipedia.org/wiki/Duchy), also called a dukedom, is a country, territory, fief, or domain ruled by a duke or duchess, a ruler hierarchically second to the king or queen in Western European tradition.\
@@ -114,21 +114,23 @@ In political science, a [reactionary](https://en.wikipedia.org/wiki/Reactionary)
 In ethical philosophy, [utilitarianism](https://en.wikipedia.org/wiki/Utilitarianism) is a family of normative ethical theories that prescribe actions that maximize happiness and well-being for the affected individuals. In other words, utilitarian ideas encourage actions that lead to the greatest good for the greatest number.\
 Pragmatic
 
-[Democracy](https://en.wikipedia.org/wiki/Democracy) (dân chủ, from Ancient Greek: δημοκρατία, romanized: dēmokratía, dēmos 'people' and kratos 'rule') is a system of government in which state power is vested in the people or the general population of a state. Under a minimalist definition of democracy, rulers are elected through competitive elections while more expansive definitions link democracy to guarantees of civil liberties and human rights in addition to competitive elections.\
-[democrat](https://www.oxfordlearnersdictionaries.com/definition/english/democrat?q=democrat) (N.): a person who believes in or supports democracy\
+`Democracy` (dân chủ, from Ancient Greek: δημοκρατία, romanized: dēmokratía, dēmos 'people' and kratos 'rule') is a system of government in which state power is vested in the people or the general population of a state. Under a minimalist definition of democracy, rulers are elected through competitive elections while more expansive definitions link democracy to guarantees of civil liberties and human rights in addition to competitive elections.\
+`democrat` (N.): a person who believes in or supports democracy\
 democratic
 
-[Constitutional monarchy](https://en.wikipedia.org/wiki/Constitutional_monarchy) (Quân chủ lập hiến), also known as limited monarchy, parliamentary monarchy or democratic monarchy, is a form of monarchy in which the monarch exercises their authority in accordance with a constitution and is not alone in making decisions. Constitutional monarchies differ from absolute monarchies (in which a monarch is the only decision-maker) in that they are bound to exercise powers and authorities within limits prescribed by an established legal framework.
+`Constitutional monarchy` (Quân chủ lập hiến), also known as limited monarchy, parliamentary monarchy or democratic monarchy, is a form of monarchy in which the monarch exercises their authority in accordance with a constitution and is not alone in making decisions. Constitutional monarchies differ from absolute monarchies (in which a monarch is the only decision-maker) in that they are bound to exercise powers and authorities within limits prescribed by an established legal framework.
 
-[despotic](https://www.oxfordlearnersdictionaries.com/definition/english/despotic?q=despotic) monarch: quân chủ chuyên chế
+`despotic monarch`: quân chủ chuyên chế
 
-[Imperialism](https://en.wikipedia.org/wiki/Imperialism) (Chủ nghĩa đế quốc) is maintaining or extending power over foreign nations, particularly through expansionism, employing both hard power (military and economic power) and soft power (diplomatic power and cultural imperialism). Imperialism focuses on establishing or maintaining hegemony and a more or less formal empire.
+`Imperialism` (Chủ nghĩa đế quốc) is maintaining or extending power over foreign nations, particularly through expansionism, employing both hard power (military and economic power) and soft power (diplomatic power and cultural imperialism). Imperialism focuses on establishing or maintaining hegemony and a more or less formal empire.
 
-## Warfare units
+`Animism` (from Latin: anima, meaning 'breath', 'spirit', or 'life')[1][2] is the worldview or perception that various types of natural phenomena, including non-human organisms and often even landforms and inanimate objects, possess distinct spiritual essences, souls, or personhood
 
-[Companies](http://www.powermobydick.com/Moby027.html): military units, typically made up of 75 to 200 soldiers
+## Warfare Units
 
-[vanguard](https://en.wikipedia.org/wiki/Vanguard): the part of an army, etc. that is at the front when moving forward to attack the enemy\
+`Companies`: military units, typically made up of 75 to 200 soldiers
+
+`vanguard`: the part of an army, etc. that is at the front when moving forward to attack the enemy\
 vanguard Dota 2
 
 [Infantry](https://en.wikipedia.org/wiki/Infantry) (bộ binh)
@@ -267,11 +269,16 @@ The **M142 High Mobility Artillery Rocket System (HIMARS, Hệ thống Pháo ph�
 
 ## Flag, Coat of Arm design
 
-A [saltire](https://en.wikipedia.org/wiki/Saltire), also called Saint Andrew's Cross or the crux decussata,[1] is a heraldic symbol in the form of a diagonal cross. The word comes from the Middle French sautoir, Medieval Latin saltatoria ("stirrup").
+A `saltire`, also called Saint Andrew's Cross or the crux decussata,[1] is a heraldic symbol in the form of a diagonal cross. The word comes from the Middle French sautoir, Medieval Latin saltatoria ("stirrup").
+
+## Colonialism
+
+- condominium (N.): an apartment building or group of houses in which each apartment/house is owned by the person living in it but the shared areas are owned by everyone together; an apartment/a house in such a building or group of houses
+- A `condominium` (plural either condominia, as in Latin, or condominiums) in international law is a territory (such as a border area or a state) in or over which multiple sovereign powers formally agree to share equal dominion and exercise their rights jointly, without dividing it into "national" zones.
 
 ## Other
 
-[Shell shock](https://en.wikipedia.org/wiki/Shell_shock) is a term that originated during World War I to describe the type of post-traumatic stress disorder (PTSD) that many soldiers experienced during the war, before PTSD was officially recognized.
+`Shell shock` is a term that originated during World War I to describe the type of post-traumatic stress disorder (PTSD) that many soldiers experienced during the war, before PTSD was officially recognized.
 
 A [court-martial](https://en.wikipedia.org/wiki/Court-martial) (Tòa án quân sự hoặc tòa án thiết quân luật, plural courts-martial or courts martial, as "martial" is a postpositive adjective) is a military court or a trial conducted in such a court. A court-martial is empowered to determine the guilt of members of the armed forces subject to military law, and, if the defendant is found guilty, to decide upon punishment.
 

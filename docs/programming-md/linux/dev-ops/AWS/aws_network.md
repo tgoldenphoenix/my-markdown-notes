@@ -12,6 +12,15 @@ Creating virtual networks allows you to build closed and secure network environm
   * Configuring access management that restricts access to AWS resources like S3 and EC2 to a minimum, using AWS IAM
   * Configuring a firewall for your virtual network that controls incoming and outgoing traffic with security groups and NACLs
 
+---
+
+You can safely skip the Link Layer (Layer 2) for 99% of AWS work, Layer 3 (Network) and **Layer 4 (Transport)** are the two most important layers you configure in AWS.
+
+- Layer 2 Data Link (MAC, Switches, VLANs): You never configure switches, VLAN tags, or MAC tables in a standard VPC.
+- Layer 3 Network (IPs, CIDR, Routing): VPC CIDR blocks, Subnets, Route Tables, Internet Gateways, and NAT Gateways. Controls where packets go.
+- Layer 4 Transport (TCP, UDP, Ports): Security Groups, Network ACLs (NACLs), Network Load Balancers (NLB), and SSH/SFTP (myscp). Controls which service/port is allowed to talk.
+- Layer 7 Application (HTTP, DNS, TLS): Application Load Balancers (ALB), Route 53 (DNS), CloudFront, and API Gateway.
+
 ## Security Groups
 
 Control incoming and outgoing traffic to your virtual machine, your database, or your load balancer with a **firewall**.  

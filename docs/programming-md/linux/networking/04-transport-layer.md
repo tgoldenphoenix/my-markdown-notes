@@ -2,12 +2,9 @@
 
 It is above network layer & below Application Layer.
 
-Đọc tới chapter 3.2 Multiplexing
-
 ## Basics & Terminologies
 
-To simplify terminology, we refer to the transport-layer packet as a **segment**.
-Của network layer là `datagram`, nhưng đừng nhầm với User Datagram Protocol (UDP).  
+To simplify terminology, we refer to the transport-layer packet as a `segment`. Của network layer là `datagram`, nhưng đừng nhầm với User Datagram Protocol (UDP).  
 We believe that it is less confusing to refer to both TCP and UDP packets as `segments`, and reserve the term `datagram` for the network-layer packet.
 
 Recall that the transport layer lies just above the network layer in the protocol stack. Whereas a transport-layer protocol provides logical communication **between processes** running on different hosts, a network-layer protocol provides logical-communication between hosts. This distinction is subtle but important.

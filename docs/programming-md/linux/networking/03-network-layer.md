@@ -1,6 +1,6 @@
 # 03-Network Layer
 
-Or `Internet Layer` cũng đúng
+Or `Internet Layer` cũng đúng.
 
 ## The Basics & Terminologies
 
@@ -9,7 +9,7 @@ Or `Internet Layer` cũng đúng
 
 Unlike the transport and application layers, there is a piece of the network layer in each and every host and router in the network. Because of this, network-layer protocols are among the most challenging (and therefore among the most interesting!) in the protocol stack.
 
-A network-layer packet is called a `datagram`. Đừng nhầm với UDP (`User Datagram Protocol`) là một layer 4 (transport layer) protocol.  
+A network-layer packet is called a `datagram`. Đừng nhầm với `UDP` (User Datagram Protocol) which is a layer 4 (transport layer) protocol.  
 Đôi khi nó cũng được gọi là `packet`.
 
 - Chia Network Layer ra:
@@ -24,11 +24,13 @@ A network-layer packet is called a `datagram`. Đừng nhầm với UDP (`User D
 
 The **Routing algorithms** determine the contents of the routers’ **forwarding tables**.
 
-`Gateway` is an old term for a router. Although we call them routers these days, the term gateway is still used in some contexts (such as default gateway
+---
+
+Unlike a MAC address (which is burned into your network hardware and stays fixed), an IP address is a logical location label that changes whenever you move networks, reconnect, or renew a network lease.
 
 ## IP Datagram Format
 
-Note that an **IP datagram** has a total of 20 bytes of header (assuming no options). If the datagram carries a TCP segment, then each datagram carries a total of 40 bytes of header (20 bytes of IP header plus 20 bytes of TCP header) along with the application-layer message.
+Note that an IP `datagram` has a total of 20 bytes of header (assuming no options). If the datagram carries a TCP segment, then each datagram carries a total of 40 bytes of header (20 bytes of IP header plus 20 bytes of TCP header) along with the application-layer message.
 
 ### The IPv4 header
 
@@ -54,9 +56,9 @@ Loops should not occur in a properly configured network, but mistakes can happen
 
 ## What’s Inside a Router?
 
-Routers are not used to connect many end hosts within a LAN. Instead, they are placed at the edge of a LAN and used to enable communications between LANs and external networks, such as the internet.
+Routers are not used to connect many end hosts within a LAN (a `switch` does that). Instead, they are placed at the edge of a LAN and used to enable communications between LANs and external networks, such as the Internet.
 
-You might be wondering, “If that’s a router, what is the wireless router that connects my home network to the internet?” A **wireless router** (also known as a Wi-Fi router or home router) is not just a router; it’s a multifunctional network device that combines the roles of multiple different network devices.  
+You might be wondering, “If that’s a router, what is the wireless router that connects my home network to the internet?” A **wireless router** (also known as a Wi-Fi router or home router) is not just a router; it’s a _multifunctional network device_ that combines the roles of multiple different network devices.\
 These devices typically fill the roles of a router, switch, wireless access point (to provide Wi-Fi connectivity), and firewall all in one device. They are perfect for a small office/home office (SOHO) network with only a few users. However, in enterprise networks, it’s simply not feasible for a single device to fulfill all necessary roles.
 
 ## IPv4
@@ -71,7 +73,7 @@ The development of `IPv6` was to a large extent motivated by the concern that we
 
 Example: `192.168.1.10`
 
-An IP address is **hierarchical** because as we scan the address from **left to right**, we obtain more and more specific information about where the host is located in the Internet (that is, within which network, in the network of networks).
+An IP address is **hierarchical** because as we scan the address from _left to right_, we obtain more and more specific information about where the host is located in the Internet (that is, within which network, in the network of networks).
 
 Is there a global authority that has ultimate responsibility for managing the IP address space and allocating address blocks to ISPs and other organizations?  
 Indeed there is! IP addresses are managed under the authority of the **Internet Corporation for Assigned Names and Numbers** (ICANN).
@@ -90,6 +92,10 @@ Example: `2001:0db8:85a3:0000:0000:8a2e:0370:7334`
 
 host PC have ip address, router interfaces have ip addresses. Switches do not have ip address.
 
+### Configuring IPv4 addresses on a router
+
+End hosts like PCs usually receive their IP addresses automatically using `Dynamic Host Configuration Protocol` (DHCP). However, the IP addresses of network infrastructure devices like routers are usually manually configured.
+
 ## Subnet
 
 A subnet (or IP network or simply a network).
@@ -98,7 +104,7 @@ To determine the subnets, detach each interface from its host or router, creatin
 
 `Classless Inter-Domain Routing` (`CIDR`) notation show the size of a subnet. In CIDR notation (the `/` suffix), the number (such as `/24`) tells you how many bits are FIXED (the `network portion`), not how many bits are variable.
 
-In `223.1.1.0/24`, the `/24` is the subnet mask. It indicates that the **leftmost** 24 bits (first 3 bytes) of the 32-bit quantity define the subnet address.  
+In `223.1.1.0/24`, the `/24` is the subnet mask. It indicates that the _leftmost_ 24 bits (first 3 bytes) of the 32-bit quantity define the subnet address.  
 
 - The `10.0.0.x` is a `/24` network contains 256 ip addresses from `.0` to `.255`
   - The `/24` means the first 24 bits are FIXED (the Network ID).
@@ -189,17 +195,7 @@ If you know the first and last usable addresses, you know the `range of usable a
 
 This process will become more challenging when we cover subnetting in chapter 11 of this book. When subnetting, we use prefix lengths that do not fit neatly between octets of an IP address, such as /19, /23, /28, etc. In that case, it is important to be proficient at converting between decimal and binary so you can identify the network and host bits, convert the host bits to 0 or 1 as necessary, convert them back to decimal, etc.
 
-## IPv4 address classes
-
-k
-
-### Configuring IPv4 addresses on a router
-
-End hosts like PCs usually receive their IP addresses automatically using Dynamic Host Configuration Protocol (DHCP). However, the IP addresses of network infrastructure devices like routers are usually manually configured.
-
-## IPv6 and NAT
-
-Network Address Translation (NAT)
+## Network Address Translation (NAT)
 
 The `NAT-enabled router` does not look like a router to the outside world. Instead the NAT router behaves to the outside world as **a single device** with a single IP address.
 
@@ -209,16 +205,18 @@ NAT router use **abitrarily-assigned** port numbers to map to multiple host insi
 
 ---
 
-Understanding NAT (`Network Address Translation`) is critically important to learn IPv6, even though IPv6 was designed specifically to **eliminate** the need for NAT.
-
-You need to understand the problem that NAT solved for IPv4 in order to appreciate the solution that IPv6 offers.
+Understanding NAT (`Network Address Translation`) is critically important to learn IPv6, even though IPv6 was designed specifically to _eliminate_ the need for NAT. You need to understand the problem that NAT solved for IPv4 in order to appreciate the solution that IPv6 offers.
 
 NAT was created as a workaround for the global shortage of IPv4 addresses.
 
-- IPv4 Problem: Only 4.3 billion addresses. NAT lets a hundred devices **share one public address** (like one phone number for a whole apartment building).
+- IPv4 Problem: Only 4.3 billion addresses. NAT lets a hundred devices _share one public address_ (like one phone number for a whole apartment building).
 - IPv6 Solution: IPv6 has a nearly infinite number of addresses. Because every single device (your phone, your laptop, your smart fridge) can have its own unique, public IP address, the complexity and overhead of NAT are removed entirely.
 
----
+### PAT (Port Address Translation)
+
+kkk
+
+## IPv6
 
 IPv6 addresses are divided into eight groups of 16 bits (`hextet`), separated by colons, and written in hexadecimal
 
@@ -261,7 +259,7 @@ Like IPv4, there are various IPv6 addresses and address ranges that are reserved
 - Multicast—Used for one-to-multiple communication, allowing a single packet to be addressed to multiple hosts.
 - Anycast—Used for one-to-one-of-multiple communication, an anycast address is a unicast address that is assigned to multiple hosts. Packets are delivered to the nearest host configured with the address, often used on servers to provide services over the internet with low latency.
 
-## Special IP addresses
+## Special IP Addresses
 
 There is a comprehensive list of special and reserved IPv4 addresses defined by standards organizations like IANA and various RFCs. These addresses are not used for public internet routing but are reserved for specific local, diagnostic, or administrative purposes.
 
@@ -346,7 +344,7 @@ It actually requires a DNS lookup (usually configured in the system's hosts file
 
 ---
 
-**The Default Route** `0.0.0.0/0` is the "catch-all" route in a routing table. If a router doesn't know where to send a packet, it sends it to the destination specified by this address (the default gateway).
+The **Default Route** `0.0.0.0/0` is the "catch-all" route in a `routing table`. If a router doesn't know where to send a packet, it sends it to the destination specified by this address (the default gateway).
 
 It represents the largest, most general network possible: **all IPv4 addresses** (the entire 32-bit address space).
 
@@ -394,9 +392,9 @@ Link-state
 
 ---
 
-Nếu một host PC sent datagram to another host PC in the **same LAN**, không cần router, nó send trực tiếp đến MAC address tương ứng với destination IP address. Using ARP (`Address Resolution Protocol`).
+Nếu một host PC sent `datagram` to another host PC in the **same LAN**, không cần router, nó send trực tiếp đến MAC address tương ứng với destination IP address. Using ARP (`Address Resolution Protocol`).
 
-On the other hand, if an end host like a PC wants to send a packet to a destination outside of its local network, it must send the packet to its `default gateway`—the router that provides connectivity to other networks.  
+On the other hand, if an end host like a PC wants to send a packet to a destination _outside_ of its local network, it must send the packet to its `default gateway`—the router that provides connectivity to other networks.\
 In this case, the host just send the datagram to the MAC address of its default gateway's interface and let the router handle the rest of the journey.
 
 The default gateway’s IP address is usually the first usable address of the network. For example, in the `192.168.1.0/24` network, it’s `192.168.1.1`, and in the `192.168.2.0/24` network, it’s `192.168.2.1`. That doesn’t have to be the case, but it’s common practice.  
@@ -408,11 +406,10 @@ A host’s default gateway is configured as an IP address, not a MAC address. To
 
 ---
 
-Unlike switches, which can build their MAC address table automatically without any configuration, a router’s routing table will be empty by default—it will not be able to forward packets.
+Unlike switches, which can build their `MAC address table` automatically without any configuration, a router’s `routing table` will be empty by default—it will not be able to forward packets.
 
-A route to more than one destination IP address is called a network route; it’s a route to a network, rather than a route to a single destination IP address. A `connected route` is an example of a network route.
-
-A connected route is a route to the network an interface is connected to.
+A route to more than one destination IP address is called a `network route`; it’s a route to a network, rather than a route to a single destination IP address. A `connected route` is an example of a network route.\
+A `connected route` is a route to the network an interface is connected to.
 
 A `local route` tells the router that packets destined for the IP address specified in the route are for the router itself; it should continue to de-encapsulate the message and examine its contents. In this case, the router does not forward the packet; it just receives the packet for itself. The local route is necessary to distinguish the router’s own IP address from other IP addresses in the connected network. If R1 only had a connected route to `192.168.1.0/24` but no local route, it would forward packets destined for `192.168.1.1` out of its G0/0 interface, rather than receiving the packets for itself.
 
@@ -420,11 +417,15 @@ A route to a single destination IP address (with a /32 prefix length) is called 
 
 Be aware of this major difference between Layer 3 forwarding done by routers and Layer 2 forwarding done by switches: when a router looks up a packet’s destination IP address in its routing table, it looks for the `most specific matching route`. On the other hand, when a switch looks up a frame’s destination MAC address in its MAC address table, it looks for an **exact match**; partial matches don’t count.
 
-What happens if there aren’t any routes in the routing table that match a packet’s destination IP address? In that case, the router will drop the packet; it won’t flood it out of all ports like switches do with unknown unicast frames. A switch sometimes floods frames, but **a router never floods packets**; it forwards the packet, receives the packet for itself, or drops the packet.
+What happens if there aren’t any routes in the routing table that match a packet’s destination IP address? In that case, the router will drop the packet; it won’t flood it out of all ports like switches do with `unknown unicast frames`. A switch sometimes floods frames, but _a router never floods packets_; it forwards the packet, receives the packet for itself, or drops the packet.
 
 ---
 
 A `static route` is a path that has been manually configured by a network administrator, rather than being learned automatically through a routing protocol like OSPF or EIGRP.
+
+## Dynamic Host Configuration Protocol (DHCP)
+
+kkk
 
 ## Intra-AS Routing in the Internet: OSPF
 
@@ -449,3 +450,7 @@ CIDR stands for **Classless Inter-Domain Routing**. A CIDR address looks like a 
 In BGP, packets are not routed to a specific destination address, but instead to CIDRized prefixes, with each prefix representing a subnet or a collection of subnets.
 
 For each AS, each router is either a gateway router or an internal router. A **gateway router** is a router on the edge of an AS that directly connects to one or more routers in other ASs. An internal router connects only to hosts and routers within its own AS.
+
+## Terminologies
+
+`Gateway` is an old term for a router. Although we call them routers these days, the term gateway is still used in some contexts (such as `default gateway`).

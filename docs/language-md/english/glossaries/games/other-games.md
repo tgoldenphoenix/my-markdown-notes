@@ -2,7 +2,7 @@
 
 ## Golf
 
-In golf, a [caddie](https://en.wikipedia.org/wiki/Caddie) (or caddy, làm "két") is a companion to the player, providing both practical support and strategic guidance on the course.
+In golf, a `caddie` (or caddy, làm "két") is a companion to the player, providing both practical support and strategic guidance on the course.
 
 ## Bowling
 

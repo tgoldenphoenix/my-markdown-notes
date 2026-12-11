@@ -22,7 +22,7 @@ The **network core**: the mesh of packet switches and links that interconnects t
   2. IP address (layer 3)
   3. Port number (layer 4)
 
-## Data encapsulation and de-encapsulation
+## Data Encapsulation & De-encapsulation
 
 - Host PC prepare a layer 7 message.
 - The layer 7 message is append a layer 4 header to address certain port number.
@@ -298,23 +298,23 @@ The network layer is often a mixed implementation of hardware and software.
 
 ## 02: (Data) Link Layer
 
-In this book, we’ll refer to the link-layer packets as **frames**. Mnemonic: frame là nhỏ nhất rồi, nhỏ hơn nữa thì chỉ có bits 0s and 1s.
+In this book, we’ll refer to the link-layer packets as **frames**. Mnemonic: frame là đơn vị nhỏ nhất rồi, nhỏ hơn nữa thì chỉ có bits 0s and 1s.
 
-To move a packet from one node (host or router) to the next node in the route, the network layer relies on the services of the link layer.
+To move a packet from one node (host or router) to the next node in the route, the `network layer` relies on the services of the link layer.
 
 The **data link** layer refers to the technologies used to connect two machines across a network where the physical layer already exists. It manages data frames, which are digital signals encapsulated into data packets. Flow control and error control of data are often key focuses of the data link layer.
 
 - This layer includes:
   - Ethernet
   - WiFi
-  - the cable access network’s DOCSIS protocol
+  - The cable access network’s DOCSIS protocol
   - PPP
 
 ## 01: Physical Layer
 
-While the job of the link layer is to move entire frames from one network element to an adjacent network element, the job of the physical layer is to move the **individual bits** within the frame from one node to the next.
+While the job of the `link layer` is to move entire frames from one network element to an adjacent network element, the job of the physical layer is to move the **individual bits** within the frame from one node to the next.
 
-Because the physical layer and data link layers are responsible for handling commu-nication over a specific link, they are typically implemented in a network interface card (for example, Ethernet or WiFi interface cards) associated with a given link.
+Because the physical layer and data link layers are responsible for handling communication over a specific link, they are typically implemented in a network interface card (for example, Ethernet or WiFi interface cards) associated with a given link.
 
  The protocols in this layer are again link dependent and further depend on the actual transmission medium of the link (for example, twisted-pair copper wire, single-mode fiber optics).
 

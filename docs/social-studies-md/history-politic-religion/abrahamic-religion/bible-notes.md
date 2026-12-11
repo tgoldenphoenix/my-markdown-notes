@@ -1,4 +1,4 @@
-# Ole Testament
+# Bible Notes
 
 ## Genesis
 

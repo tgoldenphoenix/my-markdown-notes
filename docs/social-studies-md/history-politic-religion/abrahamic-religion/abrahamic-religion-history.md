@@ -1,8 +1,8 @@
-# Abrahamic religions Notes
+# Abrahamic Religions Notes
 
 ## Judaism Timeline
 
-[Hanukkah](https://en.wikipedia.org/wiki/Hanukkah) (Lễ hội Ánh sáng) is a Jewish festival commemorating the recovery of Jerusalem and subsequent rededication of the Second Temple at the beginning of the Maccabean Revolt against the Seleucid Empire in the 2nd century BCE.\
+`Hanukkah` (Lễ hội Ánh sáng) is a Jewish festival commemorating the recovery of Jerusalem and subsequent rededication of the Second Temple at the beginning of the Maccabean Revolt against the Seleucid Empire in the 2nd century BCE.\
 [Hanukkah menorah](https://en.wikipedia.org/wiki/Hanukkah_menorah)
 
 [brit milah](https://en.wikipedia.org/wiki/Brit_milah)
@@ -181,9 +181,9 @@ The [Book of Psalms](https://en.wikipedia.org/wiki/Psalms) (**Sách Thánh Vịn
 
 A [parable](https://en.wikipedia.org/wiki/Parable) (dụ ngôn) is a succinct, didactic story, in prose or verse, that illustrates one or more instructive lessons or principles. It differs from a fable in that fables employ animals, plants, inanimate objects, or forces of nature as characters, whereas parables have human characters. A parable is a type of metaphorical analogy.
 
-## Religon Terms
+## Vocab & Terminologies
 
-blaspheme báng bổ, xúc phạm thánh thần; "plasphemous" là adj.
+blaspheme: báng bổ, xúc phạm thánh thần; "plasphemous" là adj.
 
 Sodomy (kê gian), also called buggery in British English, principally refers to either anal sex (but occasionally also oral sex) between people, or any sexual activity between a human and another animal (bestiality).
 
@@ -192,7 +192,7 @@ heretic (Noun): kẻ dị giáo; heresy (Noun): dị giáo
 sermon: a talk on a moral or religious subject, usually given by a religious leader during a service.  
 Sermon on the Mount
 
-A [parish](https://en.wikipedia.org/wiki/Parish) (giáo xứ, họ đạo) is a territorial entity in many Christian denominations, constituting a division within a diocese (giáo phận).
+A `parish` (giáo xứ, họ đạo) is a territorial entity in many Christian denominations, constituting a division within a diocese (giáo phận).
 
 discourse
 
@@ -227,10 +227,10 @@ Westminster Abbey
 
 [profane](https://www.oxfordlearnersdictionaries.com/definition/english/profane_1?q=profane): (formal) having or showing a lack of respect for God or religion
 
-[secular](https://www.oxfordlearnersdictionaries.com/definition/english/secular?q=secular): thế tục; not connected with spiritual or religious matters
-worldly:
+- `secular`: thế tục; not connected with spiritual or religious matters
+- worldly:
 
-[pagan](https://www.oxfordlearnersdictionaries.com/definition/english/pagan_1?q=pagan): ngoại đạo, a person who holds religious beliefs that are not part of any of the world’s main religions
+`pagan`: ngoại đạo, a person who holds religious beliefs that are not part of any of the world’s main religions
 
 [pious](https://www.oxfordlearnersdictionaries.com/definition/english/pious): having or showing a deep respect for God and religion\
 [impious](https://www.oxfordlearnersdictionaries.com/definition/english/impious?q=impious): (formal) showing a lack of respect for God and religion  
@@ -242,12 +242,10 @@ fervent (adj): having or showing very strong and sincere feelings about somethin
 
 devout
 
+`Sharia Law` is a body of religious law that forms the Islamic tradition[1][2][3] based on scriptures of Islam, particularly the Qur'an[4] and hadith.
+
 ## Fun Facts
 
 8% dân số VN theo thiên chúa [src](https://en.wikipedia.org/wiki/Religion_in_Vietnam)
 
 32% dân số Korean theo thiên chúa [src](https://en.wikipedia.org/wiki/Religion_in_South_Korea)
-
-## References
-
-[History of the entire Church, I guess](https://www.youtube.com/watch?v=AUFvA9Dr0bA&t=307s)
