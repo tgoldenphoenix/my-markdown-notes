@@ -1,6 +1,6 @@
 # AWS Container
 
-ECS (Elastic Container Service) and EKS (Elastic Kubernetes Service) are both fully managed container orchestration services provided by AWS. They serve the same primary goal: to simplify the deployment, management, and scaling of your containerized applications (Docker images) in the AWS cloud.
+`ECS (Elastic Container Service)` and EKS (Elastic Kubernetes Service) are both fully managed container orchestration services provided by AWS. They serve the same primary goal: to simplify the deployment, management, and scaling of your containerized applications (Docker images) in the AWS cloud.
 
 The difference lies in the orchestration engine they use and the level of control and complexity they offer.
 

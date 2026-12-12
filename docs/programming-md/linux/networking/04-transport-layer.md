@@ -2,7 +2,7 @@
 
 It is above network layer & below Application Layer.
 
-## Basics & Terminologies
+## Basics
 
 To simplify terminology, we refer to the transport-layer packet as a `segment`. Của network layer là `datagram`, nhưng đừng nhầm với User Datagram Protocol (UDP).  
 We believe that it is less confusing to refer to both TCP and UDP packets as `segments`, and reserve the term `datagram` for the network-layer packet.
@@ -13,16 +13,11 @@ Transport-layer protocols are implemented in the **end systems**, NOT in the net
 
 You must know the destination IP address for both UDP and TCP. TCP guarantee your packet arrive whereas UDC do not guarantee anything.
 
-Layers 2 and 3 work together to deliver a message from the source host across a network to the destination host. You might think that’s the end of the story because the message has reached its destination, but it’s actually not all the way there. It’s not enough for the data to reach the correct destination host; we need a way to address data to a specific **application process** on the destination host (e.g., a service running on a server). That is the role of Layer 4, the Transport Layer.
-
-Layer 4's `port numbers` are NOT related to the physical ports on a device that we connect cables to (which are an aspect of Layer 1, the Physical Layer). Same name, different concept.
-
 ---
 
-- `UDP`: User Datagram Protocol
-- `TCP`: Transmission Control Protocol
-- `TLS`: Transport Layer Security
-- `UTP`: Unshielded Twisted Pair copper cable
+Layers 2 and 3 work together to deliver a message from the source host across a network to the destination host. You might think that’s the end of the story because the message has reached its destination, but it’s actually not all the way there. It’s not enough for the data to reach the correct destination host; we need a way to address data to a specific **application process** on the destination host (e.g., a service running on a server). That is the role of Layer 4, the `Transport Layer`.
+
+Layer 4's `port numbers` are _not_ related to the physical ports on a device that we connect cables to (which are an aspect of Layer 1, the Physical Layer). Same name, different concept.
 
 ## Transport-Layer Multiplexing & Demultiplexing
 
@@ -74,3 +69,10 @@ TCP can be easily enhanced at the application layer with TLS to provide security
 connectionless, unreliable data transfer service, no guarantee
 
 used by: VoIP
+
+## Terminologies
+
+- `UDP`: User Datagram Protocol
+- `TCP`: Transmission Control Protocol
+- `TLS`: Transport Layer Security
+- `UTP`: Unshielded Twisted Pair copper cable

@@ -23,8 +23,6 @@ The most prominent services provided by AWS are `EC2`, which offers virtual mach
 - **On-premises** the software and hardware are located and managed within your organization's local physical data center.
 - **Cloud** như AWS là trái nghĩa với on-premises.
 
-Chọn **data center** của AWS ở gần vị trí mình cần.
-
 ---
 
 **Infrastructure on Demand (IoD)** is the core business model of public cloud computing (like AWS, GCP, and Azure). It refers to the ability of users to provision, manage, and pay for IT resources (servers, networking, storage) instantly, autonomously, and exactly when they need them.
@@ -45,6 +43,8 @@ AMI (Amazon Machine Image). Khác với IAM.
 ## AWS‍‍‍‍ Global‍‌‍‌ Infrastructure‌‍‌‍‍‍‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‌‌‍‌‌‍‍‍‌‌‌‌‍‍‍‍‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‌‍‌‌‍‍‌‍‍‍‌‍‍‍‌‌‍‌‌‌‍‌‌‍‍‌‍‌‌‍‍‍‌‌‍‍‍‍‌‌‍‍‍‍‍‍‌‌‌‍‌‌‍‍‍‌‌‌‌‍‍‍‍‌‌‍‌‍‍‍‌‌‍‌‌‌‍‍‍‍‌‌‍‌‍‌‍‍‌‌‌‍‌‍‍‌‌‌‌‍‍‍‌‍‌‍‌‌‍‍‍‌‌‌‌‍‌‌‌‍‌‍‍‍‍‍‌‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‌‌‍‌‌‍‍‍‌‌‌‌‍‍‍‍‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‌‍‌‌‍‍‌‍‍‍‌‍‍‍‌‌‍‌‌‌‍‌‌‍‍‌‍‌‌‍‍‍‌‌‍‍‍‍‌‌‍‍‍‍‍‍‌‌‌‍‌‌‍‍‍‌‌‌‌‍‍‍‍‌‌‍‌‍‍‍‍‌‍‌‌‌‍‍‍‍‌‍‌‌‌‍‌‍‍‍‌‌‌‌‌‌‌‌‍‍‌‍‍‌‍‍‍‌‌‌‌‌‍‌‍‍‍‍‌‌‍‍‍‍‌‌‍‌‌‍‌‌‍‍‍‌‌‌‌‍‍‍‍‌‌‍‌‍‍‌‌‌‍‌‌‌‍‍‍‍‌‍‍‍‍‌‌‍‍‌‍‌‌‌‍‍‌‌‍‍‌‌‍‌‍‍‍‍‌‌‍‍‍‍‍‌‍‍‍‌‍‍‍‍‍‍‍‌‌‍‌‌‍‍‍‌‌‌‌‍‍‍‍‌‌‍‌‍‍‌‍‌‍‌‌‌‍‍‍‍‌‌‌‍‌‍‌‍‍‍‍‌‌‍‌‍‍‍‌‍‌‍‌‍‍‌‍‍‍‍‌‌‍‌‌‍‍‌‌‍‍‌‍‌‍‍‍‌‌‍‌‌‍‍‍‌‌‌‌‍‍‍‍‌‌‍‌‍‌‍‌‌‍‌‌‌‍‍‍‍‌‌‌‍‌‌‍‍‌‌‌‍‌‌‌‍‌‌‌‌‍‍‌‌‍‌‍‍‌‍‌‌‌‌‌‌‍‍‍‌‌‌‍‍‍‍‍
 
 high‌‌ availability‌‌‌‌‍‌‌‍ and‌ fault‍‌‌‌‍ tolerance
+
+Chọn **data center** của AWS ở gần vị trí mình cần.
 
 AWS‌‍‌‌‌‌‍‍ Regions‍‍ are physical‌‌ locations‌‍‍‍ around‍‍‌ the‍‌ world‌‌ that‌‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‌‌‌‌‍‍‌‌‌‍‍‍‍‍‌‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‌‍‌‌‍‍‌‌‌‌‍‌‌‌‌‌‌‍‍‌‌‌‌‍‍‍‍‍‍‌‍‌‌‌‌‌‍‌‌‌‍‌‍‍‌‌‌‍‌‌‌‌‍‍‌‌‌‍‍‍‍‍‌‌‌‍‌‍‍‍‌‌‍‌‌‌‍‍‍‍‌‌‍‌‍‌‍‍‌‌‌‍‌‍‍‌‌‍‍‍‍‌‍‍‌‌‍‌‌‍‍‌‍‍‌‌‌‌‌‌‌‍‍‍‌‍‍ contain‍‌ groups‍‍ of‌ data‌‍‌‌ centers.‌‍‍‌ These‌‍‍‍ groups‌‍ of‌‌ data‌‌‍‍‍‌‍‌ centers‍‌‍ are‌‌ called‌‍‌‌ Availability‍‌‌‍‍ Zones.‍‍‌‍‍‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‌‌‌‌‍‍‌‌‌‍‍‍‍‍‌‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‌‍‌‌‍‍‌‌‌‌‍‌‌‌‌‌‌‍‍‌‌‌‌‍‍‍‍‍‍‌‍‌‌‌‌‌‍‌‌‌‍‌‍‍‌‌‌‍‌‌‌‌‍‍‌‌‌‍‍‍‍‍‌‌‌‍‌‍‍‍‍‌‍‌‌‌‍‍‍‍‌‍‌‌‌‍‌‍‍‍‌‌‌‌‌‍‌‌‌‌‌‌‍‌‍‍‍‌‍‍‍‌‍‌‌‌‍‌‍‍‍‍‍‌‍‌‌ Each‌‍‍ AWS‌‍‍‌‍‌‌ Region‍‌ consists‌‌‌‍ of‍‌ a minimum‍‌ of‍ three‍‌‌ physically‌‍‍‌‍‌‍‌‍‍‌‍‍‌‍‍‌‌‍‌‍‍‌‌‌‌‍‍‌‌‌‍‍‍‍‍‌‌‌‌‍‍‌‌‍‍‍‍‌‌‍‌‍‍‌‍‌‌‍‍‌‌‌‌‍‌‌‌‌‌‌‍‍‌‌‌‌‍‍‍‍‍‍‌‍‌‌‌‌‌‍‌‌‌‍‌‍‍‌‌‌‍‌‌‌‌‍‍‌‌‌‍‍‍‍‍‌‌‌‍‌‍‍‌‌‌‍‌‌‌‍‍‍‍‌‍‍‍‍‌‌‍‍‌‍‌‌‌‍‌‌‌‍‌‍‌‍‌‍‌‍‌‌‌‍‍‌‌‍‍‍‍‌‍‌‍‍‌‌‌‍ separate‍‍ Availability‌‍‌‌‌‍‍ Zones‌‌‌‌ within‍‌ a‍ geographic‍‍‍‌ area.‌‍‌‍‌‌‌‌‍‍‌‌‌‍‍‍‍‍‌‌‌‍‌‍‍‌‍‌‍‌‌‌‍‍‍‍‌‌‌‍‌‍‌‍‍‍‍‌‌‍‌‌‍‌‍‌‍‌‍‍‍‌‌‍‌‌‌‌‍‌‍‍‍‌‍‍‌‌‌‌‍‌‍‍‌‌‌‌‍‍‌‌‌‍‍‍‍‍‌‌‌‍‌‍‌‍‌‌‍‌‌‌‍‍‍‍‌‌‌‍‌‌‍‍‌‌‌‍‌‌‌‌‌‌‌‍‍‌‍‌‍‍‍‍‌‍‍‌‌‍‍‍‌‍‌‍‌‌‍‌‍‌‌
 
