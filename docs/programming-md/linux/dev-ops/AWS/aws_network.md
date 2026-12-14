@@ -186,6 +186,18 @@ The term Gateway (or Default Gateway) refers to the device that acts as the fron
 
 Một VPC có một internet gateway, một private subnet có một NAT gateway.
 
+## NAT Gateway
+
+A NAT Gateway allows resources in a private subnet to initiate outbound connections to the internet without being directly reachable from it. It is placed in a public subnet and translates the private IP addresses of outgoing traffic to its own public IP.
+
+## Subnet
+
+**Every VPC gets a Main Route Table automatically:** When you create a VPC (say `10.0.0.0/16`), AWS creates a default Main Route Table containing an unremovable **`10.0.0.0/16` $\rightarrow$ `local`** rule. That rule tells the implicit router how to forward packets between any subnets inside your VPC.
+
+**Each subnet plugs into one Route Table:** Every subnet must be associated with exactly one Route Table at a time (either explicitly by you, or implicitly via the Main Route Table).
+
+**Different Route Tables = Different Virtual Routers:** By associating a **Public Subnet** with a Route Table that has `0.0.0.0/0` $\\$rightarrow `igw-...` and keeping a **Private Subnet** on a Route Table _without_ that route, you make the single implicit router behave like two separate routers with different external access rules.
+
 ## Terminologies
 
 multifactor authentication (MFA)

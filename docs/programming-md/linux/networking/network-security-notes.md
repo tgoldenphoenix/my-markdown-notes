@@ -14,6 +14,17 @@ However, this is not the kind of firewall you need to know for the CCNA. The kin
 A `network firewall` is a separate hardware appliance that serves a purpose similar to a host-based firewall but on a larger scale. It inspects all traffic entering and exiting a network and decides to allow or deny it based on a set of configured rules.  
 Traffic bên ngoài vào firewall > router > switch > hosts inside LAN.
 
+---
+
+Because a firewall reads both the IP address (Layer 3) and the TCP/UDP port number + connection state (Layer 4), it is commonly described as a **Layer 3/4** device.
+
+- Layer 3: Network: Source IP, Destination IP,
+  - Allow traffic from `203.0.113.10/32` (your home IP) and block `198.51.100.55`.
+- Layer 4: Transport: Protocol (TCP vs. **UDP**), Source Port, Destination Port
+  - Allow **TCP port 22** (SSH/SFTP) and **TCP port 443** (HTTPS); drop UDP port 53
+
+Layer 4 Matters Most for Firewalls. Ports Separate Services on One IP: A single server IP (`10.0.1.15`) might run an SSH daemon on **TCP 22**, a web server on **TCP 80**, and a database on **TCP 5432**. Without Layer 4 inspection, a Layer 3-only filter could only allow or block the entire IP—with Layer 4, the firewall lets you open port `22` while keeping port `5432` locked.
+
 ### Windows Firewall
 
 k

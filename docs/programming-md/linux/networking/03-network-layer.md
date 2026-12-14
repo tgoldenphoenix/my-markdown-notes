@@ -61,6 +61,8 @@ Routers are not used to connect many end hosts within a LAN (a `switch` does tha
 You might be wondering, “If that’s a router, what is the wireless router that connects my home network to the internet?” A **wireless router** (also known as a Wi-Fi router or home router) is not just a router; it’s a _multifunctional network device_ that combines the roles of multiple different network devices.\
 These devices typically fill the roles of a router, switch, wireless access point (to provide Wi-Fi connectivity), and firewall all in one device. They are perfect for a small office/home office (SOHO) network with only a few users. However, in enterprise networks, it’s simply not feasible for a single device to fulfill all necessary roles.
 
+Router routes traffic between IP subnets.
+
 ## IPv4
 
 - Domain name must be read from right -> left.
@@ -96,7 +98,7 @@ host PC have ip address, router interfaces have ip addresses. Switches do not ha
 
 End hosts like PCs usually receive their IP addresses automatically using `Dynamic Host Configuration Protocol` (DHCP). However, the IP addresses of network infrastructure devices like routers are usually manually configured.
 
-## Subnet
+## Subnet, CIDR Notation
 
 A subnet (or IP network or simply a network).
 
@@ -114,11 +116,7 @@ In `223.1.1.0/24`, the `/24` is the subnet mask. It indicates that the _leftmost
   - `.0` tới `.127`
   - `.127 -> .255`
 
-Convert between CIDR notation and Subnet Mask
-
-- `10.1.1.55/28 = 255.255.255.240`
-
-- Network ID: First IP address in each Sub-network
+- Network ID: The first IP address in each Sub-network
 - Broadcast IP: Last IP address in each sub-network
 - Có chức năng đặc biệt, không được assign cho user trong IP block.
 
@@ -128,6 +126,12 @@ Convert between CIDR notation and Subnet Mask
 The network portion of an IPv4 address is often called the `prefix` or `network prefix`. All hosts in the same LAN will share the same network portion.
 
 ---
+
+The `192.168.1.0/24` address range allows for a single subnet with a `/24` prefix length, including all addresses from `192.168.1.0` through `192.168.1.255`. Dividing the `/24` address block in half gives **two** `/25` subnets, each containing `128` addresses. Or it can be divided into **four** `/26` subnets, each containing 64 addresses.
+
+For each bit by which you extend the prefix length, the number of possible subnets doubles, but the number of addresses in each subnet halves.
+
+### Subnet Mask
 
 Instead of indicating the prefix length with `/X`, another common method is to use a `netmask` (subnet mask)—another string of 32 bits that is paired with an IP address to indicate which bits of the IP address are the `network portion` and which are the `host portion`.
 
@@ -143,11 +147,9 @@ For example, an IPv4 address (`172.16.20.21`) with a netmask (`255.255.0.0`). Th
 
 A netmask is always a series of 1s followed by a series of 0s; this is because IPv4 addresses are always structured to have the network portion on the left (the most significant bits) and the host portion on the right (the least significant bits). Netmasks like `0.0.0.255` or `255.0.255.0` are not possible.
 
----
+Convert between CIDR notation and Subnet Mask
 
-The `192.168.1.0/24` address range allows for a single subnet with a `/24` prefix length, including all addresses from `192.168.1.0` through `192.168.1.255`. Dividing the `/24` address block in half gives **two** `/25` subnets, each containing `128` addresses. Or it can be divided into **four** `/26` subnets, each containing 64 addresses.
-
-For each bit by which you extend the prefix length, the number of possible subnets doubles, but the number of addresses in each subnet halves.
+- `10.1.1.55/28 = 255.255.255.240`
 
 ### Attributes of an IPv4 network
 
@@ -267,7 +269,7 @@ There is a comprehensive list of special and reserved IPv4 addresses defined by 
 
 **RFC 1918** is the foundational document that defines the specific blocks of private IP addresses reserved for use in internal networks (Local Area Networks or LANs).
 
-These addresses are non-routable on the public internet and are used exclusively within local, private networks (LANs) behind a NAT device (router)
+These addresses are non-routable on the public internet and are used exclusively within local, private networks (LANs) behind a NAT device (router).
 
 This document was published in 1996 to address the growing exhaustion of the 4.3 billion available IPv4 public addresses.
 
@@ -287,8 +289,8 @@ RFC 1918 defines three blocks of addresses, corresponding to the original Class 
   - Total Host IPs: 16.7 Million
   - Primary Purpose: Large corporate networks, Cloud VPCs.
 - **Class B:**
-  - CIDR notation: `172.16.0.0/12`
-  - Subnet mask: `255.240.0.0`
+  - CIDR otation: `172.16.0.0/12` (`172.16.0.0` through `172.31.255.255`)
+  - Subnet Mask: `255.240.0.0`
   - Total Host IPs: 1.04 Million
   - Primary Purpose: Medium-sized organizations.
 - **Class C :**

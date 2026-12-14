@@ -31,6 +31,68 @@ Run `ssh-keygen -lf` on your public key file to compute its SHA-256 fingerprint 
 ssh-keygen -lf ~/.ssh/id_ed25519.pub
 ```
 
+ssh into ec2 instance
+
+```bash
+~
+❯ ssh -i ~/.ssh/test-instance.pem ec2-user@54.79.81.167
+The authenticity of host '54.79.81.167 (54.79.81.167)' can't be established.
+ED25519 key fingerprint is SHA256:EyYVhFzLkC+Y7wSHWz93fhbPN42JpuZ3FwTjvSdkyD4.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '54.79.81.167' (ED25519) to the list of known hosts.
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@         WARNING: UNPROTECTED PRIVATE KEY FILE!          @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+Permissions 0644 for '/home/anhao/.ssh/test-instance.pem' are too open.
+It is required that your private key files are NOT accessible by others.
+This private key will be ignored.
+Load key "/home/anhao/.ssh/test-instance.pem": bad permissions
+ec2-user@54.79.81.167: Permission denied (publickey,gssapi-keyex,gssapi-with-mic).
+
+~/.ssh
+❯ chmod 400 test-instance.pem
+# -r--------
+
+~/.ssh
+❯ ssh -i ~/.ssh/test-instance.pem ec2-user@54.79.81.167
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Mon Dec 14 02:53:50 2026 from 13.239.158.3
+[ec2-user@ip-10-0-0-27 ~]$ ls -la
+total 16
+drwx------. 3 ec2-user ec2-user  95 Dec 10 08:32 .
+drwxr-xr-x. 3 root     root      22 Dec 10 04:34 ..
+-rw-------. 1 ec2-user ec2-user  44 Dec 14 02:48 .bash_history
+-rw-r--r--. 1 ec2-user ec2-user  18 Jan 28  2023 .bash_logout
+-rw-r--r--. 1 ec2-user ec2-user 141 Jan 28  2023 .bash_profile
+-rw-r--r--. 1 ec2-user ec2-user 492 Jan 28  2023 .bashrc
+drwx------. 2 ec2-user ec2-user  29 Dec 10 04:34 .ssh
+[ec2-user@ip-10-0-0-27 ~]$
+```
+
+upload .pem file to the public instance
+
+```bash
+~
+❯ sudo scp -i ~/.ssh/test-instance.pem ~/.ssh/test-instance.pem ec2-user@3.24.135.29:/home/ec2-user
+[sudo] password for anhao:
+The authenticity of host '3.24.135.29 (3.24.135.29)' can't be established.
+ED25519 key fingerprint is SHA256:EyYVhFzLkC+Y7wSHWz93fhbPN42JpuZ3FwTjvSdkyD4.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '3.24.135.29' (ED25519) to the list of known hosts.
+test-instance.pem                                                                                           100% 1674     8.6KB/s   00:00
+```
+
 ## What is SSH
 
 The SSH (Secure Shell) is a protocol originally developed by Tatu Ylonen in 1995 in response to a hacking incident in the Finnish university network.
@@ -409,6 +471,23 @@ Each line in an SSH `known_hosts` file represents one server public key and foll
 
 - Hostnames. A comma-separated list of hostnames, IP addresses, or patterns (no spaces allowed). You can use `*` and `?` as wildcards, or prefix a pattern with `!` to negate and exclude a match.
 - Base64-Encoded Key. The actual **public key** string encoded in base64. 
+
+## EC2 ssh
+
+An **EC2 Key Pair** uses **asymmetric cryptography (public-key authentication)** instead of a traditional password so you can prove your identity to your server without ever sending a secret over the network.
+
+It consists of two mathematically linked files:
+
+- **Public Key (Lock):** Stored by AWS on your EC2 instance (`~/.ssh/authorized_keys`). Anyone can see this lock; it can only verify signatures, not log in.
+- Private Key (Key — your `.pem` or `.ppk` file): Downloaded once by you onto your laptop. Whoever holds this file can unlock the server.
+
+- **Key Generation (When you create the Key Pair in AWS):** AWS generates a cryptographic key pair (typically RSA or Ed25519). It keeps the **public key** in your AWS region and gives you a one-time download of the **private key** (`your-key.pem`). AWS never stores your private key—if you lose it, AWS cannot recover it.
+- Instance Launch (Installing the Lock): When you launch an EC2 instance and select that key pair, AWS's instance metadata service injects the **public key** into the Linux user's `~/.ssh/authorized_keys` file during first boot (for example, `/home/ubuntu/.ssh/authorized_keys`).
+**SSH Handshake (Challenge-Response Verification):** When you run `ssh -i your-key.pem ubuntu@54.169.10.5`, your private key is **never** sent over the internet:
+  * Your laptop tells the EC2 server which key it wants to use.
+  * The EC2 server looks up the matching **public key** in `~/.ssh/authorized_keys`, creates a random cryptographic challenge message, and sends it to your laptop.
+  * Your SSH client uses your local **private key** (`your-key.pem`) to digitally sign that challenge and sends the signature back.
+  * The EC2 server verifies the signature using its stored **public key**. Because only the matching private key could produce a valid signature for that public key, the server grants you shell access.
 
 ## Host verification
 

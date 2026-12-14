@@ -257,6 +257,14 @@ Modem VNPT làm 2 level
 - Modem/ONT Level (Layer 1/2): Converts the optical fiber light signal from VNPT into digital Ethernet frames.
 - Router Level (Layer 3): Handles NAT, WAN IP assignment, and routing traffic between VNPT and your internal Yamaha router.
 
+## Power over Ethernet (PoE)
+
+In PoE (Power over Ethernet), the switch powers the connected device.
+
+Your laptop's Ethernet port does not request PoE power, so the switch leaves power turned off on that port and sends normal network data only—your laptop neither receives power from the switch nor sends power back into it.
+
+Typical Devices Powered: Basic IP security cameras, VoIP desk phones
+
 ## MAC Address
 
 MAC Address: Uses Hexadecimal (Base-16).
