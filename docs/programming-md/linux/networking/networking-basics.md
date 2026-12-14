@@ -1,43 +1,20 @@
 # Network Basics
 
-## Terminologies
-
-**Multiplexing** is the process of combining multiple signals or data streams into a single, shared signal or medium.  
-The main purpose is to share an expensive or limited resource, like a single cable, radio frequency, or optical fiber.
-
----
-
-The **network core**: the mesh of packet switches and links that interconnects the Internet’s end systems.
-
-- In a typical home, your "Wi-Fi router" is actually a combo device:
-  1. Modem: Connects to the internet provider.
-  2. Router: Gets a single public IP address from the modem and manages the connection to the internet.
-  3. Switch: The (usually 4) Ethernet ports on the back that let you wire multiple devices together.
-  4. Access Point: Creates your Wi-Fi network.
-
-`node`: computer, as the network infrastructure that connects the devices—the routers, switches, firewalls
-
-- There are three main addresses:
-  1. MAC address (layer 2)
-  2. IP address (layer 3)
-  3. Port number (layer 4)
-
 ## Data Encapsulation & De-encapsulation
 
 - Host PC prepare a layer 7 message.
-- The layer 7 message is append a layer 4 header to address certain port number.
-- Then layer 3 append its header with IP address
+- The layer 7 message is append a layer-4 header to address certain port number.
+- Then layer 3 append its header with IP address.
 
-Layer 2 is the only layer that add a trailer to the message. Những layer khác chỉ add header.  
-The Ethernet trailer contains a small block of data used to check for errors in the message. For example, errors can occur during transmission as a result of electromagnetic interference.
-
-The Layer 2 header is the beginning of the message; it is the first part sent. The Layer 2 trailer is the end of the message; it is the last part sent.
+Layer 2 is the only layer that add a trailer to the message. Những layer khác chỉ add header. The `Ethernet trailer` contains a small block of data used to check for errors in the message. For example, errors can occur during transmission as a result of electromagnetic interference. The Layer 2 header is the beginning of the message; it is the first part sent. The Layer 2 trailer is the end of the message; it is the last part sent.
 
 - The combination of data and a Layer 4 header is called a `segment`.
-- The combination of a segment and a Layer 3 header is called a packet or `datagram`.
+- The combination of a segment and a Layer 3 header is called a `packet` or `datagram`.
 - The combination of a packet and a Layer 2 header/trailer is called a `frame`. 
 
-The contents of each protocol data unit - PDU (everything encapsulated by that layer’s header/trailer) are called the payload. So, a frame’s payload is a packet, a packet’s payload is a segment, and a segment’s payload is the application data. 
+The contents of each `protocol data unit` - PDU (everything encapsulated by that layer’s header/trailer) are called the `payload`. So, a `frame`’s payload is a `packet`, a `packet`’s payload is a `segment`, and a segment’s payload is the application data. 
+
+---
 
 - Layer 4 provides a service to Layer 7 by delivering data to the appropriate application on the destination host.
 - Layer 3 provides a service to Layer 4 by delivering segments to the correct destination host.
@@ -154,7 +131,7 @@ The bottom level is access ISP. End systems (PCs, smartphones, Web servers, mail
 
 ## Packet Switches
 
-**Packets** (packages of information) là từ để chỉ chung datas đã được segmented (chia nhỏ ra) & send over the Internet through communication links & packet switches.
+`Packets` (packages of information) là từ để chỉ chung datas đã được segmented (chia nhỏ ra) & send over the Internet through communication links & packet switches.
 
 - A **packet switch** (Noun) takes a packet arriving on one of its incoming communication links and forwards that packet on one of its outgoing communication links.
 - Packet switches có 2 loại chính:
@@ -174,14 +151,14 @@ While link-layer switches do not recognize IP addresses, they are capable of rec
 
 ---
 
-**Packet-switched networks** (which transport packets) are in many ways similar to transportation networks of highways, roads, and intersections (which transport vehicles).
+**Packet-switched networks** (which transport `packets`) are in many ways similar to transportation networks of highways, roads, and intersections (which transport vehicles).
 
 - packets are analogous to trucks
 - communication links are analogous to highways and roads
 - packet switches are analogous to intersections
 - and end systems are analogous to buildings.
 
-## Why connect router to modem?
+## Why connect Router to Modem?
 
 Thường connect wireless (wiki) router vào modem do ISP cung cấp (thường router & modem bundle vô chung 1 physical device). Không connect switch vào modem vì sao?
 
@@ -219,7 +196,9 @@ Có một số GUI cho traceroute.
 
 ## Protocol Stack
 
-- Mnemonic: [Armadillos Take In New Ants](https://www.instructables.com/TCPIP-Layers-Mnemonic/)
+OSI usually stands for Open Systems Interconnection.
+
+- Mnemonic: `Armadillos Take In New Ants`
   * Application
   * Transport
   * "In" = Internet layer (Network Layer)
@@ -244,29 +223,36 @@ OSI model ở trên là gần user nhất (application layer 7), layers ở dư�
 
 ## 05: Application Layer
 
+Or layer 07: Application Layer (your eye).
+
 The packet of information at the application layer is called a **message**. Mnemonic: HTTP messages.
 
 This is the only layer that directly interacts with data from the user. Software applications like web browsers and email clients rely on the application layer to initiate communications. But it should be made clear that client software applications are not part of the application layer; rather the application layer is responsible for the protocols and data manipulation that the software relies on to present meaningful data to the user.
 
 - Application layer protocols include:
-  - HTTP: Web document request and transfer
+  - HTTP & HTTPS: Web document request and transfer
   - SMTP: which provides for the transfer of e-mail messages
   - FTP: transfer of files between two end systems
   - domain name system (DNS)
+  - POP3
 
 ### Session & Presentation Layers
 
-The session layer
-
-This is the layer responsible for opening and closing communication between the two devices. The time between when the communication is opened and closed is known as the session. The session layer ensures that the session stays open long enough to transfer all the data being exchanged, and then promptly closes the session in order to avoid wasting resources.
-
----
-
-The presentation layer
+The Presentation Layer 06
 
 This layer is primarily responsible for preparing data so that it can be used by the application layer; in other words, layer 6 makes the data presentable for applications to consume. The presentation layer is responsible for translation, encryption, and compression of data.
 
 Application-layer protocols—such as HTTP and SMTP—are almost always implemented in software in the end systems; so are transport-layer protocols
+
+Character encoding, application encryption/decryption (SSL/TLS).
+
+---
+
+The Session Layer 05
+
+This is the layer responsible for opening and closing communication between the two devices. The time between when the communication is opened and closed is known as the session. The session layer ensures that the session stays open long enough to transfer all the data being exchanged, and then promptly closes the session in order to avoid wasting resources.
+
+Control protocols, tunneling protocols
 
 ## 04: Transport Layer
 
@@ -282,7 +268,7 @@ TCP is commonly used where all data must be intact (e.g. file share), whereas UD
 
 TCP also breaks long messages into shorter segments and provides a congestion-control  mechanism, so that a source throttles its transmission rate when the network is con-gested.
 
-## 03: Network Layer (IP layer)
+## 03: Network Layer (IP Layer)
 
 The Internet’s network layer (IP layer) is responsible for moving network-layer packets known as **datagrams** from one host to another. Mnemonic: dùng networking (mối quan hệ) để buôn lậu vài gram ma túy kiếm chút cháo sống qua ngày.
 
@@ -318,7 +304,7 @@ Because the physical layer and data link layers are responsible for handling com
 
  The protocols in this layer are again link dependent and further depend on the actual transmission medium of the link (for example, twisted-pair copper wire, single-mode fiber optics).
 
- For example, Ether-net has many physical-layer protocols: one for twisted-pair copper wire, another for coaxial cable, another for fiber, and so on. In each case, a bit is moved across the link in a different way.
+ For example, Ethernet has many physical-layer protocols: one for twisted-pair copper wire, another for coaxial cable, another for fiber, and so on. In each case, a bit is moved across the link in a different way.
 
 ## TCP/IP
 
@@ -404,3 +390,25 @@ Other connectionless protocols giống UDP
 
 - DHCP (Dynamic Host Configuration Protocol)
 - TFTP (Trivial File Transfer Protocol)
+
+## Terminologies
+
+**Multiplexing** is the process of combining multiple signals or data streams into a single, shared signal or medium.  
+The main purpose is to share an expensive or limited resource, like a single cable, radio frequency, or optical fiber.
+
+---
+
+The **network core**: the mesh of packet switches and links that interconnects the Internet’s end systems.
+
+- In a typical home, your "Wi-Fi router" is actually a combo device:
+  1. Modem: Connects to the internet provider.
+  2. Router: Gets a single public IP address from the modem and manages the connection to the internet.
+  3. Switch: The (usually 4) Ethernet ports on the back that let you wire multiple devices together.
+  4. Access Point: Creates your Wi-Fi network.
+
+`node`: computer, as the network infrastructure that connects the devices—the routers, switches, firewalls
+
+- There are three main addresses:
+  1. MAC address (layer 2)
+  2. IP address (layer 3)
+  3. Port number (layer 4)
