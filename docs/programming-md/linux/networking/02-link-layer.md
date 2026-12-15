@@ -185,7 +185,7 @@ Although the MAC addresses of a switch’s ports don’t play a role when it is 
 
 ## Access Point
 
-Access Point is like a "wireless bridge", not a router.
+Access Point is like a "wireless bridge", not a wireless router. This is not the wireless router that you might be using at home, which is a router and a wireless access point and a switch in the same device.
 
 - When your phone sends data, it wraps the IP packet inside an **802.11 wireless frame** (containing the AP's MAC address and your phone's MAC address) and transmits it over 2.4 GHz, 5 GHz, or 6 GHz radio waves.
 - The Access Point receives the radio signal, strips off the wireless header, wraps the payload in a standard **802.3 wired Ethernet frame**, and passes it into your physical switch/router—recording your phone's MAC address in the switch's MAC table just like a wired device.

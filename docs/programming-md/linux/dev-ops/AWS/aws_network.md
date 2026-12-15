@@ -37,7 +37,7 @@ The IP address of your local computer might change over time if your internet se
 
 The **Identity and Access Management (IAM) service** provides authentication and authorization for the AWS API.
 
-When you send a request to the AWS API, IAM verifies your identity and checks whether you are allowed to perform the action. IAM controls who (authentication) can do what (authorization) in your AWS account. For example, is the user allowed to launch a new virtual machine?
+When you send a request to the AWS API, IAM verifies your identity and checks whether you are allowed to perform the action. IAM controls _who_ (authentication) can do what (authorization) in your AWS account. For example, is the user allowed to launch a new virtual machine?
 
 - The various components of IAM follow:
   * An `IAM user` is used to authenticate people or workloads running outside of AWS (cái này giống cái root account).
@@ -186,15 +186,26 @@ The term Gateway (or Default Gateway) refers to the device that acts as the fron
 
 Một VPC có một internet gateway, một private subnet có một NAT gateway.
 
+## Internet Gateway
+
+k
+
 ## NAT Gateway
 
 A NAT Gateway allows resources in a private subnet to initiate outbound connections to the internet without being directly reachable from it. It is placed in a public subnet and translates the private IP addresses of outgoing traffic to its own public IP.
 
+An `Internet Gateway` attaches to the VPC as a whole, whereas a **Zonal NAT Gateway** is an appliance that lives **inside a subnet** (just like a virtual machine). For a NAT Gateway to forward your private traffic out to the internet, **the NAT Gateway itself needs a path to the Internet Gateway**—which only exists inside a **Public Subnet**.
+
+- You place the NAT Gateway in the Public Subnet: Because it sits inside the Public Subnet, it gets a private IP from that subnet (e.g., `10.0.1.50`), binds your Elastic IP (`54.169.x.x`), and uses the **Public Subnet's Route Table** (`0.0.0.0/0` $\rightarrow$ `igw-...`) to reach the Internet Gateway.
+- You point the Private Subnet's Route Table to the NAT Gateway: In your **Private Route Table**, you add `0.0.0.0/0` $\rightarrow$ `nat-...`.
+
+AWS also introduced a **Regional NAT Gateway** mode that operates at the VPC level without needing you to manually pick a public subnet, though the classic zonal NAT Gateway you see in tutorials always sits inside a public subnet.
+
 ## Subnet
 
-**Every VPC gets a Main Route Table automatically:** When you create a VPC (say `10.0.0.0/16`), AWS creates a default Main Route Table containing an unremovable **`10.0.0.0/16` $\rightarrow$ `local`** rule. That rule tells the implicit router how to forward packets between any subnets inside your VPC.
+Every VPC gets a Main Route Table automatically: When you create a VPC (say `10.0.0.0/16`), AWS creates a default Main Route Table containing an unremovable `10.0.0.0/16` $\rightarrow$ `local` rule. That rule tells the implicit router how to forward packets between any subnets inside your VPC.
 
-**Each subnet plugs into one Route Table:** Every subnet must be associated with exactly one Route Table at a time (either explicitly by you, or implicitly via the Main Route Table).
+Each subnet plugs into one Route Table: Every subnet must be associated with exactly one Route Table at a time (either explicitly by you, or implicitly via the Main Route Table).
 
 **Different Route Tables = Different Virtual Routers:** By associating a **Public Subnet** with a Route Table that has `0.0.0.0/0` $\\$rightarrow `igw-...` and keeping a **Private Subnet** on a Route Table _without_ that route, you make the single implicit router behave like two separate routers with different external access rules.
 

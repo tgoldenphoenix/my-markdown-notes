@@ -284,7 +284,7 @@ RFC 1918 defines three blocks of addresses, corresponding to the original Class 
 ---
 
 - **Class A:**
-  - CIDR notation: `10.0.0.0/8`
+  - CIDR notation: `10.0.0.0/8` (`10.0.0.0` through `10.255.255.255`)
   - Subnet mask: `255.0.0.0`
   - Total Host IPs: 16.7 Million
   - Primary Purpose: Large corporate networks, Cloud VPCs.

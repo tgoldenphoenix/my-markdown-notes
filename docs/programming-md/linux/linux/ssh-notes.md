@@ -31,7 +31,9 @@ Run `ssh-keygen -lf` on your public key file to compute its SHA-256 fingerprint 
 ssh-keygen -lf ~/.ssh/id_ed25519.pub
 ```
 
-ssh into ec2 instance
+---
+
+ssh into ec2 instance using a `.pem` key
 
 ```bash
 ~
@@ -79,7 +81,9 @@ drwx------. 2 ec2-user ec2-user  29 Dec 10 04:34 .ssh
 [ec2-user@ip-10-0-0-27 ~]$
 ```
 
-upload .pem file to the public instance
+---
+
+upload `.pem` file to the public instance
 
 ```bash
 ~
