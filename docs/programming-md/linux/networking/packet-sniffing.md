@@ -1,5 +1,7 @@
 # Network Labs & Tools
 
+- Thinkpad: `192.168.100.247`
+
 ## Packet Sniffing Notes
 
 `Wireshark` captures link-layer `frames`, but uses the generic term “packet” to refer to link-layer frames, network-layer's `datagrams`, transport-layer's `segments`, and application-layer messages, so we’ll use the less-precise “packet” term here to go along with Wireshark convention).
