@@ -329,12 +329,11 @@ You actually can use whatever IP address range you want inside your own private 
 
 ### Diagnostics and Loopback
 
-**The Loopback Network** `127.0.0.0/8` is reserved for internal self-testing. Any data sent to this range immediately loops back to the local device. 127.0.0.1 is the most common address.
+**The Loopback Network** `127.0.0.0/8` is reserved for internal self-testing. Any data sent to this range immediately loops back to the local device. `127.0.0.1` is the most common address.
 
-The entire IP range from `127.0.0.1` up to `127.255.255.254` is reserved for loopback testing and is known as the loopback network (127.0.0.0/8). All traffic sent to this range stays on your local machine and never leaves your network interface card.
+The entire IP range from `127.0.0.1` up to `127.255.255.254` is reserved for loopback testing and is known as the loopback network (`127.0.0.0/8`). All traffic sent to this range stays on your local machine and never leaves your network interface card.
 
-When you use `localhost`, it auto resolve to both the IPv4 address (127.0.0.1) and the IPv6 address (`::1`). This ensures your application works regardless of whether the system prefers IPv4 or IPv6.  
-It actually requires a DNS lookup (usually configured in the system's hosts file `/etc/hosts`).
+When you use the hostname `localhost`, it auto resolve to both the IPv4 address (`127.0.0.1`) and the IPv6 loopback address (`::1`). This ensures your application works regardless of whether the system prefers IPv4 or IPv6. It actually requires a DNS lookup (usually configured in the system's hosts file `/etc/hosts`).
 
 ---
 

@@ -103,6 +103,14 @@ RSA stands for **Rivest Shamir Adleman**, and it was invented by:
 
 RSA comes from the first letters of their last names.
 
+---
+
+The **RSA (Rivest-Shamir-Adleman) cryptosystem** is a family of public-key cryptosystems, one of the oldest widely used for secure data transmission.
+
+OpenSSH also supports the `ECDSA` and `ED25519` signature algorithms. You’ll find some rather obscure technical differences between the default RSA and both ECDSA and ED25519, which have the advantage of being based on elliptic curves. But all are considered reasonably secure. One thing to keep in mind with ECDSA and ED25519 is that they might not yet be fully supported with some older implementations.
+
+You should no longer assume that `DSA` is supported by all implementations of OpenSSH. Due to suspicions surrounding its origins, DSA is widely avoided in any case.
+
 ## Terms
 
 confident: tự tin | confidential: bảo mật

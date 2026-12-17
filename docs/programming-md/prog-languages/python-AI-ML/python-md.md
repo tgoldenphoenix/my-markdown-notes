@@ -973,6 +973,10 @@ The `perfect_squares` function is a `generator function`. By calling this functi
 
 The most significant feature to observe is the `yield` keyword, which is the hallmark of a generator function. Whenever the operation executes to the yield line, it provides the item `n * n`. The coolest thing about a generator is the fact that **it remembers which item it should yield next**.
 
+## Decorator
+
+Python decorators allow you to modify or extend the behavior of functions and methods without changing their actual code. When you use a Python decorator, you wrap a function with another function, which takes the original function as an `argument` and returns its modified version.
+
 ## Processing & Formatting Strings
 
 Python use f-string: `f"string {variable}"`

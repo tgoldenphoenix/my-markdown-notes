@@ -4,7 +4,7 @@ Muốn connect SSH thì firewall phải allow SSH traffic.
 
 ## The importance of Encryption
 
-In the beginning, there was `Telnet` for login connections over a network at any rate. The Telnet protocol was fast and reliable and, in an innocent world made up of smaller and simpler networks, perfectly serviceable. Back then, the fact that Telnet sessions sent their data packets without encryption wasn’t a big deal.
+In the beginning, there was `Telnet` for login connections over a network at any rate. The Telnet protocol was fast and reliable and, in an innocent world made up of smaller and simpler networks, perfectly serviceable. Back then, the fact that `Telnet` sessions sent their data packets without encryption wasn’t a big deal.
 
  If you’re using `Telnet` to transmit private data that includes passwords and personal information in plain text over insecure networks, then you should assume it’s no longer private. In fact, anyone on the network using freely available packet-sniffing software like `Wireshark` can easily read everything you send and receive.
 
@@ -14,9 +14,9 @@ In the beginning, there was `Telnet` for login connections over a network at any
 
  A private/public key pair to encrypt and decrypt the contents of a plain-text message.
 
- When you log in to a remote server, you’re doing nothing more than causing data packets containing session information to be sent back and forth between two computers. The trick of secure communications is to quickly encrypt each of those packages before it’s transmitted, and then, just as quickly, decrypt them at the other end. The SSH network protocol does this so quickly and so invisibly, in fact, that someone already used to connecting through Telnet sessions won’t see any difference.
+ When you log in to a remote server, you’re doing nothing more than causing data packets containing session information to be sent back and forth between two computers. The trick of secure communications is to quickly encrypt each of those packages before it’s transmitted, and then, just as quickly, decrypt them at the other end. The SSH network protocol does this so quickly and so invisibly, in fact, that someone already used to connecting through `Telnet` sessions won’t see any difference.
 
-## ssh commands
+## SSH Commands
 
 They actually **do** match — they are just two different ways of displaying the exact same key!
 
@@ -33,87 +33,41 @@ ssh-keygen -lf ~/.ssh/id_ed25519.pub
 
 ---
 
+Because SSH refuses to use a private key that other users on your computer could read, you always have to lock down the `.pem` file permissions once after downloading it:
+
+```bash
+chmod 400 my-key.pem
+# -r--------
+```
+
 ssh into ec2 instance using a `.pem` key
 
 ```bash
-~
-❯ ssh -i ~/.ssh/test-instance.pem ec2-user@54.79.81.167
-The authenticity of host '54.79.81.167 (54.79.81.167)' can't be established.
-ED25519 key fingerprint is SHA256:EyYVhFzLkC+Y7wSHWz93fhbPN42JpuZ3FwTjvSdkyD4.
-This key is not known by any other names.
-Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
-Warning: Permanently added '54.79.81.167' (ED25519) to the list of known hosts.
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@         WARNING: UNPROTECTED PRIVATE KEY FILE!          @
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-Permissions 0644 for '/home/anhao/.ssh/test-instance.pem' are too open.
-It is required that your private key files are NOT accessible by others.
-This private key will be ignored.
-Load key "/home/anhao/.ssh/test-instance.pem": bad permissions
-ec2-user@54.79.81.167: Permission denied (publickey,gssapi-keyex,gssapi-with-mic).
-
-~/.ssh
-❯ chmod 400 test-instance.pem
-# -r--------
-
-~/.ssh
-❯ ssh -i ~/.ssh/test-instance.pem ec2-user@54.79.81.167
-   ,     #_
-   ~\_  ####_        Amazon Linux 2023
-  ~~  \_#####\
-  ~~     \###|
-  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
-   ~~       V~' '->
-    ~~~         /
-      ~~._.   _/
-         _/ _/
-       _/m/'
-Last login: Mon Dec 14 02:53:50 2026 from 13.239.158.3
-[ec2-user@ip-10-0-0-27 ~]$ ls -la
-total 16
-drwx------. 3 ec2-user ec2-user  95 Dec 10 08:32 .
-drwxr-xr-x. 3 root     root      22 Dec 10 04:34 ..
--rw-------. 1 ec2-user ec2-user  44 Dec 14 02:48 .bash_history
--rw-r--r--. 1 ec2-user ec2-user  18 Jan 28  2023 .bash_logout
--rw-r--r--. 1 ec2-user ec2-user 141 Jan 28  2023 .bash_profile
--rw-r--r--. 1 ec2-user ec2-user 492 Jan 28  2023 .bashrc
-drwx------. 2 ec2-user ec2-user  29 Dec 10 04:34 .ssh
-[ec2-user@ip-10-0-0-27 ~]$
+ssh -i ~/.ssh/test-instance.pem ec2-user@<EC2-IP>
 ```
-
----
 
 upload `.pem` file to the public instance
 
 ```bash
-~
-❯ sudo scp -i ~/.ssh/test-instance.pem ~/.ssh/test-instance.pem ec2-user@3.24.135.29:/home/ec2-user
-[sudo] password for anhao:
-The authenticity of host '3.24.135.29 (3.24.135.29)' can't be established.
-ED25519 key fingerprint is SHA256:EyYVhFzLkC+Y7wSHWz93fhbPN42JpuZ3FwTjvSdkyD4.
-This key is not known by any other names.
-Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
-Warning: Permanently added '3.24.135.29' (ED25519) to the list of known hosts.
-test-instance.pem                                                                                           100% 1674     8.6KB/s   00:00
+sudo scp -i ~/.ssh/test-instance.pem ~/.ssh/test-instance.pem ec2-user@3.24.135.29:/home/ec2-user
 ```
 
 ## What is SSH
 
-The SSH (Secure Shell) is a protocol originally developed by Tatu Ylonen in 1995 in response to a hacking incident in the Finnish university network.
+The SSH (Secure Shell) is a protocol originally developed by **Tatu Ylonen** in 1995 in response to a hacking incident in the Finnish university network.
 
-SSH is a software package that enables secure system administration and file transfers over insecure networks.
-
-SSH is a secure alternative to the non-protected login protocols (such as telnet, rlogin) and insecure file transfer methods (such as FTP).
+SSH is a software package that enables secure system administration and file transfers over insecure networks. SSH is a secure alternative to the non-protected login protocols (such as `telnet`, rlogin) and insecure file transfer methods (such as `FTP`).
 
 The SSH protocol uses encryption to secure the connection between a client and a server. All user authentication, commands, output, and file transfers are encrypted to protect against attacks in the network.
 
-**SSH uses TCP** to guarantee a reliable, ordered, and error-checked connection. If TCP didn't exist, SSH would have to perform its own checking and sequencing.
+SSH uses **TCP** to guarantee a reliable, ordered, and error-checked connection. If TCP didn't exist, SSH would have to perform its own checking and sequencing.
 
 ## How SSH work?
 
-The SSH client drives the connection setup process and uses public key cryptography to verify the identity of the SSH server.
+- The SSH connection is implemented using a client-server model. This means that for an SSH connection to be established, the remote machine must be running a piece of software called an SSH daemon. This software listens for connections on a specific network port, authenticates connection requests, and spawns the appropriate environment if the user provides the correct credentials.
+- The user’s computer must have an SSH client. This is a piece of software that knows how to communicate using the SSH protocol and can be given information about the remote host to connect to, the username to use, and the credentials that should be passed to authenticate. The client can also specify certain details about the connection type they would like to establish.
 
-For two computers to be connected over SSH, each host must have SSH installed. SSH has two components: the command you use on your local machine to start a connection, and a server to accept incoming connection requests
+---
 
 To verify whether you have both the command and the server installed, the easiest method is to look for the relevant configuration files
 
@@ -133,17 +87,75 @@ $ file /etc/ssh/sshd_config
 
 Install one or the other, as needed: `$ sudo dnf install openssh-clients openssh-server`
 
-`sshd` stands for Secure Shell Daemon.
-
-It is the server-side program that runs continuously in the background (as a daemon process) on a Linux, macOS, or Unix-like system. Its sole purpose is to enable and manage inbound SSH connections.
-
-On nearly all Linux environments, the `sshd` server should start automatically.
-
+`sshd` stands for `Secure Shell Daemon`. It is the server-side program that runs continuously in the background (as a daemon process) on a Linux, macOS, or Unix-like system. Its sole purpose is to enable and manage inbound SSH connections. On nearly all Linux environments, the `sshd` server should start automatically.\
 On Ubuntu, you can start the ssh server by typing: `sudo systemctl start ssh` or `$ sudo systemctl enable --now sshd`
+
+---
+
+To authenticate using SSH keys, a user must have an SSH key pair on their local computer. On the _remote server_, the _public key_ must be copied to a file within the user’s home directory at `~/.ssh/authorized_keys`. This file contains a list of public keys, one-per-line, that are authorized to log into this account.
+
+When a client connects to the host and attempts to use SSH key authentication, the server checks the `authorized_keys` file for the corresponding public key. The server then sends authentication data to the client, which uses the associated private key to create a digital signature. The server verifies this signature using the public key. If the verification is successful, the server confirms that the client possesses the correct private key and allows the connection.
+
+This authentication process is based on a trust relationship that is established _before_ any login attempt occurs. The server does not learn or store a user’s private key. Instead, it relies on the presence of an approved public key and the client’s ability to prove ownership of the corresponding private key.
+
+SSH key authentication uses asymmetric cryptography to establish trust without sharing credentials. Trust is created when a server administrator places a _public key_ into the `~/.ssh/authorized_keys` file for a user account. By adding a public key to this file, the server is explicitly configured to trust any client that can demonstrate possession of the matching private key. This is an administrative decision made ahead of time and is not negotiated during login.
+
+During authentication, the server issues a cryptographic challenge that can only be answered correctly by a client that holds the private key. The private key never leaves the client system and is never transmitted to the server or over the network.
+
+Because the server stores only public keys, a server compromise does not expose private credentials. Access can also be revoked at any time by removing a public key from the `authorized_keys` file.
+
+---
+
+SSH uses two separate trust mechanisms that serve different purposes.
+
+* User authentication verifies that the client is allowed to log in to an account on the server. This process relies on SSH keys and the `authorized_keys` file.
+* Host verification confirms that the client is connecting to the intended server. This is handled through server host keys, which are stored on the client in the `~/.ssh/known_hosts` file.
+
+These mechanisms operate independently. SSH key authentication confirms who is logging in, while host verification protects against connecting to an unexpected or impersonated server.
+
+### Github
+
+On GitHub, SSH uses the standard client–server public-key flow where GitHub is the SSH server, your laptop is the SSH client, and instead of getting a shell terminal, GitHub only lets you run Git commands (`git push`, `git pull`, `git clone`).
+
+The Setup (Done Once)
+
+- **You generate a key pair on your laptop** (usually `id_ed25519` private key + `id_ed25519.pub` public key).
+- You keep the private key safely in `~/.ssh/id_ed25519` on your machine.
+- You upload the public key (`id_ed25519.pub`) to your GitHub account under Settings → SSH and GPG keys.
+
+What Happens When You Run `git push` (or `git pull`). When your repo uses an SSH remote URL (like `git@github.com:username/repo.git`):
+
+1. **You connect as the shared user `git`:** Notice every GitHub SSH URL starts with `git@github.com`. Everyone in the world connects to the same `git` Linux user on GitHub's servers.
+2. **Host Key check (Server proves it's GitHub):** GitHub sends its public host key. Your laptop checks it against `~/.ssh/known_hosts` to make sure no one is spoofing `github.com`.
+3. **User Key check (You prove who you are):** GitHub sends a random challenge. Your laptop signs it with your local private key (`~/.ssh/id_ed25519`) and sends the signature back.
+4. **GitHub identifies your account:** Because your public key is unique to you, GitHub matches the valid signature to **your exact GitHub account**—even though you logged in as `git@`.
+5. **Repo permission check & Git transfer:** GitHub checks if your account has write/read access to `username/repo.git`. If yes, it executes the Git transfer over the encrypted SSH tunnel (and closes the connection immediately—it never gives you a normal bash shell).
+
+### EC2 Instances
+
+It is the standard SSH public/private key authentication flow where EC2 is the server, your local machine is the client. The only "AWS-specific" thing about an EC2 key pair is convenience: AWS generates the pair for you (or lets you import your own public key) and automatically drops that public key into `~/.ssh/authorized_keys` the very first time the instance boots, so you don't have to paste it onto the server manually. After that, it works identically to SSHing into your home MacBook or pushing to GitHub.
+
+- Public Key (Lock): Stored by AWS on your EC2 instance (`~/.ssh/authorized_keys`). Anyone can see this lock; it can only verify signatures, not log in.
+- Private Key (`.pem` or `.ppk` file): Downloaded once by you onto your laptop. Whoever holds this file can unlock the server.
+
+When you run `ssh -i your-key.pem ec2-user@<EC2_IP>`, your private key is _never_ sent over the internet:
+
+- Your laptop tells the EC2 server which key it wants to use.
+- The EC2 server looks up the matching **public key** in `~/.ssh/authorized_keys`, creates a random cryptographic challenge message, and sends it to your laptop.
+- Your SSH client uses your local **private key** (`your-key.pem`) to digitally sign that challenge and sends the signature back.
+- The EC2 server verifies the signature using its stored **public key**. Because only the matching private key could produce a valid signature for that public key, the server grants you shell access.
+
+## Private Key
+
+Private key protection is critical to SSH security. Private keys must remain local, secured with permissions and optional passphrases, and never copied to servers.
+
+A **passphrase** is simply a password that **encrypts your SSH private key file on your computer**.
 
 ## OpenSSH
 
-When you log in to a remote computer, your local PC is acting as a client of the remote server, so you’d use the openssh-client package. The operating system (OS) on the remote server you’re logging in to, however, is acting as a host for the shell session, so it must be running the openssh-server package.
+`OpenSSH` is the most widely used open-source suite of networking tools for the Secure Shell (SSH) protocol, encrypting remote logins, commands, and file transfers under a BSD-style license.
+
+When you log in to a remote computer, your local PC is acting as a `client` of the remote server, so you’d use the `openssh-client` package. The operating system (OS) on the remote server you’re logging in to, however, is acting as a host for the shell session, so it must be running the `openssh-server` package.
 
 You can run `dpkg -s openssh-client` or `dpkg -s openssh-server` to confirm that you’ve got the right package on your machine. Because they’re built to host remote shell sessions, Linux containers will always have the full suite installed by default.
 
@@ -173,13 +185,7 @@ $ systemctl status ssh
 
 You can force a process (like SSH) to automatically load on system startup using `systemctl enable ssh`, or to not load on startup with `systemctl disable ssh`.
 
-## SSH File Transfer Protocol (SFTP)
-
-SFTP (SSH File Transfer Protocol) is a secure file transfer protocol. It runs over the SSH protocol. It supports the full security and authentication functionality of SSH.
-
-SFTP has pretty much replaced legacy FTP as a file transfer protocol, and is quickly replacing FTP/S. It provides all the functionality offered by these protocols, but more securely and more reliably, with easier configuration. There is basically no reason to use the legacy protocols any more.
-
-## SSH Client
+---
 
 **OpenSSH** (also known as **OpenBSD Secure Shell**) is a suite of secure networking utilities based on the Secure Shell (SSH) protocol, which provides a secure channel over an unsecured network in a client–server architecture.
 
@@ -187,19 +193,15 @@ OpenSSH is an open-source ssh server. It is both server & client.
 
 OpenSSH started as a fork of the free SSH program developed by Tatu Ylönen; later versions of Ylönen's SSH were proprietary software offered by SSH Communications Security. OpenSSH was first released in 1999 and is currently developed as part of the OpenBSD operating system.
 
-OpenSSH is not a single computer program, but rather a suite of programs that serve as alternatives to unencrypted protocols like Telnet and FTP. OpenSSH is integrated into several operating systems, namely Microsoft Windows, macOS and most Linux operating systems,while the portable version is available as a package in other systems.
+OpenSSH is not a single computer program, but rather a suite of programs that serve as alternatives to unencrypted protocols like Telnet and FTP. OpenSSH is integrated into several operating systems, namely Microsoft Windows, macOS and most Linux operating systems, while the portable version is available as a package in other systems.
 
 The `ssh` command built into macOS/Linux is is part of the OpenSSH project.
-
----
-
-**PuTTY (on Windows)** is an ssh client application used to execute the protocol.
-
-A client application translates the user's commands into the format required by the SSH Protocol and sends them across the network.
 
 ## SSH into Remote Server Using Password
 
 Dùng Window Git bash cũng có thể `ssh` được.
+
+Clients generally authenticate either using passwords (less secure and not recommended) or SSH keys, which are very secure.
 
 Now that you've installed and enabled SSH on the remote computer, you can try logging in with a password as a test. To access the remote computer, you must have a user account and a password.
 
@@ -215,7 +217,7 @@ inet 10.1.1.5/27 brd 10.1.1.31 [...]
 
 If the remote computer doesn't have the `ip` command, try `ifconfig` instead (or even `ipconfig` on Windows).
 
-The address `127.0.0.1` is a special one and is, in fact, the address of `localhost`. It's a "loopback" address, which your system uses to reach itself. That's not useful when logging into a remote machine, so in this example, the remote computer's correct IP address is `10.1.1.5`. In real life, I would know that because my local network uses the `10.1.1.0` subnet. If the remote computer is on a different network, then the IP address could be nearly anything (never `127.0.0.1`, though), and some special routing is probably necessary to reach it through various firewalls. Assume your remote computer is on the same network, but if you're interested in reaching computers more remote than your own network, [read my article about opening ports in your firewall](https://opensource.com/article/20/9/firewall).
+The address `127.0.0.1` is a special one and is, in fact, the address of `localhost`. It's a _loopback address_, which your system uses to reach itself. That's not useful when logging into a remote machine, so in this example, the remote computer's correct IP address is `10.1.1.5`. In real life, I would know that because my local network uses the `10.1.1.0` subnet. If the remote computer is on a _different network_, then the IP address could be nearly anything (never `127.0.0.1`, though), and some special routing is probably necessary to reach it through various firewalls. Assume your remote computer is on the same network.
 
 If you can ping the remote machine by its IP address or its hostname, and have a login account on it, then you can SSH into it:
 
@@ -223,6 +225,7 @@ If you can ping the remote machine by its IP address or its hostname, and have a
 $ ping -c1 10.1.1.5
 PING 10.1.1.5 (10.1.1.5) 56(84) bytes of data.
 64 bytes from 10.1.1.5: icmp_seq=1 ttl=64 time=4.66 ms
+
 $ ping -c1 akiton.local
 PING 10.1.1.5 (10.1.1.5) 56(84) bytes of data.
 ```
@@ -241,8 +244,9 @@ The test login works, so now you're ready to activate passwordless login (using 
 
 ## Using SSH Keys
 
-`ssh remote_host`  
-The `remote_host` is the IP address or domain name that you are trying to connect to. This command assumes that your username on the remote system is the same as your username on your local system.
+Password logins are encrypted and are easy to understand for new users. However, automated bots and malicious users will often repeatedly try to authenticate to accounts that allow password-based logins, which can lead to security compromises. For this reason, we recommend always setting up SSH key-based authentication for most configurations.
+
+`ssh remote_host`: The `remote_host` is the IP address or domain name that you are trying to connect to. This command assumes that your username on the remote system is the same as your username on your local system.
 
 If your username is different on the remote system, you can specify it by using this syntax: `ssh remote_username@remote_host`
 
@@ -280,15 +284,13 @@ This process is performed automatically after you configure your keys.
 
 ---
 
-SSH public and private keys are used primarily for authentication and establishing the secure connection, but they are **not** directly used to encrypt the bulk of the data transmitted.
-
-The actual data (the bulk transfer of text, files, and commands) is encrypted using a **symmetric cipher**, not the public/private key pair.
+SSH public and private keys are used primarily for authentication and establishing the secure connection, but they are _not_ directly used to encrypt the bulk of the data transmitted. The actual data (the bulk transfer of text, files, and commands) is encrypted using a **symmetric cipher**, not the public/private key pair.
 
 SSH Public and Private Keys are still called **encryption keys**, but they are used for **asymmetric encryption** (one key encrypts, the other decrypts) and their primary function in an SSH session is for authentication and key exchange, not for encrypting the bulk of the transmitted data.
 
 ### Generating a new key pair
 
-SSH keys should be generated on the computer you wish to log in **from** (the client). This is usually your local machine. The key consists of two components: a private key, which you never share with anyone or anything, and a public one, which you copy onto any remote machine you want to have passwordless access to.
+SSH keys should be generated on the computer you wish to log in _from_ (the client). This is usually your local machine. The key consists of two components: a private key, which you never share with anyone or anything, and a public one, which you copy onto any remote machine you want to have passwordless access to.
 
 Some people create one SSH key and use it for everything from remote logins to GitLab authentication. However, I use different keys for different groups of tasks. For instance, I use one key at home to authenticate to local machines, a different key to authenticate to web servers I maintain, a separate one for Git hosts, another for Git repositories I host, and so on. In this example, I'll create a unique key to use on computers within my local area network.
 
@@ -377,7 +379,38 @@ To tell OpenSSH which key you’re after, you add the -i flag, followed by the f
 
 Notice the `.pem` file extension in that example? That means the key is saved with a format that’s commonly used to access all kinds of VMs, including Amazon EC2 instances.
 
-## Safely copying files with `scp`
+## SSH File Transfer Protocol (SFTP)
+
+SFTP (SSH File Transfer Protocol) is a secure file transfer protocol. It runs over the SSH protocol. It supports the full security and authentication functionality of SSH.
+
+SFTP has pretty much replaced legacy `FTP` as a file transfer protocol, and is quickly replacing FTP/S. It provides all the functionality offered by these protocols, but more securely and more reliably, with easier configuration. There is basically no reason to use the legacy protocols any more.
+
+When you connect over SSH (port 22), the same SSH daemon handles:
+
+- Shell sessions (running commands interactively)
+- SFTP (SSH File Transfer Protocol — listing directories, checking file metadata, uploading, and downloading files)
+
+---
+
+When you are logged in with `ssh`, `ls` and `cd` only move around **on the remote server**. You cannot run `cp` to grab a file from the remote server and drop it onto your local MacBook—`ssh` is just a text terminal.
+
+SFTP gives you a single session that understands **both** computers at once:
+
+* `ls` / `cd` → browse the **remote** machine.
+* `lls` / `lcd` → browse your **local** machine.
+* `get file.txt` → download from remote → local.
+* `put file.txt` → upload from local → remote.
+
+It also powers GUI file managers (like **Cyberduck**, **FileZilla**, or **WinSCP**), so you can drag and drop files over SSH instead of typing commands.
+
+### Safely copying files with `scp`
+
+`scp` and `sftp` are two different commands, though modern `scp` now uses the SFTP protocol under the hood. Both run over an encrypted **SSH** connection (port 22 by default) using the same SSH keys, so from a security and login perspective they behave the same way.
+
+- `scp` (Secure Copy): A one-shot copy command, like `cp` over SSH. You give it a source and a destination, it copies the file(s), and exits immediately.
+- `sftp` (SSH File Transfer Protocol): An interactive file manager over SSH. It opens a session where you can browse remote folders (`ls`, `cd`), upload (`put`), download (`get`), rename, or delete files, and resume interrupted transfers.
+
+---
 
 Add an "s" for "secure" before `cp`.
 
@@ -411,15 +444,12 @@ Suppose you’re trying to support a user in a remote location who’s reporting
 
 ## Configuring SSH
 
-The configuration file whose settings control how remote clients will be able to log in to your machine is `/etc/ssh/sshd_config`. The /etc/ssh/ssh_config file, on the other hand, controls the way users on this machine will log in to remote hosts as a client.
+The configuration file whose settings control how remote clients will be able to log in to your machine is `/etc/ssh/sshd_config`. The `/etc/ssh/ssh_config` file, on the other hand, controls the way users on this machine will log in to remote hosts as a client.
 
-When you change the configuration of SSH, you are changing the settings of the sshd server.
+Back up the current version of this file before editing: `sudo cp /etc/ssh/sshd_config{,.bak}`.\
+This uses a shell shortcut called **brace expansion**. Before running `cp`, Bash expands `{,.bak}` into two arguments separated by a space: `sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak`.
 
-In Ubuntu, the main sshd configuration file is located at `/etc/ssh/sshd_config`.
-
-Back up the current version of this file before editing: `sudo cp /etc/ssh/sshd_config{,.bak}`
-
-`sudo vim /etc/ssh/sshd_config`
+Then run `sudo vim /etc/ssh/sshd_config`.
 
 The host key declarations specify where to look for global host keys.
 
@@ -476,39 +506,10 @@ Each line in an SSH `known_hosts` file represents one server public key and foll
 - Hostnames. A comma-separated list of hostnames, IP addresses, or patterns (no spaces allowed). You can use `*` and `?` as wildcards, or prefix a pattern with `!` to negate and exclude a match.
 - Base64-Encoded Key. The actual **public key** string encoded in base64. 
 
-## EC2 ssh
-
-An **EC2 Key Pair** uses **asymmetric cryptography (public-key authentication)** instead of a traditional password so you can prove your identity to your server without ever sending a secret over the network.
-
-It consists of two mathematically linked files:
-
-- **Public Key (Lock):** Stored by AWS on your EC2 instance (`~/.ssh/authorized_keys`). Anyone can see this lock; it can only verify signatures, not log in.
-- Private Key (Key — your `.pem` or `.ppk` file): Downloaded once by you onto your laptop. Whoever holds this file can unlock the server.
-
-- **Key Generation (When you create the Key Pair in AWS):** AWS generates a cryptographic key pair (typically RSA or Ed25519). It keeps the **public key** in your AWS region and gives you a one-time download of the **private key** (`your-key.pem`). AWS never stores your private key—if you lose it, AWS cannot recover it.
-- Instance Launch (Installing the Lock): When you launch an EC2 instance and select that key pair, AWS's instance metadata service injects the **public key** into the Linux user's `~/.ssh/authorized_keys` file during first boot (for example, `/home/ubuntu/.ssh/authorized_keys`).
-**SSH Handshake (Challenge-Response Verification):** When you run `ssh -i your-key.pem ubuntu@54.169.10.5`, your private key is **never** sent over the internet:
-  * Your laptop tells the EC2 server which key it wants to use.
-  * The EC2 server looks up the matching **public key** in `~/.ssh/authorized_keys`, creates a random cryptographic challenge message, and sends it to your laptop.
-  * Your SSH client uses your local **private key** (`your-key.pem`) to digitally sign that challenge and sends the signature back.
-  * The EC2 server verifies the signature using its stored **public key**. Because only the matching private key could produce a valid signature for that public key, the server grants you shell access.
-
-## Host verification
-
-During the SSH handshake, GitHub proves it owns the matching private key. Your client compares the key GitHub presents against this saved string; if they don't match, SSH aborts the connection with a `REMOTE HOST IDENTIFICATION HAS CHANGED!` warning.
-
-## My machines
+## My Machines
 
 - Windows thinkpad: public key upload lên <hao.pham@ever-rise.co.jp>
 - wsl thinkpad: public key upload lên anhaophamx@gmail
-
-## Signature algorithms
-
-The **RSA (Rivest-Shamir-Adleman) cryptosystem** is a family of public-key cryptosystems, one of the oldest widely used for secure data transmission.
-
-OpenSSH also supports the `ECDSA` and `ED25519` signature algorithms. You’ll find some rather obscure technical differences between the default RSA and both ECDSA and ED25519, which have the advantage of being based on elliptic curves. But all are considered reasonably secure. One thing to keep in mind with ECDSA and ED25519 is that they might not yet be fully supported with some older implementations.
-
-You should no longer assume that `DSA` is supported by all implementations of OpenSSH. Due to suspicions surrounding its origins, DSA is widely avoided in any case.
 
 ## Terminologies
 
@@ -530,3 +531,5 @@ Host: A host is any computer. In IT, computers are called a host because technic
 
 - Local: The local computer is the one you or some software is using. Every computer refers to itself as localhost, for example.
 - Remote: A remote computer is one you're not physically in front of nor physically using. It's a computer in a remote location.
+
+**PuTTY (on Windows)** is an ssh client application used to execute the protocol.
