@@ -2,7 +2,7 @@
 
 ## Python Basics
 
-Current reading: The Python Tutorial >>
+Current reading:
 
 Run `python3` in the terminal to run python in the terminal. Use `<C-d>` or type `exit()` to leave the Python prompt and return to a terminal prompt.
 
@@ -322,14 +322,13 @@ If you do need to iterate over a sequence of numbers, the built-in function [`ra
 
 The given end point is never part of the generated sequence; `range(10)` generates 10 values, the legal indices for items of a sequence of length 10. It is possible to let the range start at another number, or to specify a different increment (even negative; sometimes this is called the ‘step’)
 
-## Iterables and Iterations
+## Iterables, Iterator and Iterations
 
-Iterable: An object capable of returning its members one at a time. Example: str, list, set, dict, tuple, all sequence data types.
+- An `iterable` is any object in Python which has an `__iter__` or a `__getitem__` method defined which returns an `iterator` or can take indexes (You can read more about them [here](https://stackoverflow.com/a/20551346)). In short an `iterable` is any object which can provide us with an `iterator`. Example: `str`, `list`, `set`, `dict`, tuple, all sequence data types.
+- An `iterator` is any object in Python which has a `next` (Python2) or `__next__` method defined.
+- In simple words `iteration` is the process of taking an item from something e.g a `list`. When we use a loop to loop over something it is called iteration. It is the name given to the process itself.
 
-`Iterators` are a special data type from which we can retrieve each of their elements via a process known as `iteration`.
-
-We create an iterator from an iterable by using `iter()` function. Iterators are designed to perform iteration of an iterable’s elements.  
-In our code, we rarely need to create an iterator ourselves. Instead, Python does the heavy lifting for us behind the scenes.
+We create an iterator from an `iterable` by using `iter()` function. Iterators are designed to perform iteration of an iterable’s elements. In our code, we rarely need to create an iterator ourselves. Instead, Python does the heavy lifting for us behind the scenes.
 
 `Iterability` refers to the characteristic of an object being an iterable, such that it can be converted to an iterator for iteration.
 
@@ -337,7 +336,65 @@ All iterable can be used inside a `for` loop.
 
 ---
 
-Instead of using literal instantiation, `list`, `tuple`, dict, and set constructors can take an iterable to create a corresponding object.
+Example: Turning a `list` (iterable) into an iterator
+
+```python
+nums = [10, 20, 30]      # Iterable (has __iter__, no __next__)
+it = iter(nums)          # Iterator (created by calling nums.__iter__())
+
+print(next(it))          # 10
+print(next(it))          # 20
+print(next(it))          # 30
+print(next(it))          # Raises StopIteration!
+```
+
+Example: What a for loop does under the hood
+
+```python
+# When you write
+for x in [10, 20, 30]:
+    print(x)
+
+# Python silently does this:
+it = iter([10, 20, 30])
+while True:
+    try:
+        x = next(it)
+        print(x)
+    except StopIteration:
+        break
+```
+
+Example: Building your own custom Iterator
+
+```python
+class CountUpTo:
+    def __init__(self, max_num):
+        self.current = 1
+        self.max_num = max_num
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.current > self.max_num:
+            raise StopIteration
+        val = self.current
+        self.current += 1
+        return val
+
+counter = CountUpTo(3)
+print(next(counter))  # 1
+print(next(counter))  # 2
+print(next(counter))  # 3
+# next(counter) -> StopIteration
+```
+
+(Note: Python **generators**—functions that use `yield`—are just a much shorter way to write iterators like `CountUpTo` without writing `__iter__` and `__next__` manually.)
+
+---
+
+Instead of using literal instantiation, `list`, `tuple`, `dict`, and `set` constructors can take an `iterable` to create a corresponding object.
 
 ```python
 integers_list = list(range(10))
@@ -449,6 +506,108 @@ The built-in `enumerate()` function adds a counter to an iterable and returns it
 0 a
 1 b
 2 c
+```
+
+### Generator
+
+`Generators` are `iterators`, but you can only iterate over them once. It’s because they do not store all the values in memory, they generate the values on the fly. You use them by iterating over them, either with a ‘for’ loop or by passing them to any function or construct that iterates. Most of the time `generators` are implemented as functions. However, they do not `return` a value, they `yield` it. Here is a simple example of a `generator` function:
+
+```python
+def generator_function():
+    for i in range(10):
+        yield i
+
+for item in generator_function():
+    print(item)
+
+# Output: 0
+# 1
+# 2
+# 3
+# 4
+# 5
+# 6
+# 7
+# 8
+# 9
+```
+
+It is not really useful in this case. Generators are best for calculating large sets of results (particularly calculations involving loops themselves) where you don’t want to allocate the memory for all results at the same time. Many Standard Library functions that return `lists` in Python 2 have been modified to return `generators` in Python 3 because `generators` require fewer resources.
+
+Here is an example `generator` which calculates fibonacci numbers:
+
+```python
+# generator version
+def fibon(n):
+    a = b = 1
+    for i in range(n):
+        yield a
+        a, b = b, a + b
+```
+
+Now we can use it like this:
+
+```python
+for x in fibon(1000000):
+    print(x)
+```
+
+This way we would not have to worry about it using a lot of resources. However, if we would have implemented it like this:
+
+```python
+def fibon(n):
+    a = b = 1
+    result = []
+    for i in range(n):
+        result.append(a)
+        a, b = b, a + b
+    return result
+```
+
+It would have used up all our resources while calculating a large input. We have discussed that we can iterate over `generators` only once but we haven’t tested it. Before testing it you need to know about one more built-in function of Python, `next()`. It allows us to access the next element of a sequence. So let’s test out our understanding:
+
+```python
+def generator_function():
+    for i in range(3):
+        yield i
+
+gen = generator_function()
+print(next(gen))
+# Output: 0
+print(next(gen))
+# Output: 1
+print(next(gen))
+# Output: 2
+print(next(gen))
+# Output: Traceback (most recent call last):
+#            File "<stdin>", line 1, in <module>
+#         StopIteration
+```
+
+As we can see that after yielding all the values `next()` caused a `StopIteration` error. Basically this error informs us that all the values have been yielded. You might be wondering why we don’t get this error when using a `for` loop? Well the answer is simple. The `for` loop automatically catches this error and stops calling `next`. Did you know that a few built-in data types in Python also support iteration? Let’s check it out:
+
+```python
+my_string = "Yasoob"
+next(my_string)
+# Output: Traceback (most recent call last):
+#      File "<stdin>", line 1, in <module>
+#    TypeError: str object is not an iterator
+```
+
+Well that’s not what we expected. The error says that `str` is not an iterator. Well it’s right! It’s an iterable but not an iterator. This means that it supports iteration but we can’t iterate over it directly. So how would we iterate over it? It’s time to learn about one more built-in function, `iter`. It returns an `iterator` object from an iterable. While an `int` isn’t an iterable, we can use it on string!
+
+```python
+int_var = 1779
+iter(int_var)
+# Output: Traceback (most recent call last):
+#   File "<stdin>", line 1, in <module>
+# TypeError: 'int' object is not iterable
+# This is because int is not iterable
+
+my_string = "Yasoob"
+my_iter = iter(my_string)
+print(next(my_iter))
+# Output: 'Y'
 ```
 
 ## Dealing with Sequence Data
@@ -763,12 +922,12 @@ multiply_numbers(5, b=6) # a = 5, b = 6
 multiply_numbers(b=6, 5) # SyntaxError
 ```
 
-For a typical function like `multiply_numbers`, we can set the parameters as either positional or keyword arguments. There are a few ways to call this function with two parameters.
+For a typical function like `multiply_numbers()`, we can set the parameters as either positional or keyword arguments. There are a few ways to call this function with two parameters.
 
 - Key points regarding the use of positional and keyword arguments:
-  - When you use `positional arguments`, the order of these arguments matters. The arguments will be matched with the original parameters in the function head.
+  - When you use _positional arguments_, the order of these arguments matters. The arguments will be matched with the original parameters in the function head.
   - When you use `keyword arguments`, the order of these arguments doesn not matter. The arguments will be used according to the supplied keywords/identifiers.
-  - When you use **both** positional and keyword arguments, you have to place positional arguments **before** any keyword arguments. Otherwise, you’ll raise a `SyntaxError`.
+  - When you use _both_ positional and keyword arguments, you have to place _positional arguments before_ any keyword arguments. Otherwise, you’ll raise a `SyntaxError`.
 
 ### Positional-only and keyword-only arguments
 
@@ -780,17 +939,44 @@ By reinforcing keyword-only arguments, you’re forcing readers to use keyword a
 
 For positional-only arguments, look at the sum function: `sum(iterable, /, start=0)`. The `/` specifies that the arguments **before** it should be set only as positional arguments. This feature can be useful, but in your code, you rarely need to set arguments that can be used only as positional arguments.
 
-### Increase function flexibility with `*args` and `**kwargs`
+### `*args` and `**kwargs`
 
-How to define a function that accepts a variable number of positional arguments.
+> Increase function flexibility with `*args` and `**kwargs`
+
+First of all, let me tell you that it is not necessary to write `*args` or `**kwargs`. Only the `*` (asterisk) is necessary. You could have also written `*var` and `**vars`. Writing `*args` and **kwargs is just a convention. So now let’s take a look at *args first.
+
+`*args` and `**kwargs` are mostly used in function definitions. *args and **kwargs allow you to pass an unspecified number of arguments to a function, so when writing the function definition, you do not need to know how many arguments will be passed to your function. *args is used to send a non-keyworded variable length argument list to the function. Here’s an example to help you get a clear idea:
+
+```python
+def test_var_args(f_arg, *argv):
+    print("first normal arg:", f_arg)
+    for arg in argv:
+        print("another arg through *argv:", arg)
+
+test_var_args('yasoob', 'python', 'eggs', 'test')
+
+# This produces the following result:
+first normal arg: yasoob
+another arg through *argv: python
+another arg through *argv: eggs
+another arg through *argv: test
+```
+
+How to define a function that accepts a variable number of **positional arguments**.
 
 ```python
 def stringify(*items): # all arguments go into one tuple
    print(f"got {items} in {type(items)}")
    return [str(item) for item in items]
+    
+result = stringify(1, 2.5, True, "hi")
+# got (1, 2.5, True, 'hi') in <class 'tuple'>
 
 def stringify_a(item0, *items): # the remaining go to items tuple
    print(item0, items)
+
+result = stringify_a(1, 2, 3, 4)
+# 1 (2, 3, 4)
 
 def stringify_b(*items, item0): # Invalid, Python doesn’t know where to stop
    print(item0, items)
@@ -799,6 +985,17 @@ def stringify_b(*items, item0): # Invalid, Python doesn’t know where to stop
 ---
 
 How to define a function that accepts a variable number of keyword arguments
+
+`**kwargs` allows you to pass keyworded variable length of arguments to a function. You should use **kwargs if you want to handle named arguments in a function. Here is an example to get you going with it:
+
+```python
+def greet_me(**kwargs):
+    for key, value in kwargs.items():
+        print("{0} = {1}".format(key, value))
+
+>>> greet_me(name="yasoob")
+name = yasoob
+```
 
 `**kwargs` (keyword arguments) allows a function to accept any number of named arguments that weren't defined in its parameter list. It collects these arguments into a dictionary, where the keys are the argument names and the values are the argument values.
 
@@ -810,7 +1007,7 @@ greet_user(name="Alice", age=30, city="New York")
 # Output: {'name': 'Alice', 'age': 30, 'city': 'New York'}
 ```
 
-We know that the variable number of positional arguments is packed as a `tuple` object. In a similar fashion, the variable number of keyword arguments is packed into a single object: a `dict`.
+We know that the variable number of positional arguments is packed as a `tuple` object. In a similar fashion, the variable number of _keyword arguments_ is packed into a single object: a `dict`.
 
 ```python
 def create_report(name, **grades):
@@ -831,13 +1028,46 @@ got {'math': 100, 'phys': 98, 'bio': 95} in <class 'dict'>
 ***** Report End for John *****
 ```
 
-When you use `**kwargs` in a function, you should remember the syntax rule that `**kwargs` should be placed after all the other parameters. Related to this rule, positional arguments should be placed before all the keyword arguments.
+---
+
+When you use `**kwargs` in a function, you should remember the syntax rule that `**kwargs` should be placed _after_ all the other parameters. Related to this rule, positional arguments should be placed before all the keyword arguments.
 
 In general, positional arguments should always precede keyword arguments. `*args` should be the last positional argument, and `**kwargs` should be the last keyword argument.
 
 ```python
 def example(arg0, arg1, *args, kwarg0, kwarg1, **kwargs):
     pass
+```
+
+---
+
+Using *args and **kwargs to call a function with a list or dictionary of arguments.
+
+Just consider that you have this little function:
+
+```python
+def test_args_kwargs(arg1, arg2, arg3):
+    print("arg1:", arg1)
+    print("arg2:", arg2)
+    print("arg3:", arg3)
+```
+
+Now you can use *args or **kwargs to pass arguments to this little function. Here’s how to do it:
+
+```python
+# first with *args
+>>> args = ("two", 3, 5)
+>>> test_args_kwargs(*args)
+arg1: two
+arg2: 3
+arg3: 5
+
+# now with **kwargs:
+>>> kwargs = {"arg3": 3, "arg2": "two", "arg1": 5}
+>>> test_args_kwargs(**kwargs)
+arg1: 5
+arg2: two
+arg3: 3
 ```
 
 ---
@@ -953,7 +1183,7 @@ In short: Java Annotations are metadata (labels), while Python Decorators are ac
 
 ### Use generator functions as a memory-efficient data provider
 
-As a special kind of iterator, a `generator` is created from a generator function. Because a generator is an iterator, it can render its items one by one. A generator is special because it doesn’t store its items, and it retrieves and renders its items when needed. This characteristic means that it’s a memory-efficient iterator for data rendering.
+As a special kind of iterator, a `generator` is created from a `generator function`. Because a generator is an iterator, it can render its items one by one. A generator is special because it doesn’t store its items, and it retrieves and renders its items when needed. This characteristic means that it’s a memory-efficient iterator for data rendering.
 
 ```python
 def perfect_squares(limit):
@@ -1401,7 +1631,7 @@ You do not call magic methods directly. Python calls them for you, automatically
 
 ## The `with` statement
 
-Python’s [`with`](https://realpython.com/ref/keywords/with/) statement allows you to manage external resources safely by using objects that support the context manager protocol. These objects automatically handle the setup and cleanup phases of common operations.
+Python’s `with` statement allows you to manage external resources safely by using objects that support the context manager protocol. These objects automatically handle the setup and cleanup phases of common operations.
 
 Use plain `with` whenever the setup and cleanup steps are **synchronous**—meaning they execute immediately in memory or through standard OS calls without needing `await` to pause for network packets or asynchronous I/O.
 
@@ -1410,6 +1640,135 @@ Local File Operations (`open`, `pathlib.Path.open`): Opening and closing a file 
 ```python
 with open("config.json", "r", encoding="utf-8") as f:
     data = f.read()
+```
+## Context Managers
+
+Context managers allow you to allocate and release resources precisely when you want to. The most widely used example of context managers is the `with` statement. Suppose you have two related operations which you’d like to execute as a pair, with a block of code in between. Context managers allow you to do specifically that. For example:
+
+```python
+with open('some_file', 'w') as opened_file:
+    opened_file.write('Hola!')
+
+# Equivalent to
+file = open('some_file', 'w')
+try:
+    file.write('Hola!')
+finally:
+    file.close()
+```
+
+A common use case of context managers is locking and unlocking resources and closing opened files (as I have already shown you).
+
+### Implementing a Context Manager as a Class
+
+At the very least a context manager has an `__enter__` and `__exit__` method defined. Let’s make our own file-opening Context Manager and learn the basics.
+
+```python
+class File(object):
+    def __init__(self, file_name, method):
+        self.file_obj = open(file_name, method)
+    def __enter__(self):
+        return self.file_obj
+    def __exit__(self, type, value, traceback):
+        self.file_obj.close()
+```
+
+Just by defining `__enter__` and `__exit__` methods we can use our new class in a with statement. Let’s try:
+
+```python
+with File('demo.txt', 'w') as opened_file: # opened_file is whatever __enter__() returned
+    opened_file.write('Hola!')
+```
+
+Our `__exit__` method accepts three arguments. They are required by every `__exit__` method which is a part of a Context Manager class. Let’s talk about what happens under-the-hood.
+
+1. The `with` statement stores the `__exit__` method of the `File` class.
+2. It calls the `__enter__` method of the `File` class.
+3. The `__enter__` method opens the file and returns it.
+4. The opened file handle is passed to `opened_file`.
+5. We write to the file using `.write()`.
+6. The `with` statement calls the stored `__exit__` method.
+7. The `__exit__` method closes the file.
+
+### Handling Exceptions
+
+We did not talk about the `type`, `value` and `traceback` arguments of the `__exit__` method. Between the 4th and 6th step, if an exception occurs, Python passes the type, value and traceback of the exception to the `__exit__` method. It allows the `__exit__` method to decide how to close the file and if any further steps are required. In our case we are not paying any attention to them.
+
+What if our file object raises an exception? We might be trying to access a method on the file object which it does not supports. For instance:
+
+```python
+with File('demo.txt', 'w') as opened_file:
+    opened_file.undefined_function('Hola!')
+```
+
+Let’s list the steps which are taken by the `with` statement when an error is encountered:
+
+1. It passes the type, value and traceback of the error to the `__exit__` method.
+2. It allows the `__exit__` method to handle the exception.
+3. If `__exit__` returns `True` then the exception was gracefully handled.
+4. If anything other than `True` is returned by the `__exit__` method then the exception is raised by the `with` statement.
+
+In our case the `__exit__` method returns `None` (when no return statement is encountered then the method returns `None`). Therefore, the `with` statement raises the exception:
+
+```txt
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+AttributeError: 'file' object has no attribute 'undefined_function'
+```
+
+Let’s try handling the exception in the `__exit__` method:
+
+```python
+class File(object):
+    def __init__(self, file_name, method):
+        self.file_obj = open(file_name, method)
+    def __enter__(self):
+        return self.file_obj
+    def __exit__(self, type, value, traceback):
+        print("Exception has been handled")
+        self.file_obj.close()
+        return True
+
+with File('demo.txt', 'w') as opened_file:
+    opened_file.undefined_function()
+
+# Output: Exception has been handled
+```
+
+Our `__exit__` method returned `True`, therefore no exception was raised by the `with` statement.
+
+This is not the only way to implement Context Managers. There is another way and we will be looking at it in the next section.
+
+### Implementing a Context Manager as a Generator
+
+We can also implement Context Managers using decorators and generators. Python has a contextlib module for this very purpose. Instead of a class, we can implement a Context Manager using a generator function. Let’s see a basic, useless example:
+
+```python
+from contextlib import contextmanager
+
+@contextmanager
+def open_file(name):
+    f = open(name, 'w')
+    try:
+        yield f
+    finally:
+        f.close()
+```
+
+Okay! This way of implementing Context Managers appear to be more intuitive and easy. However, this method requires some knowledge about generators, yield and decorators. In this example we have not caught any exceptions which might occur. It works in mostly the same way as the previous method.
+
+Let’s dissect this method a little.
+
+1. Python encounters the `yield` keyword. Due to this it creates a generator instead of a normal function.
+2. Due to the decoration, contextmanager is called with the function name (`open_file`) as its argument.
+3. The `contextmanager` decorator returns the generator wrapped by the `GeneratorContextManager` object.
+4. The `GeneratorContextManager` is assigned to the `open_file` function. Therefore, when we later call the `open_file` function, we are actually calling the `GeneratorContextManager` object.
+
+So now that we know all this, we can use the newly generated Context Manager like this:
+
+```python
+with open_file('some_file') as f:
+    f.write('hola!')
 ```
 
 ## Terminologies
