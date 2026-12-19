@@ -46,7 +46,7 @@ In Python, the `None` keyword represents the absence of a value or a null value.
 
 ## Dictionary & Set
 
-`Dictionaries` (written with curly brackets `{}`) are used to store data values in `key:value` pairs. A dictionary is a collection which is ordered, changeable (mutable) and do NOT allow duplicated keys.
+`Dictionaries` (written with curly brackets `{}`) are used to store data values in `key:value` pairs. A dictionary is a collection which is ordered, changeable (mutable) and do _not_ allow duplicated keys.
 
 What makes `dict` different from `list`, `tuple`, and `set` is the fact that it contains key-value pairs instead of individual objects.
 
@@ -89,7 +89,11 @@ Unlike sets, which use hash tables to index objects with hash values (section 3.
 
 Each key in a `dict` object and each item in a `set` object has a corresponding hash value.
 
----
+### Set
+
+k
+
+### Hashable object
 
 When objects are unhashable, they can’t serve as `dict` keys or `set` items.
 
@@ -134,16 +138,15 @@ text.replace(".", "!")
 
 ---
 
-Like their math counterparts, however, set objects in Python have a series of convenient methods for checking relationships between set objects.
+Like their math counterparts, set objects in Python have a series of convenient methods for checking relationships between set objects.
 
 Thường mình sẽ convert `list` => `set` rồi dùng những methods này.
 
----
+### Membership Checking
 
-We often need to check whether the data container has the specific item under examination, a functionality that is termed `membership checking`.
+We often need to check whether the data container has the specific item under examination, a functionality that is termed **membership checking**.
 
-Although lists support membership testing, you should consider using sets if your application is concerned with membership.  
-Python requires all the items in a set to be unique because under the hood, sets are implemented by means of a hash table, which offers a significant benefit of constant item lookup time, known as O(1) time complexity. By contrast, membership testing lookup time is linear with the length of the list because Python needs to traverse the sequence to find a potential match. The more items a list has, the more time the traverse costs. Thus, you should use sets when your application is concerned with membership testing.
+Although `lists` support membership testing, you should consider using sets if your application is concerned with membership. Python requires all the items in a set to be unique because under the hood, sets are implemented by means of a hash table, which offers a significant benefit of constant item lookup time, known as O(1) time complexity. By contrast, membership testing lookup time is linear with the length of the list because Python needs to traverse the sequence to find a potential match. The more items a list has, the more time the traverse costs. Thus, you should use sets when your application is concerned with membership testing.
 
 ## List & Tuple
 
@@ -186,15 +189,12 @@ a is b  # False (different list objects in memory)
 
 ### Sorting
 
-`list` items có ordered nên mình sẽ có thể sort. Nếu list chứa items như string, number thì dễ sort. Nếu list chứa `dict` thì more complicated.
+The items of a `list` is ordered, nên mình sẽ có thể sort. Nếu list chứa items như string, number thì dễ sort. Nếu list chứa `dict` thì more complicated.
 
-The default sorting order is ascending. If you specify the `reverse` parameter as `True`, you’ll get the list in descending order.
+The default sorting order is _ascending_. If you specify the `reverse` parameter as `True`, you’ll get the list in descending order.
 
-The `list.sort()` method sorts a `list` object in place, which means that sort changes the original list object. `list.sort()` returns `None`.
-
-`sorted()` returns a new sorted list
-
-Another difference is that the `list.sort()` method is only defined for `lists`. In contrast, the `sorted()` function accepts any iterable (tuples, sets, dicts). You can specify a custom sorting function `key` for sorted, too.
+The `list.sort()` method sorts a `list` object _in place_, which means that sort changes the original list object. And `list.sort()` returns `None`. \
+`sorted()` returns a new sorted list without changing the original data. Additionally, `sort()` works exclusively on `lists`, whereas `sorted()` accepts any iterable (tuples, sets, dicts). You can specify a custom sorting function `key` for sorted, too.
 
 ---
 
@@ -243,6 +243,91 @@ Task = namedtuple('Task', ['title', 'desc', 'urgency'])
 ```
 
 Note: A named tuple is a tuple object, so it’s immutable, and changing its stored data directly is not allowed.
+
+## Map, Filter and Reduce
+
+`Map` applies a function to all the items in an input_list. Here is the blueprint:
+
+```python
+map(function_to_apply, list_of_inputs)
+```
+
+Most of the times we want to pass all the list elements to a function one-by-one and then collect the output. For instance:
+
+```python
+items = [1, 2, 3, 4, 5]
+squared = []
+for i in items:
+    squared.append(i**2)
+```
+
+`Map` allows us to implement this in a much simpler and nicer way. Here you go:
+
+```python
+items = [1, 2, 3, 4, 5]
+squared = list(map(lambda x: x**2, items))
+```
+
+Most of the times we use lambdas with `map` so I did the same. Instead of a list of inputs we can even have a list of functions!
+
+```python
+def multiply(x):
+    return (x*x)
+def add(x):
+    return (x+x)
+
+funcs = [multiply, add]
+for i in range(5):
+    value = list(map(lambda x: x(i), funcs))
+    print(value)
+
+# Output:
+# [0, 0]
+# [1, 2]
+# [4, 4]
+# [9, 6]
+# [16, 8]
+```
+
+---
+
+As the name suggests, `filter` creates a list of elements for which a function returns true. Here is a short and concise example:
+
+```python
+number_list = range(-5, 5)
+less_than_zero = list(filter(lambda x: x < 0, number_list))
+print(less_than_zero)
+
+# Output: [-5, -4, -3, -2, -1]
+```
+
+The filter resembles a for loop but it is a builtin function and faster.
+
+**Note:** If map & filter do not appear beautiful to you then you can read about `list/dict/tuple` comprehensions.
+
+---
+
+`Reduce` is a really useful function for performing some computation on a list and returning the result. It applies a rolling computation to sequential pairs of values in a list. For example, if you wanted to compute the product of a list of integers.
+
+So the normal way you might go about doing this task in python is using a basic for loop:
+
+```python
+product = 1
+list = [1, 2, 3, 4]
+for num in list:
+    product = product * num
+
+# product = 24
+```
+
+Now let’s try it with reduce:
+
+```python
+from functools import reduce
+product = reduce((lambda x, y: x * y), [1, 2, 3, 4])
+
+# Output: 24
+```
 
 ## Copy Data
 
@@ -422,92 +507,6 @@ numbers_float = list(map(float, numbers_str))
 assert numbers_float == [1.23, 4.56, 7.89]
 ```
 
-### The zip() function
-
-Below, the `zip()` function joins the `id_numbers` and `titles` side by side, forming a zip iterator that renders elements consisting of one item from each iterable.
-
-```python
-id_numbers = [101, 102, 103]
-titles = ["Laundry", "Homework", "Soccer"]
-
-zipped_tasks = dict(zip(id_numbers, titles))
-assert zipped_tasks == {101: "Laundry", 102: "Homework", 103: "Soccer"}
-```
-
-The zip function joins two or more iterables, with each iterable contributing one item to the zip iterator’s elements. Most of the time, you use two iterables in a zip function, which mimics the action of your real-world jacket’s zipper. Thus, if you’re confused about what the zip function does, think about what your jacket’s zipper does: joins two rows of teeth, with the rows alternating to form a pair.
-
-You may know that zipping is a file-compression concept. In Python, the `zipfile` module provides the related functionalities of zipping and unzipping files
-
-### List, Dictionary, and Set Comprehensions
-
-`list comprehension` is a concise way of creating list objects.
-
-```python
-numbers = [1, 2, 3, 4] # a list using []
-squares = [x * x for x in numbers]
-
-assert squares == [1, 4, 9, 16]
-
-# example 2
->>> squares = [number * number for number in range(10)]
->>> squares
-[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]
-```
-
-list comprehension doesn’t look like literals, as it doesn’t list the items directly, but it doesn’t look like the constructor approach either, as it doesn’t call `list()`.
-
-The general syntax is: `[ {expression} for {item} in {iterable} ]`, in which the expression is a specific operation using each item of the iterable.
-
-```python
-from collections import namedtuple
- 
-Task = namedtuple("Task", "title, description, urgency") 
-tasks = [
-    Task("Homework", "Physics and math", 5),
-    Task("Laundry", "Wash clothes", 3),
-    Task("Museum", "Egypt exhibit", 4)
-]
-
-titles = [task.title for task in tasks] # list comprehension
-assert titles == ['Homework', 'Laundry', 'Museum']
-```
-
-list comprehension is easier to read than using `map()` & lambda function.
-
----
-
-we can create `dict` objects by using comprehension
-
-The general syntax is `{expr_key: expr_value for item in iterable}`
-
-```python
-title_dict0 = {}
-# using for loop
-for task in tasks:
-    title_dict0[task.title] = task.description
-# using comprehension
-title_dict1 = {task.title: task.description for task in tasks}
-
-assert title_dict0 == title_dict1
-```
-
-### The enumerate() function
-
-The built-in `enumerate()` function adds a counter to an iterable and returns it as an enumerate object, which can be used directly in loops.
-
-```python
->>> list(enumerate(["a", "b", "c", "d"]))
-[(0, 'a'), (1, 'b'), (2, 'c'), (3, 'd')]
-
->>> letters = ["a", "b", "c"]
->>> for index, letter in enumerate(letters):
-...     print(index, letter)
-...
-0 a
-1 b
-2 c
-```
-
 ### Generator
 
 `Generators` are `iterators`, but you can only iterate over them once. It’s because they do not store all the values in memory, they generate the values on the fly. You use them by iterating over them, either with a ‘for’ loop or by passing them to any function or construct that iterates. Most of the time `generators` are implemented as functions. However, they do not `return` a value, they `yield` it. Here is a simple example of a `generator` function:
@@ -608,6 +607,92 @@ my_string = "Yasoob"
 my_iter = iter(my_string)
 print(next(my_iter))
 # Output: 'Y'
+```
+
+### The zip() function
+
+Below, the `zip()` function joins the `id_numbers` and `titles` side by side, forming a _zip iterator_ that renders elements consisting of one item from each iterable.
+
+```python
+id_numbers = [101, 102, 103]
+titles = ["Laundry", "Homework", "Soccer"]
+
+zipped_tasks = dict(zip(id_numbers, titles))
+assert zipped_tasks == {101: "Laundry", 102: "Homework", 103: "Soccer"}
+```
+
+The zip function joins two or more `iterables`, with each iterable contributing one item to the zip iterator’s elements. Most of the time, you use two iterables in a zip function, which mimics the action of your real-world jacket’s zipper. Thus, if you’re confused about what the zip function does, think about what your jacket’s zipper does: joins two rows of teeth, with the rows alternating to form a pair.
+
+You may know that zipping is a file-compression concept. In Python, the `zipfile` module provides the related functionalities of zipping and unzipping files
+
+### List, Dictionary, and Set Comprehensions
+
+`list comprehension` is a concise way of creating list objects.
+
+```python
+numbers = [1, 2, 3, 4] # a list using []
+squares = [x * x for x in numbers]
+
+assert squares == [1, 4, 9, 16]
+
+# example 2
+>>> squares = [number * number for number in range(10)]
+>>> squares
+[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]
+```
+
+list comprehension doesn’t look like literals, as it doesn’t list the items directly, but it doesn’t look like the constructor approach either, as it doesn’t call `list()`.
+
+The general syntax is: `[ {expression} for {item} in {iterable} ]`, in which the expression is a specific operation using each item of the iterable.
+
+```python
+from collections import namedtuple
+ 
+Task = namedtuple("Task", "title, description, urgency") 
+tasks = [
+    Task("Homework", "Physics and math", 5),
+    Task("Laundry", "Wash clothes", 3),
+    Task("Museum", "Egypt exhibit", 4)
+]
+
+titles = [task.title for task in tasks] # list comprehension
+assert titles == ['Homework', 'Laundry', 'Museum']
+```
+
+list comprehension is easier to read than using `map()` & lambda function.
+
+---
+
+we can create `dict` objects by using comprehension
+
+The general syntax is `{expr_key: expr_value for item in iterable}`
+
+```python
+title_dict0 = {}
+# using for loop
+for task in tasks:
+    title_dict0[task.title] = task.description
+# using comprehension
+title_dict1 = {task.title: task.description for task in tasks}
+
+assert title_dict0 == title_dict1
+```
+
+### The enumerate() function
+
+The built-in `enumerate()` function adds a counter to an iterable and returns it as an enumerate object, which can be used directly in loops.
+
+```python
+>>> list(enumerate(["a", "b", "c", "d"]))
+[(0, 'a'), (1, 'b'), (2, 'c'), (3, 'd')]
+
+>>> letters = ["a", "b", "c"]
+>>> for index, letter in enumerate(letters):
+...     print(index, letter)
+...
+0 a
+1 b
+2 c
 ```
 
 ## Dealing with Sequence Data
@@ -1181,7 +1266,7 @@ While Python Decorators and Java Annotations look very similar (both use the `@`
 
 In short: Java Annotations are metadata (labels), while Python Decorators are active code (wrappers).
 
-### Use generator functions as a memory-efficient data provider
+### Use Generator functions as a memory-efficient data provider
 
 As a special kind of iterator, a `generator` is created from a `generator function`. Because a generator is an iterator, it can render its items one by one. A generator is special because it doesn’t store its items, and it retrieves and renders its items when needed. This characteristic means that it’s a memory-efficient iterator for data rendering.
 
@@ -1206,6 +1291,374 @@ The most significant feature to observe is the `yield` keyword, which is the hal
 ## Decorator
 
 Python decorators allow you to modify or extend the behavior of functions and methods without changing their actual code. When you use a Python decorator, you wrap a function with another function, which takes the original function as an `argument` and returns its modified version.
+
+### Reviewing Functions
+
+First of all let’s understand functions in Python:
+
+```python
+def hi(name="yasoob"):
+    return "hi " + name
+
+print(hi())
+# output: 'hi yasoob'
+
+# We can even assign a function to a variable like
+greet = hi
+# We are not using parentheses here because we are not calling the function hi
+# instead we are just putting it into the greet variable. Let's try to run this
+
+print(greet())
+# output: 'hi yasoob'
+
+# Let's see what happens if we delete the old hi function!
+del hi
+print(hi())
+#outputs: NameError
+
+print(greet())
+#outputs: 'hi yasoob'
+```
+
+In Python we can define functions inside other functions:
+
+```python
+def hi(name="yasoob"):
+    print("now you are inside the hi() function")
+
+    def greet():
+        return "now you are in the greet() function"
+
+    def welcome():
+        return "now you are in the welcome() function"
+
+    print(greet())
+    print(welcome())
+    print("now you are back in the hi() function")
+
+hi()
+#output:now you are inside the hi() function
+#       now you are in the greet() function
+#       now you are in the welcome() function
+#       now you are back in the hi() function
+
+# This shows that whenever you call hi(), greet() and welcome()
+# are also called. However the greet() and welcome() functions
+# are not available outside the hi() function e.g:
+
+greet()
+#outputs: NameError: name 'greet' is not defined
+```
+
+So now we know that we can define functions in other functions. In other words: we can make nested functions. Now you need to learn one more thing, that functions can return functions too.
+
+It is not necessary to execute a function within another function, we can return it as an output as well:
+
+```python
+def hi(name="yasoob"):
+    def greet():
+        return "now you are in the greet() function"
+
+    def welcome():
+        return "now you are in the welcome() function"
+
+    if name == "yasoob":
+        return greet
+    else:
+        return welcome
+
+a = hi()
+print(a)
+#outputs: <function greet at 0x7f2143c01500>
+
+#This clearly shows that `a` now points to the greet() function in hi()
+#Now try this
+
+print(a())
+#outputs: now you are in the greet() function
+```
+
+Just take a look at the code again. In the `if/else` clause we are returning `greet` and `welcome`, not `greet()` and `welcome()`. Why is that? It’s because when you put a pair of parentheses after it, the function gets executed; whereas if you don’t put parenthesis after it, then it can be passed around and can be assigned to other variables without executing it. Did you get it? Let me explain it in a little bit more detail. When we write `a = hi()`, `hi()` gets executed and because the name is yasoob by default, the function `greet` is returned. If we change the statement to `a = hi(name = "ali")` then the `welcome` function will be returned. We can also do print `hi()()` which outputs `now you are in the greet() function`.
+
+Giving a function as an argument to another function:
+
+```python
+def hi():
+    return "hi yasoob!"
+
+def doSomethingBeforeHi(func):
+    print("I am doing some boring work before executing hi()")
+    print(func())
+
+doSomethingBeforeHi(hi)
+#outputs:I am doing some boring work before executing hi()
+#        hi yasoob!
+```
+
+Now you have all the required knowledge to learn what decorators really are. Decorators let you execute code before and after a function.
+
+### Writing your first decorator
+
+In the last example we actually made a decorator! Let’s modify the previous decorator and make a little bit more usable program:
+
+```python
+def a_new_decorator(a_func):
+    
+    def wrapTheFunction():
+        print("I am doing some boring work before executing a_func()")
+        a_func()
+        print("I am doing some boring work after executing a_func()")
+
+    return wrapTheFunction
+
+def a_function_requiring_decoration():
+    print("I am the function which needs some decoration to remove my foul smell")
+
+a_function_requiring_decoration()
+#outputs: "I am the function which needs some decoration to remove my foul smell"
+
+a_function_requiring_decoration = a_new_decorator(a_function_requiring_decoration)
+#now a_function_requiring_decoration is wrapped by wrapTheFunction()
+
+a_function_requiring_decoration()
+#outputs:I am doing some boring work before executing a_func()
+#        I am the function which needs some decoration to remove my foul smell
+#        I am doing some boring work after executing a_func()
+```
+
+Did you get it? We just applied the previously learned principles. This is exactly what the decorators do in Python! They wrap a function and modify its behaviour in one way or another. Now you might be wondering why we did not use the `@` anywhere in our code? That is just a short way of making up a decorated function. Here is how we could have run the previous code sample using `@`.
+
+```python
+@a_new_decorator
+def a_function_requiring_decoration():
+    """Hey you! Decorate me!"""
+    print("I am the function which needs some decoration to "
+          "remove my foul smell")
+
+a_function_requiring_decoration()
+#outputs: I am doing some boring work before executing a_func()
+#         I am the function which needs some decoration to remove my foul smell
+#         I am doing some boring work after executing a_func()
+
+#the @a_new_decorator is just a short way of saying:
+a_function_requiring_decoration = a_new_decorator(a_function_requiring_decoration)
+```
+
+I hope you now have a basic understanding of how decorators work in Python. Now there is one problem with our code. If we run:
+
+```python
+print(a_function_requiring_decoration.__name__)
+# Output: wrapTheFunction
+```
+
+That’s not what we expected! Its name is “a_function_requiring_decoration”. Well, our function was replaced by wrapTheFunction. It overrode the name and docstring of our function. Luckily, Python provides us a simple function to solve this problem and that is `functools.wraps`. Let’s modify our previous example to use `functools.wraps`:
+
+```python
+from functools import wraps
+
+def a_new_decorator(a_func):
+    @wraps(a_func)
+    def wrapTheFunction():
+        print("I am doing some boring work before executing a_func()")
+        a_func()
+        print("I am doing some boring work after executing a_func()")
+    return wrapTheFunction
+
+@a_new_decorator
+def a_function_requiring_decoration():
+    """Hey yo! Decorate me!"""
+    print("I am the function which needs some decoration to "
+          "remove my foul smell")
+
+print(a_function_requiring_decoration.__name__)
+# Output: a_function_requiring_decoration
+```
+
+Now that is much better. Let’s move on and learn some use-cases of decorators.
+
+**Blueprint:**
+
+```python
+from functools import wraps
+def decorator_name(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        if not can_run:
+            return "Function will not run"
+        return f(*args, **kwargs)
+    return decorated
+
+@decorator_name
+def func():
+    return("Function is running")
+
+can_run = True
+print(func())
+# Output: Function is running
+
+can_run = False
+print(func())
+# Output: Function will not run
+```
+
+Note: `@wraps` takes a function to be decorated and adds the functionality of copying over the function name, docstring, arguments list, etc. This allows us to access the pre-decorated function’s properties in the decorator.
+
+### Use-cases
+
+Authorization
+
+Decorators can help to check whether someone is authorized to use an endpoint in a web application. They are extensively used in Flask web framework and Django. Here is an example to employ decorator based authentication:
+
+```python
+from functools import wraps
+
+def requires_auth(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        auth = request.authorization
+        if not auth or not check_auth(auth.username, auth.password):
+            authenticate()
+        return f(*args, **kwargs)
+    return decorated
+```
+
+---
+
+Logging is another area where the decorators shine. Here is an example:
+
+```python
+from functools import wraps
+
+def logit(func):
+    @wraps(func)
+    def with_logging(*args, **kwargs):
+        print(func.__name__ + " was called")
+        return func(*args, **kwargs)
+    return with_logging
+
+@logit
+def addition_func(x):
+   """Do some math."""
+   return x + x
+
+
+result = addition_func(4)
+# Output: addition_func was called
+```
+
+### Decorators with Arguments
+
+Come to think of it, isn’t `@wraps` also a decorator? But, it takes an argument like any normal function can do. So, why can’t we do that too?
+
+This is because when you use the `@my_decorator` syntax, you are applying a wrapper function with a single function as a parameter. Remember, everything in Python is an object, and this includes functions! With that in mind, we can write a function that returns a wrapper function.
+
+---
+
+Nesting a Decorator Within a Function
+
+Let’s go back to our logging example, and create a wrapper which lets us specify a logfile to output to.
+
+```python
+from functools import wraps
+
+def logit(logfile='out.log'):
+    def logging_decorator(func):
+        @wraps(func)
+        def wrapped_function(*args, **kwargs):
+            log_string = func.__name__ + " was called"
+            print(log_string)
+            # Open the logfile and append
+            with open(logfile, 'a') as opened_file:
+                # Now we log to the specified logfile
+                opened_file.write(log_string + '\n')
+            return func(*args, **kwargs)
+        return wrapped_function
+    return logging_decorator
+
+@logit()
+def myfunc1():
+    pass
+
+myfunc1()
+# Output: myfunc1 was called
+# A file called out.log now exists, with the above string
+
+@logit(logfile='func2.log')
+def myfunc2():
+    pass
+
+myfunc2()
+# Output: myfunc2 was called
+# A file called func2.log now exists, with the above string
+```
+
+---
+
+Decorator Classes
+
+Now we have our logit decorator in production, but when some parts of our application are considered critical, failure might be something that needs more immediate attention. Let’s say sometimes you want to just log to a file. Other times you want an email sent, so the problem is brought to your attention, and still keep a log for your own records. This is a case for using inheritence, but so far we’ve only seen functions being used to build decorators.
+
+Luckily, classes can also be used to build decorators. So, let’s rebuild logit as a class instead of a function.
+
+```python
+class logit(object):
+
+    _logfile = 'out.log'
+
+    def __init__(self, func):
+        self.func = func
+
+    def __call__(self, *args):
+        log_string = self.func.__name__ + " was called"
+        print(log_string)
+        # Open the logfile and append
+        with open(self._logfile, 'a') as opened_file:
+            # Now we log to the specified logfile
+            opened_file.write(log_string + '\n')
+        # Now, send a notification
+        self.notify()
+
+        # return base func
+        return self.func(*args)
+
+
+
+    def notify(self):
+        # logit only logs, no more
+        pass
+```
+
+This implementation has an additional advantage of being much cleaner than the nested function approach, and wrapping a function still will use the same syntax as before:
+
+```python
+logit._logfile = 'out2.log' # if change log file
+@logit
+def myfunc1():
+    pass
+
+myfunc1()
+# Output: myfunc1 was called
+```
+
+Now, let’s subclass logit to add email functionality (though this topic will not be covered here).
+
+```python
+class email_logit(logit):
+    '''
+    A logit implementation for sending emails to admins
+    when the function is called.
+    '''
+    def __init__(self, email='admin@myproject.com', *args, **kwargs):
+        self.email = email
+        super(email_logit, self).__init__(*args, **kwargs)
+
+    def notify(self):
+        # Send an email to self.email
+        # Will not be implemented here
+        pass
+```
+
+From here, `@email_logit` works just like `@logit` but sends an email to the admin in addition to logging.
 
 ## Processing & Formatting Strings
 

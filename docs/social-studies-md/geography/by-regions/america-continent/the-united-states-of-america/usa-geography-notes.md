@@ -146,7 +146,7 @@ The `Flatiron Building`, originally the Fuller Building, is a 22-story,[7] 285-f
 
 ### Booklyn
 
-[Brooklyn](https://en.wikipedia.org/wiki/Brooklyn) is a _borough (quận Brooklyn)_ of New York City located at the westernmost end of Long Island in the State of New York.
+`Brooklyn` is a _borough_ (quận Brooklyn) of New York City located at the westernmost end of Long Island in the State of New York.
 
 ### Streets & Avenues
 
