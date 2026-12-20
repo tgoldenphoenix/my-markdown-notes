@@ -1,6 +1,4 @@
-# DaVinci Resolve notes
-
-video editing
+# DaVinci Resolve Notes
 
 - To zoom:
   * `Cmd +` or `-` to zoom

@@ -1350,7 +1350,11 @@ greet()
 #outputs: NameError: name 'greet' is not defined
 ```
 
-So now we know that we can define functions in other functions. In other words: we can make nested functions. Now you need to learn one more thing, that functions can return functions too.
+So now we know that we can define functions in other functions. In other words: we can make **nested functions**. Now you need to learn one more thing, that functions can return functions too.
+
+Java does not allow traditional named nested functions (a `public void inner()` method declared directly inside another method). Because Java is a strictly class-based, object-oriented language, every method must belong to a class, an interface, or an enum. Python, on the other hand, treats functions as **first-class objects**, meaning a `def` statement is just an executable instruction that creates a function object in the local scope and binds it to a name.
+
+---
 
 It is not necessary to execute a function within another function, we can return it as an output as well:
 
@@ -1373,12 +1377,13 @@ print(a)
 
 #This clearly shows that `a` now points to the greet() function in hi()
 #Now try this
-
 print(a())
 #outputs: now you are in the greet() function
 ```
 
 Just take a look at the code again. In the `if/else` clause we are returning `greet` and `welcome`, not `greet()` and `welcome()`. Why is that? It’s because when you put a pair of parentheses after it, the function gets executed; whereas if you don’t put parenthesis after it, then it can be passed around and can be assigned to other variables without executing it. Did you get it? Let me explain it in a little bit more detail. When we write `a = hi()`, `hi()` gets executed and because the name is yasoob by default, the function `greet` is returned. If we change the statement to `a = hi(name = "ali")` then the `welcome` function will be returned. We can also do print `hi()()` which outputs `now you are in the greet() function`.
+
+---
 
 Giving a function as an argument to another function:
 
@@ -1409,6 +1414,7 @@ def a_new_decorator(a_func):
         a_func()
         print("I am doing some boring work after executing a_func()")
 
+    # The outside function returns the nested function inside of it
     return wrapTheFunction
 
 def a_function_requiring_decoration():

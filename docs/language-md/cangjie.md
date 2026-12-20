@@ -26,52 +26,52 @@ Triple-unit characters:
 - Cangjie Ordering Rules:
 
 - **Two elements top; one element bottom**:
-- 勢 (土戈 // 大尸) - double unit
-  - 熱 (土戈 // 火) - double unit
-  - 藝 (廿 // 土戈 // 戈) - triple unit
-- 警 (廿大 // 卜一口) - double unit
+- 勢 (土戈 // 大尸)
+  - 熱 (土戈 // 火)
+  - 藝 (廿 // 土戈 // 戈)
+- 警 (廿大 // 卜一口)
 - 贊 (竹山 // 月山金)
 - 聚 (尸水 // 人人人)
-- 鴛 (弓山 // 竹日火) - double unit
-- 聲 (土水 // 尸十) - double unit character
-- 蟹 (弓手 // 中一戈) - double unit
-- 巽 (口山 // 廿金) - double unit
-  - 撰 (手 // 口山 // 金) - triple unit
-- 操 (手 // 口口 // 木) - triple unit
-  - 藻 (廿 // 水 // 口木) - triple unit
-- 堅 (尸水 // 土) - double unit
-  - 賢 (尸水 // 月山金)A - double unit
-- 艦 (竹卜 // 尸戈 // 廿) - triple unit
+- 鴛 (弓山 // 竹日火)
+- 聲 (土水 // 尸十)
+- 蟹 (弓手 // 中一戈)
+- 巽 (口山 // 廿金)
+  - 撰 (手 // 口山 // 金)
+- 操 (手 // 口口 // 木)
+  - 藻 (廿 // 水 // 口木)
+- 堅 (尸水 // 土)
+  - 賢 (尸水 // 月山金)A
+- 艦 (竹卜 // 尸戈 // 廿)
 - 雚 (廿 // 口口 // 土)
   - 觀 (廿土 // 月山山)
   - 歡 (廿土 // 弓人)
-- 諧 (卜口 // 心心 // 日) - triple unit
+- 諧 (卜口 // 心心 // 日)
 - 歷 (一木 // 卜中一) or V5 (一 // 竹木 // 一)
-- 寶 (十 // 一山 // 金) - triple unit
-- 然 (月大 // 火) - double unit
-- 關 (日弓 // 女戈 // 廿) - triple unit
+- 寶 (十 // 一山 // 金)
+- 然 (月大 // 火)
+- 關 (日弓 // 女戈 // 廿)
   - 潔 (水 // 手竹 // 火)
-- 盜 (水人 // 月廿) - double unit
-- 操 (手 // 口 // 口木) - triple unit
+- 盜 (水人 // 月廿)
+- 操 (手 // 口 // 口木)
   - 躁 (口一 // 口 // 口木)
-- 桑 (水 // 水水 // 木) - triple unit, mulberry
+- 桑 (水 // 水水 // 木), mulberry
   - 顙 (水木 // 一月金)
-- 輩 (中卜 // 十田十) - double unit
-  - 罪 (田中 // 中一 // 卜) - triple unit
+- 輩 (中卜 // 十田十)
+  - 罪 (田中 // 中一 // 卜)
 - 導 (卜山 // 木戈)
 - 資 (戈人 // 月山金)
-- 製 (竹弓 // 卜竹女) - double unit
+- 製 (竹弓 // 卜竹女)
 - 剪 (廿 // 月弓 // 竹)
   - 翦 (廿 // 月弓 // 一)
 
 - **One element top; two elements bottom**:
-- 露 (一月 // 口一 // 口) - triple unit
-- 覆 (一田 // 竹人 // 水) - triple unit
-- 發 (弓人 // 弓 // 竹水) - triple unit
-- 爺 (金大 // 尸十 // 中) - triple unit
+- 露 (一月 // 口一 // 口)
+- 覆 (一田 // 竹人 // 水)
+- 發 (弓人 // 弓 // 竹水)
+- 爺 (金大 // 尸十 // 中)
 - 舛 (弓戈 // 手)
 - 粦 (火木 // 弓戈 // 手)
-  - 鄰 (火手 // 弓中) - double unit
+  - 鄰 (火手 // 弓中)
   - 憐 (心 // 火木 // 手 )
 - 厨 (一 // 一廿 // 戈)
 - 蘇 (廿 // 弓火 // 木)
@@ -87,23 +87,23 @@ Triple-unit characters:
 - 殿 (尸金 // 竹弓 // 水)
 
 - 殺 (大金 // 竹弓 // 水)
-- 疑 (心大 // 弓戈人) - double unit
-  - 凝 (戈一 // 心大 // 人) - triple unit
-- 務 (弓竹 // 人大 // 尸) - triple unit
-- 贛 (卜十 // 竹水 // 金) - triple unit
+- 疑 (心大 // 弓戈人)
+  - 凝 (戈一 // 心大 // 人)
+- 務 (弓竹 // 人大 // 尸)
+- 贛 (卜十 // 竹水 // 金)
 - 徽 (竹人 // 山火 // 大)
-- 薛 (廿 // 竹口 // 十) - triple unit
+- 薛 (廿 // 竹口 // 十)
 - 能 (戈月 // 心心)
-  - 態 (戈心 // 心) - double unit
+  - 態 (戈心 // 心)
 - 龍 (卜月 // 卜尸心)
 - 假 (人 // 口尸 // 水)
-  - 霞 (一月 // 口尸 // 水) - triple unit
+  - 霞 (一月 // 口尸 // 水)
 - 覵 (日月 // 月山山)
-- 綴 (女火 // 水水 // 水) - triple unit
-- 解 (弓月 // 尸竹 // 手) - triple unit
+- 綴 (女火 // 水水 // 水)
+- 解 (弓月 // 尸竹 // 手)
 - 蘊 (廿 // 女火 // 廿)
 - 輟 (十十 // 水水 // 水)
-- 從 (竹人 // 人人 // 人) - triple unit
+- 從 (竹人 // 人人 // 人)
 
 ## 金, 人, Human Leg
 
@@ -129,8 +129,8 @@ Triple-unit characters:
 
 - 元 (一一山) vs. 克 (十口竹山)
 - 見 (月山竹山) - see
-  - 現 (一土 // 月山山) - double unit character, take F2+L of the second unit
-  - 親 (卜木 // 月山山) - double unit
+  - 現 (一土 // 月山山) character, take F2+L of the second unit
+  - 親 (卜木 // 月山山)
 - 见 (月 // 竹山)
   - 现 (一土 // 月 // 竹山)
   - 视 (戈火 // 月竹山)
@@ -150,8 +150,8 @@ Triple-unit characters:
 - 金 is 儿 in compound
   - 儿 (中山)
 - 穴 (十金) - animal leg, hole
-  - 空 (十金 // 一) double unit character
-  - 穿 (十金 // 一女竹) - double unit
+  - 空 (十金 // 一)
+  - 穿 (十金 // 一女竹)
   - 突 (十金 // 戈大)
   - 究 (十金 // 大弓)
 
@@ -178,7 +178,7 @@ Triple-unit characters:
 
 - 夭 (竹大)
   - 笑 (竹 // 竹大)
-- 喬 (竹大 // 口 // 月口) - triple unit
+- 喬 (竹大 // 口 // 月口)
   - 乔 (竹大 // 中中) - angel
   - 橋 (木 // 竹大 // 月)
   - 嬌 (女 // 竹大月)
@@ -244,7 +244,7 @@ Triple-unit characters:
   - 僧 (人 // 金田 // 日) - monk
   - 贈 (月金 // 金田 // 日)
 - 曹 (廿田 // 日)
-- 賈 (一田 // 月山金) - double unit
+- 賈 (一田 // 月山金)
 
 - 谷 (金人口) - valley
   - 卻 (金口 // 尸中)
@@ -267,16 +267,16 @@ Triple-unit characters:
 - meeting
 - 會 (人 // 一 // 田日) - triple-unit (only take the F+L of the 3rd unit)
   - 繪 (女火 // 人 // 一日)
-  - 会 (人 // 一 // 一戈) - triple-unit
+  - 会 (人 // 一 // 一戈)
 - 侖 (人一月廿) - academic conference
-  - 輪 (十十 // 人一 // 月) - triple unit
-  - 崙 (山 // 人 // 一月) - triple unit
+  - 輪 (十十 // 人一 // 月)
+  - 崙 (山 // 人 // 一月)
 
-- 俞 (人 // 一 // 月弓) - triple unit, butcher's meeting
-  - 喻 (口 // 人 // 一弓) - triple unit
-  - 輸 (十十 // 人 // 一弓) - triple-unit character
+- 俞 (人 // 一 // 月弓), butcher's meeting
+  - 喻 (口 // 人 // 一弓)
+  - 輸 (十十 // 人 // 一弓)
   - 输 (大手 // 人 // 一弓)
-- 前 (廿 // 月 // 中弓) - in front, triple unit
+- 前 (廿 // 月 // 中弓) - in front
   - 剪 (廿 // 月弓 // 竹)
   - 翦 (廿 // 月弓 // 一)
 
@@ -288,37 +288,37 @@ Triple-unit characters:
 
 ---
 
-- 倉 (人 // 戈 // 日口) - triple unit
+- 倉 (人 // 戈 // 日口)
 
 - 今 (人 // 戈弓) - clock
-  - 念 (人 // 戈 // 弓心) - triple unit
+  - 念 (人 // 戈 // 弓心)
   - 仱 (人 // 人 // 戈弓)
   - 含 (人 // 戈 // 弓口)
-- 令 (人 // 戈 // 弓戈) - triple unit, order
-  - 伶 (人 // 人 // 戈戈) - triple unit
+- 令 (人 // 戈 // 弓戈), order
+  - 伶 (人 // 人 // 戈戈)
   - 怜 (心 // 人 // 戈戈)
   - 蛉 (中戈 // 人 // 戈戈)
   - 领 (人戈 // 一月人)
   - 零 (一月 // 人 // 戈戈)
 
-- 陰 (弓中 // 人 // 戈戈) - triple unit, yang, âmmm
+- 陰 (弓中 // 人 // 戈戈), yang, âmmm
   - 蔭 (廿 // 弓中 // 戈)
 
 ### Human, Person 人
 
 - 仁 (人一一)
 
-- 從 (竹人 // 人人 // 人) - triple unit, accompany
+- 從 (竹人 // 人人 // 人), accompany
 - 緃 (女火 // 人人 // 人)
   - 縱 (女火 // 竹人 // 人) - vertical
-- 然 (月大 // 火) - double unit, flesh
+- 然 (月大 // 火), flesh
 
-- 德 (竹人 // 十田 // 心) - triple unit
+- 德 (竹人 // 十田 // 心)
 
 - 豕 (一尸竹人) - sow, pig, F3+L
-  - 豪 (卜 // 口 // 月人) - triple unit
-- 家 (十 // 一尸人) - double unit, house
-  - 嫁 (女 // 十 // 一人) - triple unit
+  - 豪 (卜 // 口 // 月人)
+- 家 (十 // 一尸人), house
+  - 嫁 (女 // 十 // 一人)
 - 勿 (心竹竹)
 - 昜 (日 // 一尸竹)
 
@@ -345,7 +345,7 @@ Triple-unit characters:
   - 失 (竹手人)
 
 - 冰 (戈一 // 水)
-- 冷 (戈一 // 人 // 戈戈) - triple unit
+- 冷 (戈一 // 人 // 戈戈)
 - 弱 (弓一 // 弓戈一)
 
 - 之 (戈弓人) - chiii, Zorro
@@ -354,7 +354,7 @@ Triple-unit characters:
   - 泛 (水 // 竹戈人)
 
 - 免 (弓日竹山) - excuse
-  - 晚 (日 // 弓日山) - double unit
+  - 晚 (日 // 弓日山)
 - 兔 (弓山 // 戈) or V5 (弓日竹戈, use this) - rabbit
   - 鬼 (竹戈) or V5 (竹山 // 戈)
 - 兎 (竹中日戈) - F3+L
@@ -368,13 +368,13 @@ Triple-unit characters:
 - 聚 (尸水 // 人人人)
 
 - 祭 (月人 // 一 // 一火) - offer sacrifice
-  - 際 (弓中 // 月人 // 火) - triple unit
+  - 際 (弓中 // 月人 // 火)
   - 示 (一一火)
 - 豋 (月人 // 一口廿)
 
 - 癶 (弓戈 // 卜人) - A tipi or tepee
 - 登 (弓人 // 一 // 口廿) - ascend
-  - 燈 (火 // 弓人 // 廿) - triple unit
+  - 燈 (火 // 弓人 // 廿)
 - 豆 (一口廿)
 
 - 餐 (卜水 // 人 // 戈女)
@@ -419,12 +419,12 @@ Triple-unit characters:
   - 顾 (一山 // 一月人)
 
 - 夗 (弓戈 // 尸山) - mailbox
-  - 苑 (廿 // 弓戈 // 山) - triple unit
-  - 鴛 (弓山 // 竹日火) - double unit
+  - 苑 (廿 // 弓戈 // 山)
+  - 鴛 (弓山 // 竹日火)
   - 腕 (月 // 十 // 弓山)
 
-- 巽 (口山 // 廿金) - double unit
-  - 撰 (手 // 口山 // 金) - triple unit
+- 巽 (口山 // 廿金)
+  - 撰 (手 // 口山 // 金)
   - 選 (卜 // 口山 // 金)
 
 - broom
@@ -438,7 +438,7 @@ Triple-unit characters:
 - 綠 (女火 // 女弓水)
   - 緑 (女火 // 弓一水)
   - 绿 (女一 // 弓一水)
-- 屬 (尸 // 水 // 田戈) - triple unit
+- 屬 (尸 // 水 // 田戈)
 
 - 彖 (女弓一人)
   - 緣 (女火 // 女弓人)
@@ -453,7 +453,7 @@ Triple-unit characters:
 - 虐 (卜心 // 尸一)
 
 - 帚 (尸一 // 月中月)
-  - 歸 (竹一 // 尸一 // 月) - triple unit
+  - 歸 (竹一 // 尸一 // 月)
   - 婦 (女 // 尸一 // 月)
 - 巾 (中月)
 - 帝 (卜月 // 中月)
@@ -484,9 +484,9 @@ Triple-unit characters:
   - 寡 (十 // 一金 // 竹)
   - 切 (心 // 尸竹)
 - 召 (尸竹 // 口) - seduce
-  - 紹 (女火 // 尸竹 // 口) - triple unit
+  - 紹 (女火 // 尸竹 // 口)
   - 招 (手 // 尸竹 // 口)
-  - 超 (土人 // 尸竹 // 口) - triple unit
+  - 超 (土人 // 尸竹 // 口)
 - 昭 (日 // 尸竹口)
   - 照 (日口 // 火)
 
@@ -498,11 +498,11 @@ Triple-unit characters:
 - 刃 (尸竹戈)
   - 忍 (尸戈 // 心)
   - 粱 (水戈 // 火木)
-  - 認 (卜口 // 尸戈 // 心) - triple unit
+  - 認 (卜口 // 尸戈 // 心)
 
 - 創 (人口 // 中弓) - saber
   - 班 (一土 // 戈中 // 土)
-- 前 (廿 // 月 // 中弓) - triple unit
+- 前 (廿 // 月 // 中弓)
 
 - 力 (大尸) - power
   - 甥 (竹一 // 田大尸)
@@ -511,10 +511,10 @@ Triple-unit characters:
   - 为 (戈大尸戈)
   - 捞 (手 // 廿 // 月尸)
 - 加 (大尸 // 口)
-  - 賀 (大口 // 月山金) - double unit
+  - 賀 (大口 // 月山金)
   - 咖 (口 // 大尸 // 口)
   - 伽 (人 // 大尸 // 口)
-- 劦 (大尸 // 大尸 // 尸) - triple unit
+- 劦 (大尸 // 大尸 // 尸)
   - 協 (十 // 大尸 // 尸)
 - 別/别 (口尸 // 中 // 弓) - separate
   - 另 (口大尸)
@@ -547,7 +547,7 @@ Triple-unit characters:
   - 另 (口大尸)
 
 - 旁 (卜月 // 卜竹尸) - side
-  - 螃 (中戈 // 卜月 // 尸) - triple unit
+  - 螃 (中戈 // 卜月 // 尸)
   - 傍 (人 // 卜月 // 尸)
   - 膀 (月 // 卜月 // 尸)
 - 帝 (卜月 // 中月)
@@ -556,13 +556,13 @@ Triple-unit characters:
 - 於 (卜尸 // 人 // 卜)
 - 族 (卜尸 // 人 // 人大)
 - 旅 (卜尸 // 人 // 竹女) - group of people
-- 游 (水 // 卜尸 // 木) - triple unit
-  - 斿 (卜尸 // 人 // 弓木) - triple unit
+- 游 (水 // 卜尸 // 木)
+  - 斿 (卜尸 // 人 // 弓木)
 - 施 (卜尸 // 人 // 心木)
 
 - 馬 (尸手尸火) - horse
   - 碼 (一口 // 尸手火)
-  - 驚 (廿大 // 尸手火) - double unit
+  - 驚 (廿大 // 尸手火)
   - 嗎 (口 // 尸手火)
   - 駕 (大口 // 尸手火)
 - 马 (弓女尸一)
@@ -571,9 +571,9 @@ Triple-unit characters:
   - 驻 (弓一 // 卜土)
 - 与 (卜尸一)
 
-- 鳥 (竹日卜火) - single unit, bird
+- 鳥 (竹日卜火) - bird
   - 島 (竹日卜山)
-  - 鴻 (水 // 一 // 竹火) - triple unit
+  - 鴻 (水 // 一 // 竹火)
   - 鳳 (竹弓 // 一日火) - phoenix
 - 鸟 (心卜尸一)
   - 鹃 (口月 // 心卜一)
@@ -584,7 +584,7 @@ Triple-unit characters:
 - 號 (口尸 // 卜心 // 山)
 
 - 耳 (尸十) - ear
-  - 聲 (土水 // 尸十) - double unit character
+  - 聲 (土水 // 尸十) character
   - 聰 (尸十 // 竹田 // 心)
   - 取 (尸十 // 水)
   - 輯 (十十 // 口 // 尸十)
@@ -599,17 +599,17 @@ Triple-unit characters:
 - 斤 (竹一中)
 
 - 那 (尸手 // 弓中) - Alcatraz
-  - 哪 (口 // 尸手 // 中) - triple unit
+  - 哪 (口 // 尸手 // 中)
 
 - 阝 (弓中)
 - 卩 (尸中)
-- 爺 (金大 // 尸十 // 中) - triple unit
+- 爺 (金大 // 尸十 // 中)
   - 爷 (金大 // 尸中)
 - 刀 (尸竹)
 
-- 卬 (竹女 // 尸中) - double unit, stamp collection
-  - 迎 (卜 // 竹女 // 中) - triple unit
-  - 仰 (人 // 竹女 // 中) - triple unit
+- 卬 (竹女 // 尸中), stamp collection
+  - 迎 (卜 // 竹女 // 中)
+  - 仰 (人 // 竹女 // 中)
 
 - 卯 (竹竹 // 尸中) - Sign of The Hare
   - 卵 (竹竹 // 尸中戈)
@@ -618,7 +618,7 @@ Triple-unit characters:
 - 鄉 (女竹 // 戈戈 // 中)
 
 - 秀 (竹木 // 弓竹尸) - excel
-  - 透 (卜 // 竹木 // 尸) - triple unit
+  - 透 (卜 // 竹木 // 尸)
 - 乃 (弓竹尸) - fist
   - 為 (戈大弓火)
   - 刀 (尸竹)
@@ -641,7 +641,7 @@ Triple-unit characters:
 
 - 叚 (口卜 // 尸 // 水) or V5 (口尸 // 尸 // 水) - nerd
   - 假 (人 // 口尸 // 水)
-  - 霞 (一月 // 口卜 // 水) or V5 (一月 // 口尸 // 水) - triple unit
+  - 霞 (一月 // 口卜 // 水) or V5 (一月 // 口尸 // 水)
 
 - 户 (戈尸)
 - 居 (尸 // 十口) - reside
@@ -651,7 +651,7 @@ Triple-unit characters:
 - 局 (尸尸口) - bureau
 
 - 匾 (尸竹尸月) - cardboard box
-- 匵 (尸土田金) - single unit
+- 匵 (尸土田金)
 - 區 (尸 // 口 // 口口) - ward, region
   - 奩 (大 // 尸 // 口口)
   - 樞 (木 // 尸 // 口口)
@@ -667,23 +667,23 @@ Triple-unit characters:
   - 臥 (尸中 // 人)
   - 巨 (尸尸) - gigantic
   - 片 (中中一中) - F3+L
-  - 熙 (尸山 // 火) - double unit
+  - 熙 (尸山 // 火)
   - 藏 (廿 // 戈一 // 尸)
 - 臤 (尸中 // 水)
-  - 堅 (尸水 // 土) - double unit
-  - 賢 (尸水 // 月山金) - double unit
-- 臨 (尸中 // 人 // 口口) - triple unit
-  - 临 (中 // 中 // 人日) - triple unit
+  - 堅 (尸水 // 土)
+  - 賢 (尸水 // 月山金)
+- 臨 (尸中 // 人 // 口口)
+  - 临 (中 // 中 // 人日)
 
-- 監 (尸戈 // 月廿) - double unit, oversee, hidden camera
-  - 艦 (竹卜 // 尸戈 // 廿) - triple unit
-  - 藍 (廿 // 尸戈 // 廿) - triple unit
-  - 覧 (尸一 // 月山山) - double unit
-  - 览 (中戈 // 月竹山) - double unit
-  - 覽 (尸田 // 月山山) - double unit
-- 监 (中戈 // 月廿) - double unit
-  - 蓝 (廿 // 中戈 // 廿) - triple unit
-  - 览 (中戈 // 月竹山) - double unit
+- 監 (尸戈 // 月廿), oversee, hidden camera
+  - 艦 (竹卜 // 尸戈 // 廿)
+  - 藍 (廿 // 尸戈 // 廿)
+  - 覧 (尸一 // 月山山)
+  - 览 (中戈 // 月竹山)
+  - 覽 (尸田 // 月山山)
+- 监 (中戈 // 月廿)
+  - 蓝 (廿 // 中戈 // 廿)
+  - 览 (中戈 // 月竹山)
 
 - 亡 (卜女)
 
@@ -691,10 +691,10 @@ Triple-unit characters:
   - 湄 (水 // 日竹 // 山)
 - 屓 (尸 // 月山金)
 - 色 (弓日山) - color
-- 聲 (土水 // 尸十) - double unit character
+- 聲 (土水 // 尸十) character
   - 声 (土 // 日竹)
-- 倉 (人 // 戈 // 日口) - triple unit, godown
-  - 創 (人口 // 中 // 弓) - triple unit
+- 倉 (人 // 戈 // 日口), godown
+  - 創 (人口 // 中 // 弓)
 
 - 殿 (尸金 // 竹弓 // 水)
 
@@ -715,12 +715,12 @@ Triple-unit characters:
   - 烈 (一弓 // 火)
 
 - chop seal
-- 通 (卜 // 弓戈月) - double unit, take F2+L of second unit
+- 通 (卜 // 弓戈月), take F2+L of second unit
   - 甬 (弓戈月手)
 - 爷 (金大 // 尸中)
   - 节 (廿 // 尸中)
-- 疑 (心大 // 弓戈人) - double unit
-  - 凝 (戈一 // 心大 // 人) - triple unit
+- 疑 (心大 // 弓戈人)
+  - 凝 (戈一 // 心大 // 人)
 
 - 色 (弓日山) - color
 
@@ -751,7 +751,7 @@ Triple-unit characters:
   - 建 (弓大 // 中手)
 
 - 几 (竹弓) - wind, weather vane
-  - 風 (竹弓 // 竹中戈) - double unit
+  - 風 (竹弓 // 竹中戈)
   - 没 (水 // 竹弓 // 水)
   - 処 (竹水 // 竹弓)
   - 机 (木 // 竹弓)
@@ -769,8 +769,8 @@ Triple-unit characters:
 - 飞 (弓人)
   - 飛 (弓人 // 竹廿人) - fly
 - 气 (人一弓) - air
-  - 氣 (人弓 // 火木) - double unit
-  - 気 (人弓 // 大) - double unit
+  - 氣 (人弓 // 火木)
+  - 気 (人弓 // 大)
 - 訊 (卜口 // 弓十)
 
 - 亢 (卜 // 竹弓) - whirlwind
@@ -786,18 +786,18 @@ Triple-unit characters:
 - 彳 (竹人)
 - 亍 (一一弓) - nail, spike
 - 行 (竹人 // 一 // 一弓) - column, boulevard, queue
-  - 衡 (竹人 // 弓大 // 弓) - triple unit
+  - 衡 (竹人 // 弓大 // 弓)
   - 衝 (竹人 // 竹土 // 弓)
-  - 蘅 (廿 // 竹人 // 弓) - triple unit
-  - 得 (竹人 // 日 // 一戈) - triple unit
+  - 蘅 (廿 // 竹人 // 弓)
+  - 得 (竹人 // 日 // 一戈)
   - 衢 (竹人 // 月土 // 弓)
 
 - 可 (一弓 // 口) - cannn
-  - 啊 (口 // 弓中 // 口) - triple unit
+  - 啊 (口 // 弓中 // 口)
   - 河 (水 // 一弓口)
   - 哥 (一口弓口)
 - 奇 (大 // 一弓口) - strange
-  - 寄 (十 // 大 // 一口) - triple unit - triple unit
+  - 寄 (十 // 大 // 一口)
 
 - 才 (木竹) - genie
   - 团 (田 // 木竹)
@@ -813,7 +813,7 @@ Triple-unit characters:
 - 夕 (弓戈)
 
 - 阝 (弓中) - pinnacle
-  - 阜 (竹口 // 十) - double unit
+  - 阜 (竹口 // 十)
 - 都 (十日 // 弓中)
   - 者 (十大日)
 
@@ -829,8 +829,8 @@ Triple-unit characters:
   - 爷 (金大 // 尸中)
 
 - 㔾 (尸山) - Fingerprint
-  - 苑 (廿 // 弓戈 // 山) - triple unit
-  - 鴛 (弓山 // 竹日火) - double unit
+  - 苑 (廿 // 弓戈 // 山)
+  - 鴛 (弓山 // 竹日火)
   - 遷 (卜 // 一田 // 山)
 
 - 殳 (竹弓 // 水) - missile
@@ -849,8 +849,8 @@ Triple-unit characters:
   - 序 (戈 // 弓戈弓)
   - 预 (弓弓 // 一月人)
 - 矛 (弓戈弓竹) - halberd, F3+L
-  - 務 (弓竹 // 人大 // 尸) - triple unit
-- 疑 (心大 // 弓戈人) - double unit
+  - 務 (弓竹 // 人大 // 尸)
+- 疑 (心大 // 弓戈人)
 
 - 角 (弓月土) - bound up
 - 換/换 (手 // 弓月 // 大)
@@ -859,7 +859,7 @@ Triple-unit characters:
 - 包 (心口山)
 
 - 魚 (弓田火) - fish
-  - 魯 (弓田 // 火 // 日) - triple unit
+  - 魯 (弓田 // 火 // 日)
   - 蘇 (廿 // 弓火 // 木)
 - 鱼 (弓田一)
   - 渔 (水 // 弓田一)
@@ -892,9 +892,9 @@ Triple-unit characters:
 
 - 厶 (女戈) - elbow
 - 公 (金 // 戈)
-- 強 (弓 // 戈 // 中戈) - triple unit
+- 強 (弓 // 戈 // 中戈)
   - 虫 (中一戈)
-- 轉 (十十 // 十戈 // 戈) - triple unit
+- 轉 (十十 // 十戈 // 戈)
 - 虽 (口中一戈)
 
 - Wall
@@ -907,13 +907,13 @@ Triple-unit characters:
 - 云 (一 // 一戈)
 - 能 (戈月 // 心心)
 
-- 惠 (十戈 // 心) - favor, double unit
-  - 穗 (竹木 // 十戈 // 心) - triple unit
+- 惠 (十戈 // 心) - favor
+  - 穗 (竹木 // 十戈 // 心)
 
-- 專 (十戈 // 木戈) - double unit, specialty
-  - 團 (田 // 十戈 // 戈) - triple unit
-  - 傳 (人 // 十戈 // 戈) - triple unit
-  - 轉 (十十 // 十戈 // 戈) - triple unit
+- 專 (十戈 // 木戈), specialty
+  - 團 (田 // 十戈 // 戈)
+  - 傳 (人 // 十戈 // 戈)
+  - 轉 (十十 // 十戈 // 戈)
 - 专 (手弓戈) - corncob pipe
   - 传 (人 // 手弓戈)
 - 击 (手山)
@@ -937,7 +937,7 @@ Triple-unit characters:
 - 或 (戈 // 口 // 一) - orrr
   - 國 (田 // 戈 // 口一) - country
   - 国 (田 // 一土戈)
-  - 惑 (戈一 // 心) - double unit, (nghi) hoặc
+  - 惑 (戈一 // 心), (nghi) hoặc
   - 域 (土 // 戈 // 口一)
 - 彧 (戈大口一)
 
@@ -947,15 +947,15 @@ Triple-unit characters:
 - 成 (戈竹尸) - turn into
   - 城 (土 // 戈竹尸) - castle
   - 盛 (戈尸 // 月廿)
-- 戚 (戈竹 // 卜一火) - double unit
-  - 蹙 (戈火 // 口卜人) - double unit
+- 戚 (戈竹 // 卜一火)
+  - 蹙 (戈火 // 口卜人)
   - 尗 (卜一火)
 
 - 戌 (戈竹一) - march
 - 咸 (戈竹 // 一 // 口) - hàm
-  - 感 (戈口 // 心) - double unit, cảm
+  - 感 (戈口 // 心), cảm
   - 減 (水 // 戈竹 // 口)
-- 鹹 (卜田 // 戈竹 // 口) - triple unit
+- 鹹 (卜田 // 戈竹 // 口)
   - 鹵 (卜田戈戈) - Rock salt
 
 - 烕 (戈竹 // 一火)
@@ -965,20 +965,20 @@ Triple-unit characters:
 - 爿 (女中一)
 
 - 幾 (女戈 // 竹戈) - abacus
-  - 畿 (女戈 // 田) - double unit
-  - 機 (木 // 女戈 // 戈) - triple unit
+  - 畿 (女戈 // 田)
+  - 機 (木 // 女戈 // 戈)
 - 𢦏 (十戈) - Thanksgiving
   - 裁 (十戈 // 卜竹女)
-  - 戴 (十戈 // 田廿金) - double unit
+  - 戴 (十戈 // 田廿金)
   - 載 (十戈 // 十田十)
   - 栽 (十戈 // 木)
   - 载 (十戈 // 大手)
   - 截 (十戈 // 人土)
-- 武 (一心 // 卜中一) - double unit
+- 武 (一心 // 卜中一)
 
 - 㦰 (人人戈)
-- 韱 (人戈 // 中尸一) - double unit, anime convention
-  - 籤 (竹 // 人戈 // 一) - triple unit
+- 韱 (人戈 // 中尸一) - anime convention
+  - 籤 (竹 // 人戈 // 一)
   - 韭 (中一一一) or V5 (中尸一一)
 
 - 戠 (卜日戈) - kazoo
@@ -1018,11 +1018,11 @@ Triple-unit characters:
 
 - 坴 (土金 // 土) - Mushroom Kingdom
   - 陸 (弓中 // 土金 // 土)
-- 埶 (土土 // 大弓戈) - double unit, Mario
-- 熱 (土戈 // 火) - double unit
-  - 藝 (廿 // 土戈 // 戈) - triple unit
+- 埶 (土土 // 大弓戈), Mario
+- 熱 (土戈 // 火)
+  - 藝 (廿 // 土戈 // 戈)
   - 云 (一 // 一戈)
-- 勢 (土戈 // 大尸) - double unit
+- 勢 (土戈 // 大尸)
 
 - 夌 (土金 // 竹水) - toad
   - 菱 (廿 // 土金 // 水)
@@ -1036,21 +1036,21 @@ Triple-unit characters:
 - 弋 (戈心) - arrow
   - 式 (戈心 // 一)
 - 代 (人 // 戈心) - substitute, age, era
-  - 黛 (人心 // 田土 // 火) - triple unit
-    - 黑 (田土 // 火) - double unit
-  - 膩 (月 // 戈心 // 金) - triple unit
+  - 黛 (人心 // 田土 // 火)
+    - 黑 (田土 // 火)
+  - 膩 (月 // 戈心 // 金)
   - 术 (戈木)
 - 貸 (人心 // 月山金)
   - 貨 (人心 // 月山金)
-- 武 (一心 // 卜中一) - double unit, quiver, warrior
-  - 賦 (月金 // 一心 // 一) - triple unit
+- 武 (一心 // 卜中一), quiver, warrior
+  - 賦 (月金 // 一心 // 一)
 
 - 氏 (竹女心) - family name
   - 民 (口女心)
-  - 婚 (女 // 竹心 // 日) - triple unit
+  - 婚 (女 // 竹心 // 日)
   - 乐 (竹女木)
-- 氐 (竹心 // 一) - double unit, Business card
-  - 低 (人 // 竹心 // 一) - triple unit
+- 氐 (竹心 // 一), Business card
+  - 低 (人 // 竹心 // 一)
   - 底 (戈 // 竹心 // 一)
 
 - 世 (心廿)
@@ -1074,17 +1074,17 @@ Triple-unit characters:
 - 旨 (心日) - delicious
   - 脂 (月 // 心日)
 
-- 能 (戈月 // 心心) - double unit, ability
-  - 態 (戈心 // 心) - double unit
+- 能 (戈月 // 心心), ability
+  - 態 (戈心 // 心)
 - 龍 (卜月 // 卜尸心) - dragon
 
 - 勿 (心竹竹) - knot
   - 物 (竹手 // 心竹竹)
-- 易 (日心竹竹) - easy, single unit
+- 易 (日心竹竹) - easy
   - 賜 (月金 // 日心竹)
 - 昜 (日 // 一尸竹) - piggy bank
-  - 陽 (弓中 // 日 // 一竹) - triple unit
-  - 場 (土 // 日 // 一竹) - triple unit
+  - 陽 (弓中 // 日 // 一竹)
+  - 場 (土 // 日 // 一竹)
   - 楊 (木 // 日 // 一竹)
 - 杨 (木 // 弓尸竹)
 
@@ -1098,18 +1098,18 @@ Triple-unit characters:
   - 约 (女一 // 心戈)
   - 药 (廿 // 女一 // 戈)
 
-- 砲 (一口 // 心口山) - double unit
+- 砲 (一口 // 心口山)
 - 荀 (廿心日)
 - 句 (心口) - phrase, sentence
   - 夠 (弓弓 // 心口)
   - 可 (一弓口)
 - 沒 (水 // 弓 // 水)
 
-- 敬 (廿口 // 人大) - double unit, awe, revere
-  - 驚 (廿大 // 尸手火) - double unit
-  - 警 (廿大 // 卜一口) - double unit
-- 露 (一月 // 口一 // 口) - triple unit
-- 殺 (大金 // 竹弓 // 水) - triple unit
+- 敬 (廿口 // 人大), awe, revere
+  - 驚 (廿大 // 尸手火)
+  - 警 (廿大 // 卜一口)
+- 露 (一月 // 口一 // 口)
+- 殺 (大金 // 竹弓 // 水)
 
 - 包 (心口山) - wrap
   - 跑 (口一 // 心口山)
@@ -1128,16 +1128,16 @@ Triple-unit characters:
 - 讠 (戈弓女)
   - 谁 (戈女 // 人土)
 
-- 想 (木山 // 心) - double unit
+- 想 (木山 // 心)
 
 - 必 (心竹) - invariably
   - 蜜 (十 // 心竹 // 戈) - honey
   - 密 (十 // 心竹 // 山) - secret
-  - 寧 (十 // 心 // 月弓) - triple unit
+  - 寧 (十 // 心 // 月弓)
 
 - 比 (心心) - compare
   - 批 (手 // 心心)
-  - 諧 (卜口 // 心心 // 日) - triple unit
+  - 諧 (卜口 // 心心 // 日)
   - 崑 (山 // 日 // 心心)
 
 ### Bamboo 竹
@@ -1146,14 +1146,14 @@ Triple-unit characters:
 - 話 (卜口 // 竹十口)
 
 - 彡 (竹竹竹) - shape
-- 形 (一廿 // 竹竹竹) - double unit
+- 形 (一廿 // 竹竹竹)
   - 开 (一廿)
 - 影 (日火 // 竹竹竹)
   - 景 (日 // 卜 // 口火)
 - 修 (人 // 中 // 人竹)
 - 㐱 (人 // 竹竹竹)
   - 珍 (一土 // 人 // 竹竹)
-  - 寥 (十 // 尸一 // 竹) - triple unit
+  - 寥 (十 // 尸一 // 竹)
   - 蓼 (廿 // 尸一 // 竹)
 - 髟 (尸戈 // 竹竹竹) - Hairstyle
   - 髮 (尸竹 // 戈大大)
@@ -1161,7 +1161,7 @@ Triple-unit characters:
 - 參 (戈 // 戈戈 // 竹) - Three musketeers
   - 参 (戈大 // 竹竹竹)
   - 慘 (心 // 戈 // 戈竹)
-- 桑 (水 // 水水 // 木) - triple unit
+- 桑 (水 // 水水 // 木)
 
 - 綴 (女火 // 水水 // 水)
 
@@ -1174,7 +1174,7 @@ Triple-unit characters:
 - 明 (日月)
 
 - 早 (日十)
-  - 贛 (卜十 // 竹水 // 金) - triple unit
+  - 贛 (卜十 // 竹水 // 金)
 - 卓 (卜日十)
 
 - 旧 (中日)
@@ -1219,7 +1219,7 @@ Triple-unit characters:
 - 亂 (月月 // 山)
 
 - 骨 (月月月) - skeleton
-  - 體 (月月 // 廿田 // 廿) - triple unit, body
+  - 體 (月月 // 廿田 // 廿) - body
   - 髓 (月月 // 卜 // 大月)
   - 骯 (月月 // 卜 // 竹弓)
   - 髒 (月月 // 廿 // 一廿)
@@ -1249,7 +1249,7 @@ Triple-unit characters:
   - 啼 (口 // 卜月 // 月)
   - 蹄 (口一 // 卜月 // 月)
 - 制 (竹月 // 中 // 弓) - system
-  - 製 (竹弓 // 卜竹女) - double unit
+  - 製 (竹弓 // 卜竹女)
 - 萬 (廿 // 田中月)
 - 禺 (田中月戈) - F3+L
 - 常 (火月 // 口中月)
@@ -1261,7 +1261,7 @@ Triple-unit characters:
   - 錦 (金 // 竹日 // 月)
 
 - 帚 (尸一 // 月中月) - apron
-  - 歸 (竹一 // 尸一 // 月) - triple unit
+  - 歸 (竹一 // 尸一 // 月)
   - 婦 (女 // 尸一 // 月)
 
 - 帶 (大心 // 月中月) - sash
@@ -1286,7 +1286,7 @@ Triple-unit characters:
   - 満 (水 // 廿山月)
 
 - 离 (卜 // 山大 // 月) - oddjob, detach
-  - 璃 (一土 // 卜 // 山月) - triple unit
+  - 璃 (一土 // 卜 // 山月)
   - 離 (卜月 // 人土)
 
 - 且 (月一) - book shelf
@@ -1301,7 +1301,7 @@ Triple-unit characters:
   - 媳 (女 // 竹山 // 心)
 - 相 (木 // 月山)
   - 湘 (水 // 木 // 月山)
-  - 想 (木山 // 心) - double unit
+  - 想 (木山 // 心)
 - 具 (月一一金) - tool
   - 俱 (人 // 月一金)
 
@@ -1314,7 +1314,7 @@ Triple-unit characters:
 - 真 (十月一金) - true, F3 + L
   - 顛 (十金 // 一月金)
   - 镇 (人心 // 十月金)
-- 眞 (心 // 月山 // 金) - triple unit
+- 眞 (心 // 月山 // 金)
   - 滇 (水 // 十月金)
 
 - add one (一)
@@ -1326,8 +1326,8 @@ Triple-unit characters:
 - 甘 (廿一)
 - 共 (廿金)
 
-- 敻 (弓月 // 月山 // 水) or (弓月月山大) - triple unit
-  - 瓊 (一土 // 弓月 // 水) - triple unit
+- 敻 (弓月 // 月山 // 水) or (弓月月山大)
+  - 瓊 (一土 // 弓月 // 水)
 
 - 冉 (土月)
   - 再 (一土月) - again
@@ -1337,9 +1337,9 @@ Triple-unit characters:
   - 構 (木 // 廿廿月)
 
 - 角 (弓月土) - angle
-  - 嘴 (口 // 卜心 // 月) - triple unit
-- 解 (弓月 // 尸竹 // 手) - triple unit
-  - 蟹 (弓手 // 中一戈) - double unit
+  - 嘴 (口 // 卜心 // 月)
+- 解 (弓月 // 尸竹 // 手)
+  - 蟹 (弓手 // 中一戈)
 
 - 寒 (十 // 廿金 // 卜)
 - 襄 (卜 // 口口 // 女)
@@ -1358,12 +1358,12 @@ Triple-unit characters:
   - 耒 (手木)
 
 - 虫 (中一戈) - insect
-  - 蟠 (中戈 // 竹木 // 田) - triple unit
-  - 風 (竹弓 // 竹中戈) - double unit, wind
+  - 蟠 (中戈 // 竹木 // 田)
+  - 風 (竹弓 // 竹中戈), wind
   - 䖝 (竹中一戈)
-  - 蟹 (弓手 // 中一戈) - double unit
+  - 蟹 (弓手 // 中一戈)
   - 閩 (日弓 // 中一戈)
-- 蜀 (田中 // 心 // 中戈) - triple unit, Shu Han
+- 蜀 (田中 // 心 // 中戈), Shu Han
   - 獨 (大竹 // 田中 // 戈)
   - 觸 (弓月 // 田中 // 戈)
 - 屬 (尸 // 卜卜 // 戈) or V5 (尸 // 水 // 田戈)
@@ -1371,12 +1371,12 @@ Triple-unit characters:
 - 虽 (口中一戈) - although
   - 雖 (口戈 // 人土)
 
-- 然 (月大 // 火) - double unit, flesh
+- 然 (月大 // 火), flesh
   - 犬 (戈大)
-- 厭 (一 // 日月 // 大) - triple unit
-- 將 (女一 // 月 // 木戈) - triple unit
-- 望 (卜月 // 竹土) - double unit; F+L // F2+L
-- 遙 (卜 // 月 // 人山) - triple unit
+- 厭 (一 // 日月 // 大)
+- 將 (女一 // 月 // 木戈)
+- 望 (卜月 // 竹土); F+L // F2+L
+- 遙 (卜 // 月 // 人山)
 - 祭 (月人 // 一一火)
 - 登 (弓人 // 一口廿)
 
@@ -1390,12 +1390,12 @@ Triple-unit characters:
   - 移 (竹木 // 弓戈 // 弓)
 - 名 (弓戈 // 口) - name
   - 銘 (金 // 弓戈 // 口)
-- 夢 (廿 // 田中 // 弓) - triple unit
+- 夢 (廿 // 田中 // 弓)
 
 - 歹 (一弓戈) - malicious, bones
   - 殯 (一弓 // 十 // 一金)
   - 殘 (一弓 // 戈戈)
-- 死 (一弓 // 心) - double unit, death, F+L // L
+- 死 (一弓 // 心), death, F+L // L
   - 葬 (廿 // 一心 // 廿) - interment
   - 髒 (月月 // 廿 // 一廿)
 
@@ -1412,12 +1412,12 @@ Triple-unit characters:
 
 - 典 (廿月金) - code, canon, điến
 - 曲 (廿田) - bent, bend, khúc
-  - 體 (月月 // 廿田 // 廿) - triple unit
+  - 體 (月月 // 廿田 // 廿)
 
 - 軍 (月 // 十田十)
-  - 運 (卜 // 月 // 十十) - triple unit
+  - 運 (卜 // 月 // 十十)
 
-- 鬲 (一 // 口 // 月中) - triple unit, camera
+- 鬲 (一 // 口 // 月中), camera
   - 融 (一月 // 中一戈)
   - 隔 (弓中 // 一 // 口月)
 - 南 (十月廿十) - south
@@ -1430,7 +1430,7 @@ Triple-unit characters:
 - 豆 (一 // 口廿) - table, bean
   - 厨 (一 // 一廿 // 戈)
   - 短 (人大 // 一 // 口廿)
-- 豐 (山十 // 一 // 口廿) - triple unit
+- 豐 (山十 // 一 // 口廿)
 
 - 册 (月月一)
 - 丽 (一月戈月)
@@ -1462,7 +1462,7 @@ Triple-unit characters:
 - 畫 (中土 // 田一) - a drawing
   - 劃 (中一 // 中 // 弓)
 - 书 (戈木尸)
-- 盡 (中一 // 火 // 月廿) - triple unit
+- 盡 (中一 // 火 // 月廿)
 
 - 灵 (尸一 // 火)
 - 雪 (一月 // 尸一)
@@ -1474,21 +1474,21 @@ Triple-unit characters:
 
 - 止 (卜中一) - footprint
   - 歸 (竹一 // 尸一月)
-  - 此 (卜一 // 心) - double unit
+  - 此 (卜一 // 心)
 - 正 (一卜中一) - correct, chính
   - 政 (一一 // 人大)
 - 延 (弓大 // 竹卜一)
-- 誕 (卜口 // 弓大 // 一) - triple unit, nativity
-  - 诞 (戈女 // 弓大 // 女) - triple unit
+- 誕 (卜口 // 弓大 // 一), nativity
+  - 诞 (戈女 // 弓大 // 女)
 
 - 匕 (山竹) - spoon
-  - 此 (卜一 // 心) - double unit
-  - 些 (卜心 // 一 // 一) - triple unit character; take F-L of the first unit
+  - 此 (卜一 // 心)
+  - 些 (卜心 // 一 // 一) character; take F-L of the first unit
 
 - 是 (日 // 一卜人)
 - 𤴓 (一卜人)
 
-- 風 (竹弓 // 竹中戈) - double unit, wind
+- 風 (竹弓 // 竹中戈), wind
   - 虫 (中一戈)
 
 - 中 = cloak (衤)
@@ -1503,17 +1503,18 @@ Triple-unit characters:
   - 祭 (月人 // 一一火)
   - 奈 (大 // 一 // 一火)
   - 賒 (月金 // 人 // 一火)
+  - 禁 (木木 // 一 // 一火)
 - 礻 (戈弓火) - altar
   - 視 (戈火 // 月山山)
   - 祐 (戈火 // 大口)
-  - 禪 (戈火 // 口口 // 十) - triple unit
+  - 禪 (戈火 // 口口 // 十)
   - 祖 (戈火 // 月一)
 - 衣 (卜竹女)
 
 - 复 (人 // 日 // 竹水) - Double back
-  - 複 (中 // 人 // 日水) - triple unit
-  - 腹 (月 // 人 // 日水) - triple unit
-  - 覆 (一田 // 竹人 // 水) - triple unit
+  - 複 (中 // 人 // 日水)
+  - 腹 (月 // 人 // 日水)
+  - 覆 (一田 // 竹人 // 水)
 
 - 申 (中田中) - monkey
   - 神 (戈火 // 中田中)
@@ -1556,7 +1557,7 @@ Triple-unit characters:
 
 - 工 (一中一) - craft
 
-- 貴 (中一 // 月山金) - double unit
+- 貴 (中一 // 月山金)
   - 遺 (卜 // 中一 // 金)
 
 - 寅 (十 // 一中金) - sign of the tiger, F3+L
@@ -1591,14 +1592,14 @@ Triple-unit characters:
   - 圳 (土 // 中中中)
   - 災 (女女 // 火)
 - 州 (戈 // 中 // 戈中) - châu
-  - 洲 (水 // 戈 // 中中) - double unit
+  - 洲 (水 // 戈 // 中中)
 - 巢 (女女 // 田木) - stream
   - 緇 (女火 // 女女 // 田)
 - 片 (中中一中) - F3+L
 
 - 儿 (中山)
 
-- 师 (中 // 中 // 一月) - triple unit
+- 师 (中 // 中 // 一月)
 
 - walking stick
 - 修 (人 // 中 // 人竹)
@@ -1608,7 +1609,7 @@ Triple-unit characters:
 
 - 爾 (一火月大) - thou, F3+L
   - 彌 (弓 // 一火月)
-  - 瀰 (水 // 弓 // 一月) - triple unit
+  - 瀰 (水 // 弓 // 一月)
 
 - 京 (卜 // 口火) - capital
   - 谅 (戈女 // 卜 // 口火)
@@ -1621,7 +1622,7 @@ Triple-unit characters:
   - 省 (火竹 // 月山)
   - 妙 (女 // 火竹)
   - 抄 (手 // 火竹)
-- 賓 (十 // 一竹 // 金) - triple unit, vippp
+- 賓 (十 // 一竹 // 金), vippp
   - 檳 (木 // 十 // 一金)
   - 殯 (一弓 // 十 // 一金)
 
@@ -1634,7 +1635,7 @@ Triple-unit characters:
 - 不 (一火) - negative
   - 还 (卜 // 一火)
 - 礻 (戈弓火)
-  - 禪 (戈火 // 口口 // 十) - triple unit
+  - 禪 (戈火 // 口口 // 十)
 
 - 求 (戈十水)
 - 彔 (女弓一水)
@@ -1642,7 +1643,7 @@ Triple-unit characters:
 - 灵 (尸一 // 火)
 
 - 光 (火一山) - ray
-  - 辉 (火山 // 月 // 大手) - triple unit
+  - 辉 (火山 // 月 // 大手)
 
 - 礻 (戈弓火)
   - 不 (一火)
@@ -1653,7 +1654,7 @@ Triple-unit characters:
 - 卷 (火手 // 尸山)
 
 - 米 (火木) - rice
-  - 氣 (人弓 // 火木) - double unit
+  - 氣 (人弓 // 火木)
   - 数 (火女 // 人大)
   - 未 (十木)
   - 粉 (火木 // 金 // 尸竹)
@@ -1663,8 +1664,8 @@ Triple-unit characters:
   - 类 (火木 // 大)
 
 - 釆 (竹火木)
-- 番 (竹木 // 田) - double unit, dice, dropping
-  - 蟠 (中戈 // 竹木 // 田) - triple unit
+- 番 (竹木 // 田), dice, dropping
+  - 蟠 (中戈 // 竹木 // 田)
   - 藩 (廿 // 水 // 竹田)
   - 播 (手 // 竹木 // 田)
   - 審 (十 // 竹木 // 田)
@@ -1714,7 +1715,7 @@ Triple-unit characters:
 - 當 (火月 // 口 // 田)
   - 檔 (木 // 火月 // 田)
 
-- 叔 (卜火 // 水) - double unit, uncle
+- 叔 (卜火 // 水), uncle
   - 寂 (十 // 卜火 // 水)
 - 上 (卜一) - above
 - 卡 (卜一卜)
@@ -1748,12 +1749,12 @@ Triple-unit characters:
 - bộ thảo (grass)
 - 懂 (心 // 廿 // 竹土)
   - 重 (竹十田土)
-- 蓮 (廿 // 卜 // 十十) - triple unit
+- 蓮 (廿 // 卜 // 十十)
 
 - 頁 (一月山金) - page, head
   - 頭 (一廿 // 一月金)
   - 豆 (一口廿)
-  - 寡 (十 // 一金 // 竹) - triple unit
+  - 寡 (十 // 一金 // 竹)
   - 憂 (一月 // 心 // 竹水) - melancholy
 - 页 (一月人)
   - 颗 (田木 // 一月人)
@@ -1775,7 +1776,7 @@ Triple-unit characters:
 - 貢 (一月山金)
 - 員 (口 // 月山金) - employee
   - 员 (口 // 月人)
-  - 圓 (田 // 口 // 月金) - triple unit
+  - 圓 (田 // 口 // 月金)
 
 - 業 (廿金廿木) - profession, F3+L
   - 业 (難廿金)
@@ -1786,7 +1787,7 @@ Triple-unit characters:
 
 - 关 (廿大) - goden calf
   - 送 (卜 // 廿大)
-- 前 (廿 // 月 // 中弓) - triple unit
+- 前 (廿 // 月 // 中弓)
 - 美 (廿土 // 大) - beautiful
 - 善 (廿土廿口) - virtuous
 - 羊 (廿手)
@@ -1794,9 +1795,9 @@ Triple-unit characters:
 - 乎 (竹火木)
 
 - 皿 (月廿) - dish
-  - 豔 (山廿 // 土戈 // 廿) - triple unit
-  - 寧 (十 // 心 // 月弓) - triple unit
-  - 盡 (中一 // 火 // 月廿) - triple unit
+  - 豔 (山廿 // 土戈 // 廿)
+  - 寧 (十 // 心 // 月弓)
+  - 盡 (中一 // 火 // 月廿)
   - 盜 (水人 // 月廿)
   - 蘊 (廿 // 女火 // 廿)
   - 盆 (金 // 尸竹 // 廿)
@@ -1804,7 +1805,7 @@ Triple-unit characters:
 - 盃 (一火 // 月廿)
   - 𢝙 (心 // 一火 // 廿)
 - 血 (竹月廿) - blood
-- 蓋 (廿 // 土戈 // 廿) - triple unit
+- 蓋 (廿 // 土戈 // 廿)
 
 - 無 (人廿 // 火) - nothing
   - 蕪 (廿 // 人廿 // 火)
@@ -1817,8 +1818,8 @@ Triple-unit characters:
 - 庶 (戈 // 廿火) - commoner
 
 - 其 (廿一一金) - rook, bushel basket, F3+L
-  - 期 (廿金 // 月) - double unit characters, only take F+L of the first unit
-  - 基 (廿金 // 土) - double unit character, only take F+L of the first unit
+  - 期 (廿金 // 月) characters, only take F+L of the first unit
+  - 基 (廿金 // 土) character, only take F+L of the first unit
 - 甘 (廿一) - wicker basket
   - 某 (廿一木)
   - 甜 (竹口 // 廿一)
@@ -1860,10 +1861,10 @@ Triple-unit characters:
 
 - 开 (一廿) - two hands, open
   - 算 (竹 // 月山 // 廿)
-- 形 (一廿 // 竹竹竹) - double unit
+- 形 (一廿 // 竹竹竹)
   - 彡 (竹竹竹)
 - 刑 (一廿 // 中 // 弓)
-  - 型 (一弓 // 土) - double unit
+  - 型 (一弓 // 土)
 - 并 (廿廿) - puzzle
   - 拼 (手 // 廿廿)
   - 併 (人 // 廿廿)
@@ -1880,7 +1881,7 @@ Triple-unit characters:
   - 蝶 (中戈 // 心廿 // 木)
 
 - 立 (卜廿) - stand up, vase
-  - 親 (卜木 // 月山山) - double unit
+  - 親 (卜木 // 月山山)
   - 泣 (水 // 卜廿)
   - 啦 (口 // 手 // 卜廿)
 - 妾 (卜廿 // 女)
@@ -1889,15 +1890,15 @@ Triple-unit characters:
 - 旁 (卜月 // 卜竹尸)
 
 - 啇 (卜金月口) - F3+L, antique vase
-  - 嫡 (女 // 卜金月) - double unit
+  - 嫡 (女 // 卜金月)
 - 商 (卜金月口) - make a deal
 
 - 音 (卜廿 // 日) - sound
   - 暗 (日 // 卜廿 // 日)
-  - 韻 (卜日 // 口月金) - double unit
+  - 韻 (卜日 // 口月金)
   - 意 (卜廿 // 日 // 心)
 - 咅 (卜廿口) - muzzle
-  - 部 (卜口 // 弓中) - double unit
+  - 部 (卜口 // 弓中)
   - 陪 (弓中 // 卜廿 // 口)
 
 - 辛 (卜廿十) - spicy
@@ -1905,11 +1906,11 @@ Triple-unit characters:
   - 新 (卜木 // 竹一中)
   - 宰 (十 // 卜廿十)
   - 辣 (卜十 // 木中)
-- 親 (卜木 // 月山山) - double unit
+- 親 (卜木 // 月山山)
   - 襯 (中 // 卜木 // 山)
 - 辟 (尸口 // 卜廿十) - repudiate
   - 避 (卜 // 尸口 // 十)
-  - 薛 (廿 // 竹口 // 十) - triple unit
+  - 薛 (廿 // 竹口 // 十)
   - 癖 (大 // 尸口 // 十)
   - 僻 (人 // 尸口 // 十)
   - 壁 (尸十 // 土)
@@ -1926,24 +1927,24 @@ Triple-unit characters:
 
 - cactus
 - 虛 (卜心 // 廿一)
-- 關 (日弓 // 女戈 // 廿) - triple unit
+- 關 (日弓 // 女戈 // 廿)
 
-- 義 (廿土 // 竹手戈) - righteous, double unit
+- 義 (廿土 // 竹手戈) - righteous
   - 义 (戈大)
-  - 議 (卜口 // 廿土 // 戈) - triple unit
+  - 議 (卜口 // 廿土 // 戈)
   - 儀 (人 // 廿土 // 戈)
   - 我 (竹手戈)
 - 父 (金大) - father, dad
   - 交 (卜 // 金大)
-  - 爹 (金大 // 弓戈 // 弓) - triple unit
-- 爺 (金大 // 尸十 // 中) - triple unit
+  - 爹 (金大 // 弓戈 // 弓)
+- 爺 (金大 // 尸十 // 中)
   - 爷 (金大 // 尸中)
 
 - 豆 (一 // 口廿)
 - 壴 (土 // 口廿) - drum
   - 樹 (木 // 土廿 // 戈)
-- 喜 (土 // 口廿 // 口) - triple unit, joyful
-  - 嘻 (口 // 土 // 口口) - triple unit
+- 喜 (土 // 口廿 // 口), joyful
+  - 嘻 (口 // 土 // 口口)
   - 禧 (戈火 // 土 // 口口)
 - 臺 (土 // 口 // 月土) - pedestal
 - 善 (廿土廿口)
@@ -1969,15 +1970,15 @@ Triple-unit characters:
 
 - 馬 (尸手尸火) - horse
   - 碼 (一口 // 尸手火)
-  - 驚 (廿大 // 尸手火) - double unit
+  - 驚 (廿大 // 尸手火)
 
 - 丁 (一弓)
 - 𡨸 (十弓十弓木)
 
-- 場 (土 // 日 // 一竹) - triple unit
+- 場 (土 // 日 // 一竹)
 - 勿 (心竹竹)
 
-- 紅 (女火 // 一) - double unit
+- 紅 (女火 // 一)
 - 隱 (弓中 // 月 // 一心)
 
 - 巫 (一人人)
@@ -1988,7 +1989,7 @@ Triple-unit characters:
   - 远 (卜 // 一一山)
   - 冠 (月 // 一山 // 戈)
 - 完 (十 // 一 // 一山)
-  - 院 (弓中 // 十 // 一山) - triple unit
+  - 院 (弓中 // 十 // 一山)
   - 烷 (火 // 十 // 一山)
 
 - 光 (火一山) - ray
@@ -2001,7 +2002,7 @@ Triple-unit characters:
   - 頭 (一廿 // 一月金)
   - 豆 (一口廿)
 - 首 (廿竹月山) - neck, head
-- 道 (卜 // 廿竹山) - double unit, road
+- 道 (卜 // 廿竹山), road
   - 導 (卜山 // 木戈)
   - 导 (口山 // 木戈)
 - 百 (一日) - hundred
@@ -2012,7 +2013,7 @@ Triple-unit characters:
 
 - 习 (尸戈一)
 - 羽 (尸一 // 尸戈一) - F+L // F2+L, feather, wing
-  - 寥 (十 // 尸一 // 竹) - triple unit
+  - 寥 (十 // 尸一 // 竹)
   - 蓼 (廿 // 尸一 // 竹)
   - 廖 (戈 // 尸一 // 竹)
   - 習 (尸一 // 竹日)
@@ -2023,22 +2024,22 @@ Triple-unit characters:
   - 次 (戈一 // 弓人)
   - 准 (戈一 // 人土)
   - 率 (卜 // 戈人 // 十)
-- 冷 (戈一 // 人 // 戈戈) - triple unit, cold
-- 凝 (戈一 // 心大 // 人) - triple unit
-  - 疑 (心大 // 弓戈人) - double unit
+- 冷 (戈一 // 人 // 戈戈), cold
+- 凝 (戈一 // 心大 // 人)
+  - 疑 (心大 // 弓戈人)
 - 弱 (弓一 // 弓戈一)
 - 久 (弓人)
 
 - 韭 (中一一一) or V5 (中尸一一) - leek, F3+L
-- 韱 (人戈 // 中一一) or (人戈 // 中尸一) - double unit, anime convention
-  - 籤 (竹 // 人戈 // 一) - triple unit
+- 韱 (人戈 // 中一一) or (人戈 // 中尸一), anime convention
+  - 籤 (竹 // 人戈 // 一)
 - 齏 (卜難 // 中一一)
 
 - 兆 (中一 // 山人)
-- 非 (中一 // 卜卜卜) or V5 (中一 // 尸卜) - double unit, jail
+- 非 (中一 // 卜卜卜) or V5 (中一 // 尸卜), jail
   - 輩 (中卜 // 十田十)
   - 悲 (中卜 // 心)
-  - 罪 (田中 // 中一 // 卜) - triple unit
+  - 罪 (田中 // 中一 // 卜)
   - 排 (手 // 中一 // 卜)
 - 面 (一田卜中) or V5 (一田尸中)
 - 北 (中一 // 心) - north
@@ -2057,13 +2058,13 @@ Triple-unit characters:
 
 - 冬 (竹水卜) & 科 (竹木 // 卜十) - winter
 - 永 (戈弓水) - eternity
-  - 樣 (木 // 廿土 // 水) three unit; take last radical of the 3rd unit
+  - 樣 (木 // 廿土 // 水) - take last radical of the 3rd unit
 - 求 (戈十水)
 - 決 (水 // 木大); 治 (水 // 戈口)
 - 拯 (手 // 弓水 // 一)
 
 - 冰 (戈一 // 水)
-- 冷 (戈一 // 人 // 戈戈) - triple unit
+- 冷 (戈一 // 人 // 戈戈)
 - 弱 (弓一 // 弓戈一)
 
 - 去 (土戈) - gone
@@ -2081,13 +2082,13 @@ Triple-unit characters:
   - 对 (水 // 木戈)
   - 仅 (人 // 水)
 - 夂 (竹水) - walking legs
-  - 夏 (一山 // 竹水) - double unit
+  - 夏 (一山 // 竹水)
   - 备 (竹水 // 田)
   - 务 (竹水 // 大尸)
 - 処 (竹水 // 竹弓)
   - 處 (卜心 // 竹水 // 弓)
 - 各 (竹水 // 口) - to each his own
-  - 落 (廿 // 水 // 竹口) - triple unit
+  - 落 (廿 // 水 // 竹口)
   - 格 (木 // 竹水 // 口)
   - 客 (十 // 竹水 // 口)
 
@@ -2098,7 +2099,7 @@ Triple-unit characters:
 - 雙 (人土水)
   - 双 (難水水)
 
-- 桑 (水 // 水水 // 木) - triple unit, mulberry
+- 桑 (水 // 水水 // 木), mulberry
   - 顙 (水木 // 一月金)
 - 躁 (口一 // 口 // 口木)
 
@@ -2154,7 +2155,7 @@ Triple-unit characters:
 - 有 (大月) - possess
 - 隋 (弓中 // 大一 // 月) - Tùyyy
   - 墮 (弓月 // 土)
-  - 隨 (弓中 // 卜 // 大月) - triple unit
+  - 隨 (弓中 // 卜 // 大月)
   - 髓 (月月 // 卜 // 大月)
 
 - 友 (大水) - friend
@@ -2162,7 +2163,7 @@ Triple-unit characters:
   - 拔 (手 // 戈大大)
   - 髮 (尸竹 // 戈大大) - hair
 - 发 (戈女大水)
-  - 泼 (水 // 戈女水) - double unit
+  - 泼 (水 // 戈女水)
   - 废 (戈 // 戈女水)
 - 反 (竹水) - anti-, against
   - 版 (中中 // 竹水)
@@ -2170,9 +2171,9 @@ Triple-unit characters:
 
 - 九 (大弓)
 - 丸 (大弓戈)
-- 埶 (土土 // 大弓戈) - double unit, Mario
-- 熱 (土戈 // 火) - double unit
-  - 藝 (廿 // 土戈 // 戈) - triple unit
+- 埶 (土土 // 大弓戈), Mario
+- 熱 (土戈 // 火)
+  - 藝 (廿 // 土戈 // 戈)
   - 云 (一 // 一戈)
 
 - 又 (弓大)
@@ -2218,7 +2219,7 @@ Triple-unit characters:
   - 狼 (大竹 // 戈日女)
   - 狂 (大竹 // 一土)
   - 獲 (大竹 // 廿人水)
-  - 獄 (大竹 // 卜口 // 大) - triple unit
+  - 獄 (大竹 // 卜口 // 大)
 
 - 史 (中大) - history
 - 吏 (十中大)
@@ -2253,7 +2254,7 @@ Triple-unit characters:
 - 瓜 (竹女戈人) - melon
   - 孤 (弓木 // 竹女人)
 
-- 旅 (卜尸 // 人 // 竹女) - triple unit, group of people
+- 旅 (卜尸 // 人 // 竹女), group of people
 - 脈 (月 // 竹 // 竹女) - zombie
 - 派 (水 // 竹 // 竹女)
 
@@ -2274,8 +2275,8 @@ Triple-unit characters:
 - 盾 (竹十月山)
 
 - 一 = 厂 (Cliff)
-- 厭 (一 // 日月 // 大) - triple unit
-  - 壓 (一大土) - double unit
+- 厭 (一 // 日月 // 大)
+  - 壓 (一大土)
 - 辰 (一一一女)
 - 歷 (一木 // 卜中一) or V5 (一 // 竹木 // 一)
 - 压 (一 // 土戈)
@@ -2288,7 +2289,7 @@ Triple-unit characters:
 - 厚 (一 // 日 // 弓木)
 
 - 詹 (弓金 // 卜一口) - verbose
-  - 膽 (月 // 弓金 // 口) - triple unit
+  - 膽 (月 // 弓金 // 口)
   - 擔 (手 // 弓金 // 口)
 
 - 右 (大口) => by one's side là 大
@@ -2300,19 +2301,19 @@ Triple-unit characters:
 - 戈 = cave
 - 广 (卜竹) - cave
 - 度 (戈 // 廿 // 水) - cavern
-- 廣 (戈 // 廿一金) - double unit, wide
+- 廣 (戈 // 廿一金), wide
   - 黃 (廿 // 一 // 田金) or V5 (廿 // 一中金)
-- 廁 (戈 // 月金 // 弓) - triple unit
-  - 則 (月金 // 中 // 弓) - triple unit
+- 廁 (戈 // 月金 // 弓)
+  - 則 (月金 // 中 // 弓)
 - 府 (戈 // 人 // 木戈)
-- 廟 (戈 // 十十 // 月) - triple unit
+- 廟 (戈 // 十十 // 月)
 - 膺 (戈 // 人土 // 月)
 - 纏 (女火 // 戈 // 田土)
 
 - 床 (戈 // 木)
 - 麻 (戈 // 十金 // 金) - hemp
-  - 魔 (戈木 // 竹戈) or V5 (戈木 // 竹山戈) - double unit
-  - 麼 (戈木 // 女戈) - double unit
+  - 魔 (戈木 // 竹戈) or V5 (戈木 // 竹山戈)
+  - 麼 (戈木 // 女戈)
 
 - sick bed: 病 (大 // 一人月)
   - 疼 (大 // 竹水卜)
@@ -2328,11 +2329,11 @@ Triple-unit characters:
   - 村 (木 // 木戈) - village
   - 壽 (土 // 弓 // 一戈)
   - 守 (十 // 木戈)
-  - 專 (十戈 // 木戈) - double unit
+  - 專 (十戈 // 木戈)
   - 时 (日 // 木戈)
 - 寺 (土 // 木戈) - Buddhist temple, pagoda
-  - 待 (竹人 // 土 // 木戈) - triple unit
-  - 時 (日 // 土 // 木戈) - triple unit
+  - 待 (竹人 // 土 // 木戈)
+  - 時 (日 // 土 // 木戈)
   - 等 (竹 // 土 // 木戈)
 - 詩 (卜口 // 土 // 木戈) - poem
   - 诗 (戈女 // 土 // 木戈)
@@ -2343,18 +2344,18 @@ Triple-unit characters:
 - 才 (木竹)
 - 牙 (一女木竹) - tusk
   - 呀 (口 // 一女竹)
-  - 穿 (十金 // 一女竹) - double unit
+  - 穿 (十金 // 一女竹)
   - 邪 (一竹 // 弓中)
 
-- 㝵 (日 // 一木戈)
-  - 得 (竹人 // 日 // 一戈) - triple unit
+- 㝵 (日 // 一 // 木戈)
+  - 得 (竹人 // 日 // 一戈)
 
 - 乎 (竹火木)
 - 子 (弓木); - children
 - 于 (一木) - potato
 - 干 (一十) - dry
   - 幹 (十十 // 人 // 一十)
-  - 岸 (山 // 一 // 一十) - triple unit
+  - 岸 (山 // 一 // 一十)
   - 軒 (十十 // 一十)
 - 士 (十一) - samurai
 - 午 (人十)
@@ -2381,9 +2382,9 @@ Triple-unit characters:
 - 右 (大口) => by one's side là 大
 
 - 五 (一木一) - five
-  - 吾 (一一 // 口) - double unit
-  - 悟 (心 // 一一 // 口) - triple unit
-  - 語 (卜口 // 一一 // 口) - triple unit
+  - 吾 (一一 // 口)
+  - 悟 (心 // 一一 // 口)
+  - 語 (卜口 // 一一 // 口)
   - 语 (戈女 // 一一 // 口)
 
 - 皮 (木竹水) - pelt
@@ -2421,8 +2422,8 @@ Triple-unit characters:
   - 栋 (木 // 大木)
 - 柬 (木田火)
 - 闌 (日弓 // 木田火) - orchid
-  - 攔 (手 // 日弓 // 田) - triple unit
-  - 蘭 (廿 // 日弓 // 田) - triple unit
+  - 攔 (手 // 日弓 // 田)
+  - 蘭 (廿 // 日弓 // 田)
 - 車 (十田十)
 - 母 (田卜戈)
 
@@ -2433,7 +2434,7 @@ Triple-unit characters:
 - 敕 (木中 // 人大)
   - 整 (木大 // 一卜一)
 
-- 親 (卜木 // 月山山) - double unit
+- 親 (卜木 // 月山山)
 - 立 (卜廿)
 
 - 乐 (竹女木)
@@ -2443,7 +2444,7 @@ Triple-unit characters:
   - 瀋 (水 // 十竹 // 田)
   - 俐 (人 // 竹木 // 弓)
 - 秋 (竹木 // 火)
-  - 愁 (竹火 // 心) - double unit
+  - 愁 (竹火 // 心)
 
 - 呆 (口 // 木)
   - 保 (人 // 口 // 木)
@@ -2455,7 +2456,7 @@ Triple-unit characters:
 
 - 朮 (戈十金) - resin
   - 述 (卜 // 戈十金)
-  - 殺 (大金 // 竹弓 // 水) - triple unit
+  - 殺 (大金 // 竹弓 // 水)
 - 術 (竹人 // 戈金 // 弓) - art
   - 术 (戈木)
 
@@ -2471,7 +2472,7 @@ Triple-unit characters:
   - 這 (卜 // 卜 // 一口)
 - 讠 (戈弓女)
   - 谁 (戈女 // 人土)
-  - 请 (戈女 // 手一 // 月) - triple unit
+  - 请 (戈女 // 手一 // 月)
   - 诗 (戈女 // 土木戈)
   - 记 (戈女 // 尸山)
   - 认 (戈女 // 人)
@@ -2516,18 +2517,18 @@ Triple-unit characters:
 - 進 (卜 // 人土)
   - 隹 (人土)
 - 边 (卜 // 大尸)
-- 迤 (卜 // 人 // 心木) - triple unit
+- 迤 (卜 // 人 // 心木)
 
 - 廴 (弓弓大) - stretch
   - 建 (弓大 // 中手)
 - 廷 (弓大 // 竹土)
-  - 庭 (戈 // 弓大 // 土) - triple unit
+  - 庭 (戈 // 弓大 // 土)
   - 挺 (手 // 弓大 // 土)
 - 延 (弓大 // 竹卜一) - prolong
-  - 誕 (卜口 // 弓大 // 一) - triple unit, nativity
-  - 诞 (戈女 // 弓大 // 女) - triple unit
+  - 誕 (卜口 // 弓大 // 一) - nativity
+  - 诞 (戈女 // 弓大 // 女)
 - 这 (卜 // 卜大)
-  - 透 (卜 // 竹木尸) - double unit
+  - 透 (卜 // 竹木尸)
 
 - 外 (弓戈 // 卜)
 
@@ -2549,7 +2550,7 @@ Triple-unit characters:
   - 读 (戈女 // 十弓 // 大)
   - 椟 (木 // 十弓 // 大)
 - 实 (十 // 卜大)
-  - 實 (十 // 田十 // 金) - triple unit
+  - 實 (十 // 田十 // 金)
 
 - 冬 (竹水 // 卜) - winter
   - 終 (女火 // 竹水 // 卜)
@@ -2568,8 +2569,8 @@ Triple-unit characters:
 - 是 (日 // 一卜人)
   - 題 (日人 // 一月金)
 - 疋 (弓卜人) - zoo
-  - 疑 (心大 // 弓戈人) - double unit, zoo
-  - 凝 (戈一 // 心大 // 人) - triple unit
+  - 疑 (心大 // 弓戈人) - zoo
+  - 凝 (戈一 // 心大 // 人)
   - 楚 (木木 // 弓卜人)
   - 蛋 (弓人 // 中一戈)
 - 從 (竹人 // 人人 // 人)
@@ -2579,14 +2580,14 @@ Triple-unit characters:
 - 上 (卜一) - above
 
 - 母 (田卜戈)
-- 每 (人 // 田卜戈) - double unit
+- 每 (人 // 田卜戈)
 
 - 丹 (月卜) - cinnabar
 - 舟 (竹月卜戈) - boat
-  - 般 (竹卜 // 竹弓 // 水) - triple unit
+  - 般 (竹卜 // 竹弓 // 水)
   - 航 (竹卜 // 卜 // 竹弓)
   - 盤 (竹水 // 月廿)
-  - 艦 (竹卜 // 尸戈 // 廿) - triple unit
+  - 艦 (竹卜 // 尸戈 // 廿)
   - 盘 (竹卜 // 月廿)
 
 - 足 (口卜人) - peg leg
@@ -2621,28 +2622,28 @@ Triple-unit characters:
 - 衣 (卜竹女) - garment
   - 表 (手一女)
   - 依 (人 // 卜竹女)
-  - 製 (竹弓 // 卜竹女) - double unit
+  - 製 (竹弓 // 卜竹女)
 - 良 (戈日女)
 - 辰 (一一一女)
-- 旅 (卜尸 // 人 // 竹女) - triple unit
+- 旅 (卜尸 // 人 // 竹女)
 
 - 哀 (卜 // 口竹女)
 
 - 長 (尸一女) - long, mane
   - 长 (心人)
   - 面 (一田卜中) or V5 (一田尸中)
-- 非 (中一 // 卜卜卜) or V5 (中一 // 尸卜) - double unit
+- 非 (中一 // 卜卜卜) or V5 (中一 // 尸卜)
 - 張 (弓 // 尸一女)
   - 张 (弓 // 心人)
 
-- 袁 (土 // 口竹女) - double unit, yuan, viênnn
-  - 園 (田 // 土 // 口女) - triple unit
-  - 遠 (卜 // 土 // 口女) - triple unit
-- 圍 (田 // 木一 // 手) - triple unit
+- 袁 (土 // 口竹女) - yuan, viênnn
+  - 園 (田 // 土 // 口女)
+  - 遠 (卜 // 土 // 口女)
+- 圍 (田 // 木一 // 手)
 
 - 以 (女戈人)
 - 糹 = 糸 = 女戈火 - thread
-  - 總 (女火 // 竹田 // 心) - triple unit character, only take F+L of the first unit 糹
+  - 總 (女火 // 竹田 // 心) character, only take F+L of the first unit 糹
   - 紅 (女火 // 一)
   - 細 (女火 // 田)
   - 繁 (人大 // 女戈火)
@@ -2662,8 +2663,8 @@ Triple-unit characters:
 - 幺 (女戈) - cocoon
   - 幻 (女戈 // 尸)
   - 幼 (女戈 // 大尸)
-  - 後 (竹人 // 女戈 // 水) - triple unit
-  - 關 (日弓 // 女戈 // 廿) - triple unit
+  - 後 (竹人 // 女戈 // 水)
+  - 關 (日弓 // 女戈 // 廿)
   - 鄉 (女竹 // 戈戈 // 中)
   - 雍 (卜 // 女竹 // 土)
 
@@ -2691,7 +2692,7 @@ Triple-unit characters:
   - 該 (卜口 // 卜 // 女人)
 
 - 系 (竹女戈火) - lineage, DNA
-  - 係 (人 // 竹女火) - double unit
+  - 係 (人 // 竹女火)
   - 孫 (弓木 // 竹女火)
   - 徽 (竹人 // 山火 // 大)
 - 縣 (月火 // 竹女火)
@@ -2702,7 +2703,7 @@ Triple-unit characters:
   - 斷 (女戈 // 竹一中)
 - 继 (女一 // 女 // 火木)
 
-- 甄 (一土 // 一女弓) - double unit
+- 甄 (一土 // 一女弓)
   - 瓦 (一女弓戈) - tile
 
 - 彔 (女弓一水)
@@ -2712,12 +2713,12 @@ Triple-unit characters:
   - 收 (女中 // 人大)
 
 - 彎 (女火弓)
-  - 灣 (水 // 女火 // 弓) - triple unit
+  - 灣 (水 // 女火 // 弓)
 
 - 兆 (中一 // 山人) - turtle shell
   - 桃 (木 // 中一 // 人)
 - 爿 (女中一) - bunk bed
-  - 將 (女一 // 月 // 木戈) - triple unit
+  - 將 (女一 // 月 // 木戈)
   - 妝 (女一 // 女)
   - 石 (一口)
   - 鼎 (月山 // 女一 // 中)
@@ -2754,7 +2755,7 @@ Triple-unit characters:
 - 马 (弓女尸一)
 
 - 巠 (一 // 女女 // 一)
-  - 經 (女火 // 一 // 女一) - triple unit
+  - 經 (女火 // 一 // 女一)
   - 輕 (十十 // 一 // 女一)
   - 徑 (竹人 // 一 // 女一)
 - 圣 (水 // 土) - spool
@@ -2762,7 +2763,7 @@ Triple-unit characters:
   - 经 (女一 // 弓人 // 一)
   - 茎 (廿 // 弓人 // 一)
 
-- 衷 (卜 // 中竹女) - double unit
+- 衷 (卜 // 中竹女)
 - 衰 (卜 // 田一 // 女)
 
 - 戉 (戈女)
@@ -2780,15 +2781,15 @@ Triple-unit characters:
   - 鳞 (弓一 // 火木 // 手)
 
 - 夅 (竹水 // 手) - walking leg...monocle
-  - 降 (弓中 // 竹水 // 手) - triple unit
+  - 降 (弓中 // 竹水 // 手)
 - 年 (人手) - year, monocle
 - 韋 (木一 // 口手) - locket
   - 韦 (手尸)
-  - 圍 (田 // 木一 // 手) - triple unit
+  - 圍 (田 // 木一 // 手)
   - 衛 (竹人 // 木手 // 弓)
   - 違 (卜 // 木一 // 手)
   - 韓 (十十 // 木一 // 手)
-- 園 (田 // 土 // 口女) - triple unit
+- 園 (田 // 土 // 口女)
 - 旡 (一女大山)
 - 牙 (一女木竹)
 
@@ -2801,12 +2802,12 @@ Triple-unit characters:
 - 我 (竹手戈)
   - 蛾 (中戈 // 竹手戈)
 - 義 (廿土 // 竹手戈)
-  - 議 (卜口 // 廿土 // 戈) - triple unit
+  - 議 (卜口 // 廿土 // 戈)
 
-- 指 (手 // 心日) - double unit
+- 指 (手 // 心日)
 - 投 (手 // 竹弓水)
 - 打 (手 // 一弓)
-- 浙 (水 // 手 // 竹中) - triple unit
+- 浙 (水 // 手 // 竹中)
 
 - 毛 (竹手山) - fur
   - 毫 (卜口月山)
@@ -2816,17 +2817,17 @@ Triple-unit characters:
 
 - 丰 (手十) - bountiful, bushes
   - 邦 (手十 // 弓中)
-  - 豐 (山十 // 一 // 口廿) - triple unit
+  - 豐 (山十 // 一 // 口廿)
 - 絜 (手竹 // 女戈火)
   - 潔 (水 // 手竹 // 火)
 - 拜 (竹手 // 一手十)
   - 拝 (手 // 一手十)
-- 害 (十 // 手一 // 口) - triple unit
-  - 轄 (十十 // 十 // 手口) - triple unit
+- 害 (十 // 手一 // 口)
+  - 轄 (十十 // 十 // 手口)
   - 辖 (大手 // 十 // 手口)
 - 夆 (竹水 // 手十) - pointy stinger
-  - 峰 (山 // 竹水 // 十) - triple unit
-  - 逢 (卜 // 竹水 // 十) - triple unit
+  - 峰 (山 // 竹水 // 十)
+  - 逢 (卜 // 竹水 // 十)
   - 蜂 (中戈 // 竹水 // 十)
   - 蓬 (廿 // 卜 // 竹十)
 
@@ -2891,7 +2892,7 @@ Triple-unit characters:
 - 用 (月手) - utilize
 - 角 (弓月土)
 - 甬 (弓戈月手) - pogo stick
-  - 通 (卜 // 弓戈月) - double unit, take F2+L of second unit
+  - 通 (卜 // 弓戈月), take F2+L of second unit
   - 蛹 (中戈 // 弓戈月)
 - 備 (人 // 廿竹 // 月)
 
@@ -2901,8 +2902,8 @@ Triple-unit characters:
   - 璉 (一土 // 卜 // 十十)
   - 朝 (十十 // 月)
 - 车 (大手)
-  - 转 (大手 // 手弓戈) - double unit
-  - 辉 (火山 // 月 // 大手) - triple unit
+  - 转 (大手 // 手弓戈)
+  - 辉 (火山 // 月 // 大手)
   - 轮 (大手 // 人心)
   - 军 (月 // 大手)
   - 辖 (大手 // 十 // 手口)
@@ -2910,15 +2911,15 @@ Triple-unit characters:
 - 乐 (竹女木)
 
 - 牛 (竹手) - cow
-  - 特 (竹手 // 土 // 木戈) - triple unit
+  - 特 (竹手 // 土 // 木戈)
   - 牡 (竹手 // 土)
   - 件 (人 // 竹手)
   - 物 (竹手 // 心竹竹)
   - 牧 (竹手 // 人大)
-  - 解 (弓月 // 尸竹 // 手) - triple unit
+  - 解 (弓月 // 尸竹 // 手)
   - 牟 (戈 // 竹手)
 - 制 (竹月 // 中 // 弓) - system
-  - 製 (竹弓 // 卜竹女) - double unit
+  - 製 (竹弓 // 卜竹女)
 
 - 午 (人十) - noon
   - 許 (卜口 // 人十)
@@ -3082,6 +3083,7 @@ Triple-unit characters:
   - 毎 (人 // 田十)
   - 海 (水 // 人 // 田卜) - sea
   - 梅 (木 // 人 // 田卜)
+  - 悔 (心 // 人 // 田卜)
   - 嗨 (口 // 水 // 人卜)
   - 霉 (一月 // 人 // 田卜)
 - 敏 (人卜 // 人大)
@@ -3130,7 +3132,7 @@ Triple-unit characters:
 - 窗 (十金 // 竹田 // 大) - GPS
 - 悤 (竹田 // 心) - Microchip vaccine 5G
   - 聰 (尸十 // 竹田 // 心)
-  - 總 (女火 // 竹田 // 心) - triple unit character, only take F+L of the first unit 糹
+  - 總 (女火 // 竹田 // 心) character, only take F+L of the first unit 糹
 
 - 卑 (竹竹十, F+L // F)  or V5 (竹田竹 // 十) - lowly
   - 顰 (卜金 // 竹竹 // 十)
@@ -3359,11 +3361,12 @@ Triple-unit characters:
 - 鬥 (中弓) - big dipper
   - 鬧 (中弓 // 卜中月)
 
-- 鬼 (竹戈, use this) or V5 (竹山 // 戈) - ghost
-  - 塊 (土 // 竹戈) or V5 (土 // 竹山 // 戈)
+- 鬼 *(竹戈) or V5 (竹山 // 戈) - ghost
+  - 塊 *(土 // 竹戈) or V5 (土 // 竹山 // 戈)
+  - 愧 (心 // 竹戈)
   - 魔 (戈木 // 竹戈) or V5 (戈木 // 竹山 // 戈)
   - 寬 (十 // 廿 // 月戈)
-- 兔 (弓山 // 戈) or V5 (弓日竹戈, use this)
+- 兔 *(弓山 // 戈) or V5 (弓日竹戈)
 - 么 (竹戈)
   - 麼 (戈木 // 女戈)
 
@@ -3449,3 +3452,4 @@ tool hán nôm của ĐH khoa học tự nhiên: <https://tools.clc.hcmus.edu.vn
 Hội Nghiên cứu và Ứng dụng Hán Nôm 會研究吧應用漢喃: <https://hannom-rcv.org/index.php?uiLang=vi>
 
  Bộ Gõ WinVNKey: <https://winvnkey.sourceforge.net/hannom/SoLuocCachNhapChuHanNom-toanbo.htm>
+
