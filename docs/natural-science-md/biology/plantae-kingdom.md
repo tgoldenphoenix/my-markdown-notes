@@ -141,7 +141,7 @@ Rubiaceae (họ Thiến Thảo, họ Cà Phê) is a family of flowering plants, 
 
 stem
 
-[maize](https://en.wikipedia.org/wiki/Maize)
+`Maize` (US: /ˈmeɪz/; Zea mays, ngô, bắp), also known as corn, is a tall stout grass that produces cereal grain. The leafy stalk of the plant gives rise to male inflorescences or tassels which produce pollen, and female inflorescences called ears. 
 
 cornstalk: the stem of a corn plant, thân cây.
 
@@ -150,6 +150,9 @@ cornstalk: the stem of a corn plant, thân cây.
 `Ear` - ear of corn (tai - bắp ngô). Nhiều người tắc mắc vì sao bắp ngô lại được gọi là "ear of corn" vì hình dạng của bắp ngô trông không giống một cái tai. Thực ra, từ "ear" ở đây có gốc tiếng Anh cổ, chỉ phần ra bông kết hạt của các cây ngũ cốc, khác với từ "ear" tai.
 
 [How Many Ears Of Corn Grow On One Stalk?](https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=1368&context=extension_histall)
+
+- Chuối tiêu
+- Chuối lá
 
 ## Other terms
 
@@ -185,4 +188,3 @@ The gynoecium (một bộ nhụy hoa) may consist of one or more separate pistil
 The stamen (nhị hoa, pl.: stamina or stamens) is a part consisting of the male reproductive organs of a flower. Collectively, the stamens form the androecium (bộ nhị hoa).
 
 pulses: the seeds of some plants that are eaten as food, such as peas and lentils
-
