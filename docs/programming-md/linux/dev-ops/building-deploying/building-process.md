@@ -142,11 +142,11 @@ Nên dùng vite để học. Dùng nextjs or remix nó không học được gì
 
 ### basics
 
-[npm](https://en.wikipedia.org/wiki/Npm) (Node Package Manager) is a package manager for the JavaScript programming language maintained by npm, Inc., a subsidiary of GitHub. npm is the default package manager for the JavaScript runtime environment **Node.js** and is included as a recommended feature in the Node.js installer. NPM is written in JavaScript nên nếu không cài đặt Node trước thì rất khó dùng npm.
+`npm` (Node Package Manager) is a package manager for the JavaScript programming language maintained by npm, Inc., a subsidiary of GitHub. npm is the default package manager for the JavaScript runtime environment **Node.js** and is included as a recommended feature in the Node.js installer. NPM is written in JavaScript nên nếu không cài đặt Node trước thì rất khó dùng npm.
 
-Thường muốn cài npm thì phải cài từ trang chủ [nodejs](https://nodejs.org/en). Hai cái nằm trong /usr/local/bin/. Không cài nodejs bằng installer mà cài thông qua `nvm`. **NVM** stands for Node Version Manager, and as the name implies, it helps you manage your Node Versions. With NVM, you can install Node versions and specify the version of Node that a project uses. Node version managers allow you to install and switch between multiple versions of Node.js and npm on your system so you can test your applications on multiple versions of npm to ensure they work for users on different versions.
+Thường muốn cài npm thì phải cài từ trang chủ nodejs. Hai cái nằm trong `/usr/local/bin/`. Không cài nodejs bằng installer mà cài thông qua `nvm`. **NVM** stands for Node Version Manager, and as the name implies, it helps you manage your Node Versions. With NVM, you can install Node versions and specify the version of Node that a project uses. Node version managers allow you to install and switch between multiple versions of Node.js and npm on your system so you can test your applications on multiple versions of npm to ensure they work for users on different versions.
 
-Muốn uninstall 2 thằng này cũng khá phức tạp.
+Distinguish `npm`: Node Package Manager vs. `nvm`: Node Version Manager. Muốn uninstall 2 thằng này cũng khá phức tạp.
 
 Terminal emulator iTerm không tự động `source ~/.zshrc` when open. Phải vào setting chỉnh [here](https://stackoverflow.com/questions/50689939/why-do-you-need-to-source-zshrc-for-every-new-shell-in-iterm).
 
@@ -158,11 +158,12 @@ Terminal emulator iTerm không tự động `source ~/.zshrc` when open. Phải 
 
 [download/update nodejs using nvm official doc](https://nodejs.org/en/download)
 
-[all nvm commands](https://gist.github.com/chranderson/b0a02781c232f170db634b40c97ff455) (very useful)
+### Commands
 
-### NPM-related commands
+Show version `node -v`
 
-`npm init` => create a `package.json` file.
+- `npm init` starts a project. Create a `package.json` file. You only run it **once** at the beginning of a new project.
+- `npm install` get packages. Downloads libraries from the npm registry into a `node_modules/` folder and saves them to your `package.json`
 
 `npm doctor` Check the health of your npm environment
 
@@ -175,6 +176,14 @@ Phải chỉnh nvm default version of node. Mặc định là 20 => `nvm use`
 `-D` == `--save-dev`. Must be capical D
 
 `source ~/.zshrc; clear`
+
+### Installing `node` on window
+
+cài [nvm for window](https://github.com/coreybutler/nvm-windows?tab=readme-ov-file#usage)
+
+nvm sẽ cài node vào `C:\Users\anhao\AppData\Local\nvm\v22.21.0`
+
+vào `C:\Users\anhao` tạo `.bashrc` thêm path của node để xài node trong git bash (thay vì power shell cmd).
 
 ## Yarn
 

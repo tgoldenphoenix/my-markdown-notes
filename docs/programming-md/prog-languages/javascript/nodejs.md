@@ -146,25 +146,3 @@ CommonJS vs ESM
 
 [How to update nodejs and npm](https://nodejs.org/en/download/package-manager)
 
-## npm
-
-Distinguish `npm`: Node Package Manager vs. `nvm`: Node Version Manager
-
-### Commands
-
-Show version `node -v`
-
-Distinguish `npm init` vs `npm install`
-
-## Installing `node` on window
-
-cài [nvm for window](https://github.com/coreybutler/nvm-windows?tab=readme-ov-file#usage)
-
-nvm sẽ cài node vào `C:\Users\anhao\AppData\Local\nvm\v22.21.0`
-
-vào `C:\Users\anhao` tạo `.bashrc` thêm path của node để xài node trong git bash (thay vì power shell cmd).
-
-## References
-
-[What the Heck Does “npm” Mean?](https://css-tricks.com/a-clear-definition-of-npm-and-what-it-does/) by CSS Tricks
-

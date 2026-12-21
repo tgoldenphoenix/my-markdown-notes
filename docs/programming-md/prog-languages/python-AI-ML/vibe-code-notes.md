@@ -76,3 +76,31 @@ Context options:
 - System prompts (e.g. AGENTS.md): Included on every conversation turn. Best for global repository rules, coding style conventions, and project architecture overview.
 - Skills (SKILL.md bundles): Loaded on demand when relevant to the prompt. Best for domain-specific SDK patterns, API migration guides, multi-step workflows, and local helper scripts.
 - Tools (Function calling): Loaded on demand during execution. Best for fetching live external data, querying databases, or triggering external side effects.
+
+---
+
+AI agents like Claude Code, Cursor, and GitHub Copilot don't inherently know how to use every tool in your stack. You need a way to teach them. That's what `npx skills` does — it's a package manager for AI agent behaviors, built by Vercel Labs.
+
+When `npx skills add` installed `aws-serverless`, it saved the actual skill files once in a shared folder (`~/.agents/skills/aws-serverless`) and then placed a shortcut to that folder inside Antigravity's skills directory.
+
+That way:
+
+- **Antigravity can automatically find and use the skill** without duplicating the files.
+- **Updates stay in sync**—if the skill is updated in `~/.agents/skills/aws-serverless`, Antigravity (and any other agents pointing to it) gets the update automatically.
+
+On your machine, Antigravity's global skills directory is:
+
+- `/home/anhao/.gemini/config/skills/` — user-installed skills. That's where the symlink was created:
+  - aws-serverless → `~/.agents/skills/aws-serverless`
+- **`/home/anhao/.gemini/antigravity/builtin/skills/`** — built-in Antigravity skills.
+- `/home/anhao/.gemini/config/plugins/gemini-api/skills/`
+
+### Commands
+
+```bash
+# List installed skills
+npx skills list
+npx skills ls -g           # global skills
+npx skills ls -a cursor    # filter by agent
+```
+

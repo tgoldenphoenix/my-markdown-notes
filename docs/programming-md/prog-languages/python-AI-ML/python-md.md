@@ -44,6 +44,96 @@ set_obj = {1, 2, 3}
 
 In Python, the `None` keyword represents the absence of a value or a null value. It’s an object that serves as a placeholder when you need to specify that a variable doesn’t hold any valid data or when a function doesn’t return any value.
 
+### Mutation
+
+Consider this example:
+
+```python
+foo = ['hi']
+print(foo)
+# Output: ['hi']
+
+bar = foo
+bar += ['bye']
+print(foo)
+# Output: ['hi', 'bye']
+```
+
+What just happened? We were not expecting that! We were expecting something like this:
+
+```python
+foo = ['hi']
+print(foo)
+# Output: ['hi']
+
+bar = foo
+bar += ['bye']
+
+print(foo)
+# Expected Output: ['hi']
+# Output: ['hi', 'bye']
+
+print(bar)
+# Output: ['hi', 'bye']
+```
+
+It’s not a bug. It’s mutability in action. Whenever you assign a variable to another variable of mutable datatype, any changes to the data are reflected by both variables. The new variable is just an alias for the old variable. This is only true for mutable datatypes. Here is a gotcha involving functions and mutable data types:
+
+```python
+def add_to(num, target=[]):
+    target.append(num)
+    return target
+
+add_to(1)
+# Output: [1]
+
+add_to(2)
+# Output: [1, 2]
+
+add_to(3)
+# Output: [1, 2, 3]
+```
+
+You might have expected it to behave differently. You might be expecting that a fresh list would be created when you call `add_to` like this:
+
+```python
+def add_to(num, target=[]):
+    target.append(num)
+    return target
+
+add_to(1)
+# Output: [1]
+
+add_to(2)
+# Output: [2]
+
+add_to(3)
+# Output: [3]
+```
+
+Well again it is the mutability of lists which causes this pain. In Python the default arguments are evaluated once when the function is defined, not each time the function is called. You should never define default arguments of mutable type unless you know what you are doing. You should do something like this:
+
+```python
+def add_to(element, target=None):
+    if target is None:
+        target = []
+    target.append(element)
+    return target
+```
+
+Now whenever you call the function without the `target` argument, a new list is created. For instance:
+
+```python
+add_to(42)
+# Output: [42]
+
+add_to(42)
+# Output: [42]
+
+add_to(42)
+# Output: [42]
+```
+
 ## Dictionary & Set
 
 `Dictionaries` (written with curly brackets `{}`) are used to store data values in `key:value` pairs. A dictionary is a collection which is ordered, changeable (mutable) and do _not_ allow duplicated keys.
@@ -693,6 +783,17 @@ The built-in `enumerate()` function adds a counter to an iterable and returns it
 0 a
 1 b
 2 c
+
+# Another example
+my_list = ['apple', 'banana', 'grapes', 'pear']
+for counter, value in enumerate(my_list):
+    print counter, value
+
+# Output:
+# 0 apple
+# 1 banana
+# 2 grapes
+# 3 pear
 ```
 
 ## Dealing with Sequence Data
