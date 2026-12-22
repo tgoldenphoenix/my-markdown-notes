@@ -573,7 +573,7 @@ Decrypt & encrypt access token nằm trong file `AesUtilsTest.testDecrypt()`. L�
 - `1`, `ERROR_CANNOT_HANDLE`, error of ETL process, An error requiring further investigation on the ETL side; not call API and not use S3 yet
   - nói chính xác hơn là những lỗi liên quan tới logic xử lý nội bộ, setting thiếu...không liên quan đến việc call API
   - vậy nếu error type = 1 thì có thể kết luận 90% là chưa call api, lỗi nằm trước phần call api
-- `2`, `ACCOUNT_INFO_ERROR`, authentication error, authentication fail (đã call API)
+- `2`, `ACCOUNT_INFO_ERROR`, authentication error, authentication fail (đã call API của platform)
 - `3`, `DOWNLOAD_TIMEOUT`, cannot retry, This is usually a problem on the platform side and will resolve itself over time.
   - Retry 3-4 lần vẫn không thành công thì throw lỗi này
 - `4`, `DOWNLOAD_UNKNOWN_ERROR`, unexpected error, An API error with an unknown cause. In principle, it will resolve itself over time. Đã call API (chứng thực thành công), lỗi, không cần retry vì chắc chắc vẫn sẽ fail

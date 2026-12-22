@@ -1,4 +1,4 @@
-# Jackson
+# Jackson Notes
 
 `@JsonProperty` (The JSON Translator)
 

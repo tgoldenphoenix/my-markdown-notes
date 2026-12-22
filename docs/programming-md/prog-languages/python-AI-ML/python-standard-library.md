@@ -98,5 +98,31 @@ when `args` is `None`, it automatically reads `sys.argv[1:]` (everything after t
 
 ## dataclasses
 
-This module provides a decorator and functions for automatically adding generated [special methods](https://docs.python.org/3/glossary.html#term-special-method) such as `__init__()` and [`__repr__()`](https://docs.python.org/3/reference/datamodel.html#object.__repr__ "object.__repr__") to user-defined classes.
+This module provides a decorator and functions for automatically adding generated `special methods` such as `__init__()` and [`__repr__()`](https://docs.python.org/3/reference/datamodel.html#object.__repr__ "object.__repr__") to user-defined classes.
+
+## json
+
+```python
+>>> import json
+>>> json.dumps(['foo', {'bar': ('baz', None, 1.0, 2)}])
+'["foo", {"bar": ["baz", null, 1.0, 2]}]'
+
+>>> print(json.dumps("\"foo\bar"))
+"\"foo\bar"
+
+print(json.dumps('\u1234'))
+
+print(json.dumps('\\'))
+
+print(json.dumps({"c": 0, "b": 0, "a": 0}, sort_keys=True))
+
+from io import StringIO
+io = StringIO()
+json.dump(['streaming API'], io)
+io.getvalue()
+```
+
+## urllib
+
+`urllib.parse.unquote(string, encoding='utf-8')`: Replace `%xx` escapes with their single-character equivalent. 
 

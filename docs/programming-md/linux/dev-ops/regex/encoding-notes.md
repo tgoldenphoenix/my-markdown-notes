@@ -1,4 +1,14 @@
-# Unicode Notes
+# Encoding Notes
+
+## UTF-8
+
+k
+
+## Percent-encoding
+
+**Percent-encoding** is a mechanism to encode 8-bit characters that have specific meaning in the context of `URLs`. It is sometimes called URL encoding. The encoding consists of a substitution: A '%' followed by the hexadecimal representation of the ASCII value of the replaced character.
+
+## Unicode Basics Notes
 
 Unicode is a single, large set of characters including all presently used scripts of the world. Unicode comes with two main encodings, UTF-8 and UTF-16.
 

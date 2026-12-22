@@ -1,4 +1,4 @@
-# Firebase notes
+# Firebase Notes
 
 ## Overview
 
