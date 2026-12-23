@@ -166,6 +166,10 @@ Trong C không có tự dọn rác, developer phải tự dọn.
 
 Coi lại trong SQL cũng có `null` và rỗng khác nhau.
 
+### Mutability in Java
+
+kkk
+
 ## String, StringBuilder & `StringBuffer`
 
 Trong java, string không phải primitive. Nó là object được tạo từ class `String`.

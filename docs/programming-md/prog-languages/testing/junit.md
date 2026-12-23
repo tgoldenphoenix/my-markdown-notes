@@ -2,21 +2,13 @@
 
 JUnit is a framework that enables and supports automated testing in Java.
 
-## Terminologies
-
-A lifecycle method is a method that is annotated with `@BeforeAll, @AfterAll, @BeforeEach`, or `@AfterEach`.
-
 ## JUnit Basics
 
-Unit cần test trong Java là 1 class or 1 method inside class.
+"Unit" cần test trong Java là 1 class or 1 method inside class.
 
-Move cursor inside the class, hit `Cmd S t` to create unit test
-
-`JUnit` is a **testing framework** that provides the foundation for writing and running unit tests. It offers annotations (like `@Test, @BeforeEach, @AfterEach`) to define test methods and their setup/teardown, and assertion methods (like assertEquals, assertTrue) to verify expected outcomes. JUnit focuses on structuring your tests and validating the behavior of your code.
+`JUnit` is a **testing framework** that provides the foundation for writing and running unit tests. It offers annotations (like `@Test, @BeforeEach, @AfterEach`) to define test methods and their setup/teardown, and assertion methods (like `assertEquals`, `assertTrue`) to verify expected outcomes. JUnit focuses on structuring your tests and validating the behavior of your code.
 
 `JUnit 5` runs test cases using assertions, annotations, and test runners. It focuses mainly on methods and classes.
-
-Mockito provides methods to create mock objects, configure their behavior (what they return), and verify certain interactions that took place (if the method was called, how many times, with what type of parameter, etc.).
 
 Test functions always return `void`.
 
@@ -128,13 +120,14 @@ public void expectedException() {
 
 ## Mockito
 
-Mockito is a mocking framework used to create "mock" objects or "test doubles." These mocks simulate the behavior of real dependencies (e.g., other classes, external services, databases) that your code under test interacts with. Mockito allows you to define how these mock objects should behave when their methods are called, enabling you to isolate the specific unit of code being tested and control its environment. This is crucial for achieving true unit testing, where you test a single component in isolation without relying on its complex or external dependencies.
+`Mockito` is a mocking framework used to create _mock objects_ or _test doubles._ These mocks simulate the behavior of real dependencies (e.g., other classes, external services, databases) that your code under test interacts with.\
+Mockito allows you to define how these mock objects should behave when their methods are called, enabling you to isolate the specific unit of code being tested and control its environment. This is crucial for achieving true unit testing, where you test a single component _in isolation_ without relying on its complex or external dependencies.
+
+`Mockito` provides methods to create mock objects, configure their behavior (what they return), and verify certain interactions that took place (if the method was called, how many times, with what type of parameter, etc.).
 
 Mockito creates `mock objects` that mimic real dependencies. These objects can return predefined responses and track method calls.
 
 By replacing dependencies with mock objects, we can prevent tests from depending on databases, APIs, or external systems. This ensures tests run in isolation, making them faster and more reliable.
-
-`Stubbing` lets you define method responses for mock objects, ensuring predictable behavior in tests regardless of external factors. This allows precise control over test conditions and expected outcomes.
 
 **Test-Driven Development (TDD)** is a software development approach where tests are written before the actual code.
 
@@ -238,7 +231,9 @@ Verifying exact number of invocations / at least x / never
 
 ### Stub
 
-A `mock object` does not have a predetermined behavior. When running a test, you are setting the expectations on the mock before effectively using it. You can run different tests, and you can reinitialize a mock and set different expectations on it. The pattern of testing with a mock object this: initialize mock > set expectations > execute test > verify assertions.
+A `mock object` does _not_ have a predetermined behavior. When running a test, you are setting the expectations on the mock before effectively using it. You can run different tests, and you can reinitialize a mock and set different expectations on it. The pattern of testing with a mock object this: initialize mock > set expectations > execute test > verify assertions.
+
+`Stubbing` lets you define method responses for mock objects, ensuring predictable behavior in tests regardless of external factors. This allows precise control over test conditions and expected outcomes.
 
 When you `stubs` a method call, you provide a predetermined behavior right from the beginning. The stubbed code is written outside the test, and it will always have a fixed behavior, no matter how many times or where you use the stub; its methods will usually return hardcoded values. The pattern of testing with a stub this: initialize stub > execute test > verify assertions.
 
@@ -267,7 +262,17 @@ System.out.println(mockedList.get(999));
 - Once stubbed, the method will always return a stubbed value, regardless of how many times it is called.
 - By default, for all methods that return a value, a mock will return either `null`, a primitive/primitive wrapper value, or an empty collection, as appropriate. For example 0 for an int/Integer and false for a boolean/Boolean.
 
-### Argument matchers
+A single `doReturn(x).when(service).method(...)` returns `x` on _every_ matching call (whether called once or 30 times). If you ever want different responses on consecutive calls, you chain them:
+
+```java
+doReturn(processingDto)
+    .doReturn(successDto)
+    .when(service).requestForCheckReportTask(any(URI.class));
+```
+
+In a chain, the 1st call returns `processingDto`, the 2nd call returns `successDto`, and any further calls keep repeating the last value (`successDto`).
+
+### Argument Matchers
 
 ```java
 //stubbing using built-in anyInt() argument matcher
@@ -286,13 +291,42 @@ verify(mockedList).get(anyInt());
 verify(mockedList).add(argThat(someString -> someString.length() > 5));
 ```
 
+---
+
+Mockito argument matchers let you stub and verify method calls without hard-coding every Mockito argument value. When you pair matchers with `when()` and `verify()`, you can express rules such as “any string” or “this exact ID” while keeping tests readable.
+
+Instead of matching with `equals()` on exact values, you can accept any `String`, any positive `int`, or a custom domain rule. Use exact values (or `eq()`) when the test cares about one specific input. Use matchers when the value is irrelevant, varies across cases, or follows a pattern (type, range, substring). Overusing `any()` can hide bugs, so default to exact values and reach for matchers when they reduce duplication.
+
+- Mockito argument matchers live in `org.mockito.ArgumentMatchers` and work only inside `when()`, `verify()`, and related stubbing helpers such as `doNothing().when()`.
+- Prefer typed matchers (`anyString()`, `anyInt()`, `anyList()`) over raw `any()` for primitives and references so you avoid null/unboxing surprises.
+- Matchers record expectations on an internal stack and return dummy values, so never call them outside a stubbing or verification statement.
+
+---
+
+`any(...)` is a Mockito _argument matcher_ that means _"match any argument passed for this parameter"_ instead of requiring an exact value (`.equals()`).
+
+- In stubbing: `doReturn(dto).when(service).requestForCheckReportTask(any(URI.class))` returns `dto` no matter what `URI` is passed in.
+- In verification: `verify(service, times(1)).requestForCheckReportTask(any(URI.class))` checks that it was called once with _any_ `URI`, without caring about the exact URL.
+- Typed variants: Use `any(URI.class)` for objects and `anyLong()` / `anyInt()` / `anyString()` for primitives and common types (primitives can't be null, so `any()` can't be unboxed to `long`).
+- **One rule to remember**: If a method takes multiple arguments and you use a matcher for one, you must use matchers for _all_ of them—wrap exact values in `eq(...)` (e.g. `foo(eq("abc"), anyLong())`, not `foo("abc", anyLong())`).
+
 ### Spy
 
-`spy()` creates partial mocking, real methods are invoked but still can be verified and stubbed.
+`spy()` creates _partial mocking_, real methods are invoked but still can be verified and stubbed.
 
 A spy is a partial mock in other mocking frameworks (part of the object will be mocked and part will use real method invocations).
 
 A spy such as `googleAnalyticsService` runs its real Java methods by default. However, we stub out only the methods that perform real HTTP calls to Google.
+
+`verify(...)` works on both `mock` and `spy` objects. The only difference between `mock` and `spy` is what happens when you _don't_ stub a method: `mock` does nothing / returns defaults, while `spy` calls the real method.
+
+---
+
+Because `TiktokReportService` is the class under test:
+
+- `mock(TiktokReportService.class)` turns _every_ method into a no-op by default (and doesn't run the constructor, leaving `tiktokRequestDto` null). Calling `service.checkReportTask(...)` wouldn't execute the real method at all.
+- `spy(new TiktokReportService(...))` wraps a real instance so `checkReportTask(...)` runs its actual code, while letting you stub only the specific internal calls you want to isolate (`requestForCheckReportTask` and `sleepSeconds`).
+
 
 ## API Mock
 
@@ -352,3 +386,7 @@ It’s a best practice to provide an error message for all your assert method ca
 `openConnectionUnchecked()`: Wraps `SQLException` in an unchecked `RuntimeException` so it can be passed cleanly into DAO methods that don't declare checked exceptions.
 
 `java.sql.SQLException` is a _checked exception_ in Java
+
+## Terminologies
+
+A lifecycle method is a method that is annotated with `@BeforeAll, @AfterAll, @BeforeEach`, or `@AfterEach`.

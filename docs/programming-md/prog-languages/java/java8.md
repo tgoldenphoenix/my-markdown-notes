@@ -588,7 +588,7 @@ Function<Integer, Apple> c2 = (weight) -> new Apple(weight);
 Apple a2 = c2.apply(110);
 ```
 
-### Compose lambda expressions
+### Compose Lambda Expressions
 
 ```java
 // Reversed order
@@ -633,6 +633,30 @@ Function<Integer, Integer> f = x -> x + 1;
 Function<Integer, Integer> g = x -> x * 2;
 Function<Integer, Integer> h = f.andThen(g);
 int result = h.apply(1); // This returns 4.
+```
+
+### Mutate State Inside a Lambda
+
+In Java, local variables used inside a lambda expression must be `final` or effectively final, meaning you cannot reassign them inside or outside the lambda. However, _you can mutate the **contents** of an object or use specific wrappers if you need to change state_.
+
+Even though `AtomicInteger` was originally designed for thread-safe counters, the standard JDK has no `MutableInt` class, so developers routinely use `AtomicInteger` (and `AtomicReference` / `AtomicBoolean`) whenever they need a mutable local variable inside a lambda or anonymous class.
+
+Java lambdas (`invocation -> ...`) only allow capturing local variables that are final or effectively final, so a plain `int attempts = 0;` with `++attempts` inside the lambda won't compile.\
+`AtomicInteger` keeps the variable reference effectively final while letting you mutate its value via `incrementAndGet()`. (A 1-element array `int[] attempts = {0}` also works, but `AtomicInteger` is the standard, cleaner idiom in Java.)
+
+A local `int` variable _is_ mutable normally, but Java lambdas capture local variables by value (a copy), not by reference.\
+Because of that, Java forbids reassigning _any_ local variable captured by a lambda (whether `int`, `Integer`, or `String`). To mutate state inside a lambda, you need a **mutable wrapper object** whose reference never changes while its internal value does.
+
+You don't _strictly_ have to use `AtomicInteger` — `int[] attempts = {0}` or Apache Commons `MutableInt` also work — `AtomicInteger` is just the cleanest built-in JDK option.
+
+```java
+// src/test/java/jp/co/everrise/batch/tiktok/service/TiktokReportServiceTest.java:testCheckReportTaskApiCreateReportFailed()
+TiktokReportService service = createSpiedService();
+AtomicInteger attempts = new AtomicInteger(0);
+doAnswer(invocation -> attempts.incrementAndGet() <= 15
+    ? createReportDto(PfTiktokReportDto.STATUS.PROCESSING)
+    : createReportDto(PfTiktokReportDto.STATUS.FAILED)
+).when(service).requestForCheckReportTask(any(URI.class));
 ```
 
 ## Functional Interface
@@ -1250,6 +1274,10 @@ The intention of `var` is to reduce verbosity in Java code and to be familiar to
 Type inference in Java is local, and in the case of var, the type inference algorithm examines only the declaration of the local variable. This means it cannot be used for fields, method arguments, or return types.
 
 `var` is implemented solely in the source code compiler (`javac`) and has no runtime or performance effect whatsoever.
+
+## AtomicInteger 
+
+kk
 
 ## Small changes in Java 11
 

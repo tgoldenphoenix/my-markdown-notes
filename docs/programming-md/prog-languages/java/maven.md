@@ -70,6 +70,12 @@ Artifact coordinates are most often represented as `groupId:artifactId:version`,
 
 k
 
+## Testing
+
+```bash
+mvn test -Dtest=TiktokReportServiceTest
+```
+
 ## `Ant`
 
 No Built-in Dependency Management: Ant itself does not have built-in dependency management. You need to manually manage libraries by placing them in the classpath or integrating with external tools like Apache Ivy for dependency resolution.

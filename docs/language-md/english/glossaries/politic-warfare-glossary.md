@@ -210,7 +210,7 @@ apprehend
 
 ## Title & Officer Ranks
 
-[Colonel](https://en.wikipedia.org/wiki/Colonel) (Col.) is a senior military officer rank used in many countries.
+`Colonel` (Col.) is a senior military officer rank used in many countries.
 
 [usurper](https://www.oxfordlearnersdictionaries.com/definition/english/usurper?q=usurper) (N.): người cướp ngôi; (formal) a person who takes somebody's position and/or power without having the right to do this  
 usurp (verb)
