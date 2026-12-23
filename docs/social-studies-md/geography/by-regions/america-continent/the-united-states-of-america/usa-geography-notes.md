@@ -144,6 +144,8 @@ The `Flatiron Building`, originally the Fuller Building, is a 22-story,[7] 285-f
 
 `Bryant Park` is a 9.6-acre (3.9 ha), privately managed public park in the New York City borough of Manhattan. It is located between Fifth Avenue and Avenue of the Americas (Sixth Avenue) and between 40th and 42nd Streets in Midtown Manhattan
 
+`Saks Fifth Avenue` (colloquially Saks) is an upmarket American department store chain founded in 1867 by Andrew Saks.
+
 ### Booklyn
 
 `Brooklyn` is a _borough_ (quận Brooklyn) of New York City located at the westernmost end of Long Island in the State of New York.
