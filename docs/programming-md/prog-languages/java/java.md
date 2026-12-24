@@ -168,7 +168,28 @@ Coi lại trong SQL cũng có `null` và rỗng khác nhau.
 
 ### Mutability in Java
 
-kkk
+In Java, **mutability** refers to whether an object's internal state (its fields or data) can be changed after it is created.
+
+- Mutable Objects: Their state can be modified in place after initialization. When you change a field or add an item to a collection, you are altering the existing object in memory.
+  - Example: `ArrayList`, `HashMap`, `StringBuilder`, `java.util.Date`
+- **Immutable Objects:** Their state cannot change once created. Any operation that appears to modify the object actually creates and returns a brand-new object with the updated state, leaving the original untouched.
+  - Example: String, wrapper classes (Integer, Boolean), LocalDate, BigDecimal
+
+---
+
+primitive _values_ themselves are immutable, though non-`final` primitive _variables_ can be reassigned.
+
+It helps to separate the **value** from the **variable** holding it:
+
+- The value is immutable: Primitive types (`int`, `boolean`, `double`, `char`, `byte`, `short`, `long`, `float`) have no internal state or methods, and they don't share state with other primitives. You cannot "mutate" the number `5` into `6`—the value `5` is always `5`.
+- The variable is mutable (unless marked `final`): A variable is just a container storing that value. When you write:
+
+```java
+int x = 5;
+x = 6; // overwrites x with a new value, 6
+```
+
+You aren't mutating the value `5`; you're **replacing** what `x` holds. If you declare it `final int x = 5;`, you can't reassign `x` at all.
 
 ## String, StringBuilder & `StringBuffer`
 
@@ -408,6 +429,10 @@ Override, OR (Ghi đè, che khuất):
 
 - Hiện tượng xuất hiện 2 phương thức `void a(String x) và void a(String y)` ---> Có gọi là cùng danh sách tham số truyền vào không?
 - `a(int a, int b)` và `a(double d, int c)` là overload. Trong Java khai parameter `int` phải truyền đúng `int` không được truyền `double` mặc dù double double có thể chứa `int`.
+
+---
+
+Python không cần Overloading. 
 
 ### Phân biệt `IS-A` vs `HAS-A`
 

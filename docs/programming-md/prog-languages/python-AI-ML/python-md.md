@@ -2195,12 +2195,6 @@ Python’s `with` statement allows you to manage external resources safely by us
 
 Use plain `with` whenever the setup and cleanup steps are **synchronous**—meaning they execute immediately in memory or through standard OS calls without needing `await` to pause for network packets or asynchronous I/O.
 
-Local File Operations (`open`, `pathlib.Path.open`): Opening and closing a file descriptor on your local disk happens through synchronous OS system calls (`__enter__` / `__exit__`), not over an async network socket.
-
-```python
-with open("config.json", "r", encoding="utf-8") as f:
-    data = f.read()
-```
 ## Context Managers
 
 Context managers allow you to allocate and release resources precisely when you want to. The most widely used example of context managers is the `with` statement. Suppose you have two related operations which you’d like to execute as a pair, with a block of code in between. Context managers allow you to do specifically that. For example:
@@ -2221,14 +2215,23 @@ A common use case of context managers is locking and unlocking resources and clo
 
 ### Implementing a Context Manager as a Class
 
-At the very least a context manager has an `__enter__` and `__exit__` method defined. Let’s make our own file-opening Context Manager and learn the basics.
+You can create classes and objects that support the `with` statement, too. A class or function that supports the `with` statement is known as a `context manager`. For a class to qualify as a context manager, it needs to implement these two methods: `__enter__()`, `__exit__()`.
+
+After implementing these methods, you can use the `with` statement on the objects of the class.
+
+- When you call the `with` statement, the `__enter__()` method is invoked.
+- When you exit the scope of the `with` block, the `__exit__()` function is called.
+
+Let’s make our own file-opening Context Manager and learn the basics.
 
 ```python
 class File(object):
     def __init__(self, file_name, method):
         self.file_obj = open(file_name, method)
+        
     def __enter__(self):
         return self.file_obj
+        
     def __exit__(self, type, value, traceback):
         self.file_obj.close()
 ```
@@ -2249,6 +2252,10 @@ Our `__exit__` method accepts three arguments. They are required by every `__exi
 5. We write to the file using `.write()`.
 6. The `with` statement calls the stored `__exit__` method.
 7. The `__exit__` method closes the file.
+
+### Create Context Manager Methods
+
+k
 
 ### Handling Exceptions
 

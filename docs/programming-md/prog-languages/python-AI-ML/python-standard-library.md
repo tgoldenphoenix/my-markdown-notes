@@ -126,3 +126,6 @@ io.getvalue()
 
 `urllib.parse.unquote(string, encoding='utf-8')`: Replace `%xx` escapes with their single-character equivalent. 
 
+## Textual
+
+k

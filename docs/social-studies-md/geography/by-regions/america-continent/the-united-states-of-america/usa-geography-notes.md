@@ -146,6 +146,10 @@ The `Flatiron Building`, originally the Fuller Building, is a 22-story,[7] 285-f
 
 `Saks Fifth Avenue` (colloquially Saks) is an upmarket American department store chain founded in 1867 by Andrew Saks.
 
+`Church of Sweden in New York` (Swedish: Svenska kyrkan i New York; also known as the Swedish Seamen's Church) is a Church of Sweden church at 5 East 48th Street in Midtown Manhattan, New York City. It is a parish of the Church of Sweden Abroad. Dating to 1921, it was placed on the National Register of Historic Places in 2014.
+
+`Lotte New York Palace Hotel` is a luxury hotel in the Midtown Manhattan neighborhood of New York City, at the corner of 50th Street and Madison Avenue
+
 ### Booklyn
 
 `Brooklyn` is a _borough_ (quận Brooklyn) of New York City located at the westernmost end of Long Island in the State of New York.
