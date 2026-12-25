@@ -499,15 +499,102 @@ The given end point is never part of the generated sequence; `range(10)` generat
 
 ## Iterables, Iterator and Iterations
 
-- An `iterable` is any object in Python which has an `__iter__` or a `__getitem__` method defined which returns an `iterator` or can take indexes (You can read more about them [here](https://stackoverflow.com/a/20551346)). In short an `iterable` is any object which can provide us with an `iterator`. Example: `str`, `list`, `set`, `dict`, tuple, all sequence data types.
+- An `iterable` is any object in Python which has an `__iter__` or a `__getitem__` method defined which can provide us with an `iterator`. Example: `str`, `list`, `set`, `dict`, `tuple`, all sequence data types.
+  - All iterable can be used inside a `for` loop.
 - An `iterator` is any object in Python which has a `next` (Python2) or `__next__` method defined.
 - In simple words `iteration` is the process of taking an item from something e.g a `list`. When we use a loop to loop over something it is called iteration. It is the name given to the process itself.
 
-We create an iterator from an `iterable` by using `iter()` function. Iterators are designed to perform iteration of an iterable’s elements. In our code, we rarely need to create an iterator ourselves. Instead, Python does the heavy lifting for us behind the scenes.
+When you loop over an iterable Python gets an iterator and uses that iterator to do the actual looping.
+
+From Python's perspective, an iterable is anything that you can pass to the built-in `iter` function without a `TypeError` being raised. When you pass an iterable to the built-in `iter` function, an `iterator` will be returned.
+
+```python
+# numbers and booleans are not iterables:
+>>> iter(4)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'int' object is not iterable
+
+>>> iter(True)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'bool' object is not iterable
+
+# strings and lists are iterables
+>>> iter("hello")
+<str_iterator object at 0x7f0ecaaa0dc0>
+
+>>> iter([1, 2, 3])
+<list_iterator object at 0x7f0ecaa74a00>
+
+>>> iter({1, 2, 3})
+<set_iterator object at 0x7f0ecaa19a40>
+
+>>> iter((1, 2, 3))
+<tuple_iterator object at 0x7f0ecaa74a00>
+```
+
+Once you have an iterator, you can call `next` on it to repeatedly get the next item from it. Iterators are _consumed_ as you ask them for items. Once there are no more items left in an iterator, calling `next` on it will raise a `StopIteration` exception. Iterators that have been fully consumed are sometimes called _exhausted_.\
+Not all iterators can be exhausted (they can keep giving next values forever if they want)
+
+```python
+>>> s = "Hi!"
+>>> i = iter(s)
+>>> next(i)
+'H'
+>>> next(i)
+'i'
+>>> next(i)
+'!'
+>>> next(i)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+StopIteration
+```
 
 `Iterability` refers to the characteristic of an object being an iterable, such that it can be converted to an iterator for iteration.
 
-All iterable can be used inside a `for` loop.
+---
+
+The strangest fact about iterators is that they are _also_ iterables. Remember that from Python's perspective an iterable is something that you can pass to the `iter` function to get an iterator from it. When you pass an iterator to the `iter` function it'll return itself back:
+
+```python
+>>> s = "Hi!"
+>>> i = iter(s)
+>>> i
+<str_iterator object at 0x7f0ecaaa0dc0>
+>>> j = iter(i)
+>>> j
+<str_iterator object at 0x7f0ecaaa0dc0>
+>>> i is j
+True
+>>> next(i)
+'H'
+>>> next(j)
+'i'
+>>> next(i)
+'!'
+>>> next(j)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+StopIteration
+```
+
+- Every iterator IS an iterable. It implements both `__iter__()` (which returns `self`) and `__next__()`. Once it runs out of items, it is exhausted and cannot be looped over again.
+- NOT every iterable is an iterator. Iterable is anything you can loop over (lists, tuples, dicts, strings, sets). It implements `__iter__()`, which returns a fresh iterator. You can loop over it as many times as you want.
+
+```python
+nums = [1, 2, 3]          # Iterable (NOT an iterator)
+next(nums)                # TypeError: 'list' object is not an iterator
+
+it = iter(nums)           # Iterator (IS also an iterable)
+next(it)                  # -> 1
+next(it)                  # -> 2
+for x in it:              # Works because every iterator is an iterable
+    print(x)              # -> 3
+```
+
+Because `nums` is an iterable, calling `iter(nums)` hands you a brand-new iterator each time. Because `it` is already an iterator, it works with `next()` _and_ with `for` loops—until it's empty.
 
 ---
 
@@ -597,9 +684,38 @@ numbers_float = list(map(float, numbers_str))
 assert numbers_float == [1.23, 4.56, 7.89]
 ```
 
+### How for loop work
+
+Python's `for` loops _do not_ rely on indexes. They rely on iterators.
+
+We can use the rules of the iterator protocol to re-implement a `for` loop using a `while` loop, essentially recreating the work that Python does whenever it evaluates a `for` loop.
+
+```python
+def print_each(iterable):
+    for item in iterable:
+        print(item)
+
+# Equivalent to
+def print_each(iterable):
+    iterator = iter(iterable)
+    while True:
+        try:
+            item = next(iterator)
+        except StopIteration:
+            break  # Iterator exhausted: stop the loop
+        else:
+            print(item)
+```
+
+You can see that the `while` loop will go on forever unless the iterator we got from the input iterable has ended (and `StopIteration` is raised). It is possible to make infinitely long iterables, so it's possible this loop will go forever.
+
 ### Generator
 
+When a generator function is called, it returns an iterator. The code inside the function is not executed yet, it is only compiled. The function only executes when you iterate over the generator.
+
 `Generators` are `iterators`, but you can only iterate over them once. It’s because they do not store all the values in memory, they generate the values on the fly. You use them by iterating over them, either with a ‘for’ loop or by passing them to any function or construct that iterates. Most of the time `generators` are implemented as functions. However, they do not `return` a value, they `yield` it. Here is a simple example of a `generator` function:
+
+The `yield` keyword is what makes a function a generator. When `yield` is encountered, the function's state is saved, and the value is returned. The next time the generator is called, it continues from where it left off.
 
 ```python
 def generator_function():
@@ -701,6 +817,21 @@ print(next(my_iter))
 
 ### The zip() function
 
+The built-in `enumerate`, `zip`, and [`reversed`](https://www.pythonmorsels.com/looping-in-reverse/) functions all return iterators.
+
+```python
+>>> enumerate("hey")
+<enumerate object at 0x7f016721ca00>
+
+>>> reversed("hey")
+<reversed object at 0x7f01672da250>
+
+>>> zip("hey", (4, 5, 6))
+<zip object at 0x7f016721cb80>
+```
+
+---
+
 Below, the `zip()` function joins the `id_numbers` and `titles` side by side, forming a _zip iterator_ that renders elements consisting of one item from each iterable.
 
 ```python
@@ -709,9 +840,11 @@ titles = ["Laundry", "Homework", "Soccer"]
 
 zipped_tasks = dict(zip(id_numbers, titles))
 assert zipped_tasks == {101: "Laundry", 102: "Homework", 103: "Soccer"}
+
+# `zip()` returns an iterator, and `dict()` accepts _any_ iterable of `(key, value)` pairs—including an iterator.
 ```
 
-The zip function joins two or more `iterables`, with each iterable contributing one item to the zip iterator’s elements. Most of the time, you use two iterables in a zip function, which mimics the action of your real-world jacket’s zipper. Thus, if you’re confused about what the zip function does, think about what your jacket’s zipper does: joins two rows of teeth, with the rows alternating to form a pair.
+The zip function joins two or more `iterables`, with each iterable contributing one item to the zip iterator’s elements. Most of the time, you use two iterables in a zip function, which mimics the action of your real-world jacket’s zipper. Thus, if you’re confused about what the `zip` function does, think about what your jacket’s zipper does: joins two rows of teeth, with the rows alternating to form a pair.
 
 You may know that zipping is a file-compression concept. In Python, the `zipfile` module provides the related functionalities of zipping and unzipping files
 
@@ -1862,14 +1995,8 @@ Python does not have the `extends` keyword.
 
 ### The `__init__()` method
 
-The constructor is the `__init__` function that you define.
-
-The `__init__()` method is the most essential method that you almost always define in a custom class. It is always executed when the class is being initiated.  
-The `__init__()` method is called automatically every time the class is being used to create a new object.
-
-Python creates the instance object by calling `__new__` and sends it to `__init__` as the self argument.
-
-The instance construction is a two-step process that calls `__new__` and `__init__`.
+The **constructor** is the `__init__` function. It is the most essential method that you almost always define in a class. The `__init__()` method is called automatically every time the class is being used to create a new object.\
+Python creates the instance object by calling `__new__` and sends it to `__init__` as the `self` argument. The instance construction is a two-step process that calls `__new__` and `__init__`.
 
 ```python
 class Task:
@@ -1878,9 +2005,8 @@ class Task:
 
 task = Task()
 # output: An instance is created with this instead of self.
-```
 
-```python
+# example 2
 class Task:
    def __init__(self, title, desc, urgency):
        self.title = title
@@ -1892,7 +2018,7 @@ task = Task("Laundry", "Wash clothes", 3)
 
 ---
 
-we should specify all the instance attributes in `__init__`, even though some attributes are to be updated through a specific method call. In these cases, these attributes should have a reasonable initial value. The next listing shows the desired pattern.
+We should specify all the instance attributes in `__init__`, even though some attributes are to be updated through a specific method call. In these cases, these attributes should have a reasonable initial value. The next listing shows the desired pattern.
 
 ```python
 class Task:
@@ -2178,6 +2304,10 @@ Send a vacation request to the employee's supervisor.
 ```
 
 subclasses inherit protected methods; subclass do not inherit private methods
+
+## Interface
+
+k
 
 ## Dunder Methods
 

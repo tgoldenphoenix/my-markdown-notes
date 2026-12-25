@@ -14,4 +14,24 @@ In testing, a `fixture` provides a defined, reliable and consistent context for 
 
 `unittest.mock` is a library for testing in Python. It allows you to replace parts of your system under test with mock objects and make assertions about how they have been used.
 
-[`Mock`](https://docs.python.org/3/library/unittest.mock.html#unittest.mock.Mock "unittest.mock.Mock") and `MagicMock` objects create all attributes and methods as you access them and store details of how they have been used. You can configure them, to specify return values or limit what attributes are available, and then make assertions about how they have been used:
+`Mock` and `MagicMock` objects create all attributes and methods as you access them and store details of how they have been used. You can configure them, to specify return values or limit what attributes are available, and then make assertions about how they have been used:
+
+```python
+from unittest.mock import MagicMock
+thing = ProductionClass()
+thing.method = MagicMock(return_value=3)
+thing.method(3, 4, 5, key='value')
+# 3
+thing.method.assert_called_with(3, 4, 5, key='value')
+```
+
+`side_effect` allows you to perform side effects, including raising an exception when a mock is called:
+
+```python
+>>> from unittest.mock import Mock
+>>> mock = Mock(side_effect=KeyError('foo'))
+>>> mock()
+Traceback (most recent call last):
+ ...
+KeyError: 'foo'
+```
