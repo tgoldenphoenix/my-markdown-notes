@@ -162,9 +162,9 @@ Using the `$$` method to initiate and terminate display-math mode in LaTeX docum
 
 LaTeX always creates a log of what it is doing; this is a text file ending in `.log`. You can always see the full error messages there, and if you have a problem, expert LaTeX users will often ask for a copy of your log file.
 
-## Hyperlinks
+## Google Doc
 
-## Template links
+`\widehat` => angles ABC
 
 ## References
 
