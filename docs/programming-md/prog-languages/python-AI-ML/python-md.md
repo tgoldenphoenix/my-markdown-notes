@@ -2307,7 +2307,126 @@ subclasses inherit protected methods; subclass do not inherit private methods
 
 ## Interface
 
-k
+In Python, the concept of an “interface” doesn’t exist as a separate syntactic entity (there’s no reserved keyword like `interface` in Java or C#), but it can be achieved — and is recommended — using Abstract Base Classes (ABCs) or Protocols (PEP 544).
+
+### Abstract Base Classes
+
+Example of an interface in Python using `abc`:
+
+```python
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self) -> float:
+        pass
+
+class Circle(Shape):
+    def __init__(self, radius: float):
+        self.radius = radius
+    def area(self) -> float:
+        return 3.1416 * (self.radius ** 2)
+
+class Rectangle(Shape):
+    def __init__(self, width: float, height: float):
+        self.width = width
+        self.height = height
+    def area(self) -> float:
+        return self.width * self.height
+
+class Triangle(Shape):
+    def __init__(self, base: float, height: float):
+        self.base = base
+        self.height = height
+    def area(self) -> float:
+        return (self.base * self.height) / 2
+
+def total_area(shapes: list[Shape]) -> float:
+    return sum(shape.area() for shape in shapes)
+
+shapes = [Circle(3), Rectangle(4, 5)]
+print(total_area(shapes))
+
+shapes.append(Triangle(6, 4))
+print(total_area(shapes))
+```
+
+How this interface works
+
+- `Shape` is an interface defined as an abstract class (`ABC`) that forces all subclasses to implement the `area()` method.
+- By declaring `area()` as an `@abstractmethod`, any subclass that doesn’t implement it cannot be instantiated.
+- Thanks to this interface, the `total_area` function doesn’t need to know the specific type of shape it receives; it simply calls `area()` on each object — this is polymorphism.
+- You can add new shapes (e.g., `Triangle`) without changing either the interface or `total_area`, keeping the code open for extension but closed for modification.
+
+### Protocol
+
+Example using Protocol:
+
+```python
+from typing import Protocol
+
+class Shape(Protocol):
+    def area(self) -> float:
+        ...
+class Circle:
+    def __init__(self, radius: float) -> None:
+        self.radius = radius
+    def area(self) -> float:
+        return 3.1416 * (self.radius ** 2)
+class Rectangle:
+    def __init__(self, width: float, height: float) -> None:
+        self.width = width
+        self.height = height
+    def area(self) -> float:
+        return self.width * self.height
+class Triangle:
+    def __init__(self, base: float, height: float) -> None:
+        self.base = base
+        self.height = height
+    def area(self) -> float:
+        return (self.base * self.height) / 2
+        
+def total_area(shapes: list[Shape]) -> float:
+    return sum(shape.area() for shape in shapes)
+
+shapes = [Circle(3), Rectangle(4, 5)]
+print(total_area(shapes))
+
+shapes.append(Triangle(6, 4))
+print(total_area(shapes))
+```
+
+How the interface works with Protocol
+
+`Shape` is a `Protocol`, defining a structural interface (duck typing): any class implementing an `area()` method with the same signature automatically satisfies the protocol without explicit inheritance.
+
+Sharing the same signature means three things:
+
+1. Method name (`area`)
+2. Parameters (only `self`, no extra arguments)
+3. Return type (`float` or a compatible numeric value)
+
+If only the name matches but parameters or return type differ, the Protocol contract isn’t fulfilled.
+
+There are no abstract methods or inheritance requirements; simply having the same method signature makes the type compatible.
+
+The `total_area` function accepts any object satisfying the `Shape` protocol, leveraging flexible polymorphism.
+
+Adding new shapes (e.g., a pentagon) only requires implementing `area()` without modifying the protocol or the total-area function, satisfying the SOLID Open/Closed Principle (OCP).
+
+### ABC vs. Protocols
+
+There are key differences between using Abstract Base Classes (ABCs) and Protocols, even though both methods allow you to define contracts that ensure classes implement an `area()` method.
+
+Protocols are based on duck typing, relying on structural typing. This means that any class implementing an `area()` method with the correct signature (the method’s name must be exactly the same, the parameters it receives must be identical to those defined in the protocol, and the return type of the method must match what is expected by the protocol), automatically satisfies the protocol without needing to inherit from it. They are considered more modern and elegant. They integrate naturally with type-checking tools such as mypy, allowing for more flexible and less intrusive type verification in application design.
+
+With Protocols, you avoid repeating code related to inheritance and the mandatory implementation of abstract methods. By simply relying on the method signature, the “boilerplate” is reduced and the design of the classes is simplified. This can be a significant advantage in projects where keeping the code clean and avoiding redundancy is a priority.
+
+It is advisable to use Protocols in projects that benefit from structural typing and the flexibility of not requiring explicit inheritance. This option is especially recommended if you work with mypy, as it allows for a smoother and less rigid integration, making the code easier to extend and maintain.
+
+ABCs require inheriting from an abstract class (`ABC`) and explicitly declaring methods as abstract. This forces subclasses to implement the defined methods, which is useful when a strict structure is desired.
+
+ABCs are more traditional and can be more verbose, as they require explicit inheritance and the use of decorators to mark abstract methods. The use of ABCs is appropriate when you need to establish a clear, enforced contract through inheritance, especially in scenarios where the class hierarchy is well-defined and the structure must be strict.
 
 ## Dunder Methods
 
