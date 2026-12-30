@@ -620,7 +620,7 @@ Chỉ queu_type 4 mới có status 77
 ---
 
 - Master Queue Status (`entity/etlAdrepo/GetMasterQueue.java`):
-  - 0, `NOT_PROCESS`
+  - `NOT_PROCESS` (0)
   - `DOWNLOADING` (1)
   - `DOWNLOADED` (2)
   - `DOWNLOAD_ERROR` (7)
